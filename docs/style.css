@@ -78,3 +78,4 @@ footer { padding: clamp(3rem, 7vw, 6rem) var(--gap) 2.4rem; color: var(--soft); 
   nav a:not(:last-child):not(:first-child) { display: none }
   .steps li, .cheats div, .task { grid-template-columns: 1fr }
 }
+video { display: block; width: 100%; height: auto; margin-top: 1.6rem; border: 1px solid var(--rule); background: var(--paper) }

@@ -1,22 +1,26 @@
 {
  "network": "test",
  "netuid": 766,
- "round": 72712,
- "block": 8725635,
- "time": 1798051853,
+ "round": 72715,
+ "block": 8725947,
+ "time": 1798055594,
  "instalments": 20,
- "weights": {},
+ "weights": {
+  "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk": 0.25650188820000003,
+  "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr": 0.2790863154
+ },
  "cases": [
   {
    "id": "aiomysql-0.0.21",
    "name": "aiomysql",
    "version": "0.0.21",
    "released": "2020-11-26",
+   "complaint": "ModuleNotFoundError: No module named 'docker'",
    "tests": 213,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -24,11 +28,12 @@
    "name": "apispec",
    "version": "0.29.0",
    "released": "2018-01-05",
+   "complaint": "ModuleNotFoundError: No module named 'distutils'",
    "tests": 155,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -36,11 +41,12 @@
    "name": "azure-identity",
    "version": "1.0.1",
    "released": "2019-11-05",
+   "complaint": "TypeError: mock_response.<locals>.<lambda>() takes 0 positional arguments but 1 was given",
    "tests": 72,
    "baseline": 8,
    "alive": 8,
    "share": 0.1111,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -48,11 +54,12 @@
    "name": "azure-servicebus",
    "version": "7.5.0",
    "released": "2022-01-13",
+   "complaint": "ModuleNotFoundError: No module named 'devtools_testutils'",
    "tests": 363,
    "baseline": 8,
    "alive": 8,
    "share": 0.022,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -60,23 +67,48 @@
    "name": "base58",
    "version": "2.1.1",
    "released": "2021-10-30",
+   "complaint": "ModuleNotFoundError: No module named 'hamcrest'",
    "tests": 36,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 36,
+   "share": 1.0,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "base58-2.1.1",
+     "recipe": "3.8 | 2022-10-30 | pyhamcrest pytest-benchmark",
+     "tests": 36,
+     "amount": 1.05,
+     "round": 72714,
+     "committed": 8725709,
+     "proven": 36,
+     "verdict": "paid"
+    },
+    {
+     "hotkey": "5F2Rw5sJ817wgAoGSQJuyUvCVC71NivhLbFstFBNamDoLRT1",
+     "patient": "base58-2.1.1",
+     "recipe": "3.8 | 2022-10-30 | pyhamcrest pytest-benchmark",
+     "tests": 0,
+     "amount": 0.0,
+     "round": 72715,
+     "committed": 8725875,
+     "proven": 0,
+     "verdict": "too late"
+    }
+   ]
   },
   {
    "id": "binaryornot-0.4.4",
    "name": "binaryornot",
    "version": "0.4.4",
    "released": "2017-08-03",
+   "complaint": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc1 in position 0: invalid start byte",
    "tests": 46,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -84,11 +116,12 @@
    "name": "boto",
    "version": "2.49.0",
    "released": "2018-07-11",
+   "complaint": "NotImplementedError: Boto depends on the python rsa library to generate signed URLs for CloudFront",
    "tests": 1517,
    "baseline": 718,
    "alive": 718,
    "share": 0.4733,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -96,11 +129,12 @@
    "name": "crosshair-tool",
    "version": "0.0.10",
    "released": "2021-02-15",
+   "complaint": "ModuleNotFoundError: No module named 'pkg_resources'",
    "tests": 414,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -108,11 +142,12 @@
    "name": "eventlet",
    "version": "0.33.2",
    "released": "2022-11-17",
+   "complaint": "ModuleNotFoundError: No module named 'test'",
    "tests": 651,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -120,23 +155,37 @@
    "name": "fasteners",
    "version": "0.7.0",
    "released": "2015-06-04",
+   "complaint": "ModuleNotFoundError: No module named 'testtools'",
    "tests": 29,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 23,
+   "share": 0.7931,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "fasteners-0.7.0",
+     "recipe": "3.8 | 2017-11-20 | testtools",
+     "tests": 23,
+     "amount": 0.832758621,
+     "round": 72714,
+     "committed": 8725724,
+     "proven": 23,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "flake8-bugbear-22.1.11",
    "name": "flake8-bugbear",
    "version": "22.1.11",
    "released": "2022-01-12",
+   "complaint": "ModuleNotFoundError: No module named 'hypothesis'",
    "tests": 30,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -144,23 +193,37 @@
    "name": "fugue",
    "version": "0.6.1",
    "released": "2021-08-16",
+   "complaint": "error: unrecognized arguments: --cov=fugue --cov=fugue_test --cov=fugue_spark --cov=fugue_dask --cov=fugue_sql --cov-report=term-missing:skip-covered",
    "tests": 260,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 107,
+   "share": 0.4115,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "fugue-0.6.1",
+     "recipe": "3.9 | 2024-02-02 | pytest-cov",
+     "tests": 107,
+     "amount": 0.453721154,
+     "round": 72715,
+     "committed": 8725865,
+     "proven": 107,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "fuzzywuzzy-0.12.0",
    "name": "fuzzywuzzy",
    "version": "0.12.0",
    "released": "2016-09-14",
+   "complaint": "ModuleNotFoundError: No module named 'pycodestyle'",
    "tests": 48,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -168,11 +231,12 @@
    "name": "gitdb",
    "version": "4.0.1",
    "released": "2020-02-23",
+   "complaint": "FileNotFoundError: [Errno 2] No such file or directory: '/work/.git/objects/pack'",
    "tests": 24,
    "baseline": 11,
    "alive": 11,
    "share": 0.4583,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -180,59 +244,112 @@
    "name": "google-cloud-asset",
    "version": "0.10.0",
    "released": "2020-05-08",
+   "complaint": "",
    "tests": 40,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 36,
+   "share": 0.9,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "google-cloud-asset-0.10.0",
+     "recipe": "3.8 | 2022-10-25 | mock setuptools",
+     "tests": 36,
+     "amount": 0.945,
+     "round": 72714,
+     "committed": 8725717,
+     "proven": 36,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "google-cloud-os-config-1.0.0",
    "name": "google-cloud-os-config",
    "version": "1.0.0",
    "released": "2020-11-18",
+   "complaint": "ModuleNotFoundError: No module named 'distutils'",
    "tests": 138,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 136,
+   "share": 0.9855,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "google-cloud-os-config-1.0.0",
+     "recipe": "3.8 | 2021-11-18 | mock pytest-asyncio",
+     "tests": 136,
+     "amount": 1.086521739,
+     "round": 72715,
+     "committed": 8725868,
+     "proven": 136,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "google-cloud-os-login-0.3.0",
    "name": "google-cloud-os-login",
    "version": "0.3.0",
    "released": "2020-05-13",
+   "complaint": "ModuleNotFoundError: No module named 'mock'",
    "tests": 12,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 12,
+   "share": 1.0,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "google-cloud-os-login-0.3.0",
+     "recipe": "3.8 | 2021-05-13 | mock",
+     "tests": 12,
+     "amount": 1.0,
+     "round": 72713,
+     "committed": 8725638,
+     "proven": 12,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "google-cloud-texttospeech-2.10.0",
    "name": "google-cloud-texttospeech",
    "version": "2.10.0",
    "released": "2022-02-03",
+   "complaint": "ModuleNotFoundError: No module named 'pkg_resources'",
    "tests": 130,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 126,
+   "share": 0.9692,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "google-cloud-texttospeech-2.10.0",
+     "recipe": "3.9 | 2022-02-05 | mock pytest-asyncio setuptools",
+     "tests": 126,
+     "amount": 1.068576923,
+     "round": 72715,
+     "committed": 8725879,
+     "proven": 126,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "hatch-1.4.0",
    "name": "hatch",
    "version": "1.4.0",
    "released": "2022-08-07",
+   "complaint": "AssertionError: assert 'Standalone\\n...----------+\\n' == '            ...----------+\\n'",
    "tests": 1336,
    "baseline": 2,
    "alive": 2,
    "share": 0.0015,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -240,11 +357,12 @@
    "name": "importlib-metadata",
    "version": "4.11.4",
    "released": "2022-05-21",
+   "complaint": "ModuleNotFoundError: No module named 'test'",
    "tests": 82,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -252,11 +370,12 @@
    "name": "inflect",
    "version": "4.1.0",
    "released": "2020-02-04",
+   "complaint": "error: unrecognized arguments: --flake8 --black --cov",
    "tests": 65,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -264,11 +383,12 @@
    "name": "ipykernel",
    "version": "6.12.1",
    "released": "2022-04-04",
+   "complaint": "",
    "tests": 112,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -276,11 +396,12 @@
    "name": "ipython-genutils",
    "version": "0.2.0",
    "released": "2017-03-13",
+   "complaint": "ModuleNotFoundError: No module named 'nose'",
    "tests": 17,
    "baseline": 2,
    "alive": 2,
    "share": 0.1176,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -288,11 +409,12 @@
    "name": "kafka-python",
    "version": "1.2.1",
    "released": "2016-06-02",
+   "complaint": "SyntaxError: invalid syntax",
    "tests": 270,
    "baseline": 21,
    "alive": 21,
    "share": 0.0778,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -300,23 +422,12 @@
    "name": "kazoo",
    "version": "2.6.0",
    "released": "2018-11-15",
+   "complaint": "ModuleNotFoundError: No module named 'nose'",
    "tests": 337,
    "baseline": 19,
    "alive": 19,
    "share": 0.0564,
-   "price": 1.0,
-   "history": []
-  },
-  {
-   "id": "license-expression-0.8",
-   "name": "license-expression",
-   "version": "0.8",
-   "released": "2017-01-03",
-   "tests": 16,
-   "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -324,11 +435,12 @@
    "name": "microsoft-kiota-http",
    "version": "0.1.1",
    "released": "2022-10-25",
+   "complaint": "ModuleNotFoundError: No module named 'urllib3'",
    "tests": 33,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -336,11 +448,12 @@
    "name": "mkdocstrings",
    "version": "0.19.1",
    "released": "2022-12-13",
+   "complaint": "TypeError: Highlight.__init__() missing 1 required positional argument: 'md'",
    "tests": 15,
    "baseline": 1,
    "alive": 1,
    "share": 0.0667,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -348,11 +461,12 @@
    "name": "moto",
    "version": "1.1.6",
    "released": "2017-09-13",
+   "complaint": "ModuleNotFoundError: No module named 'boto.vendored.six.moves'",
    "tests": 1461,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -360,35 +474,62 @@
    "name": "nbclassic",
    "version": "0.3.5",
    "released": "2022-01-11",
+   "complaint": "ModuleNotFoundError: No module named 'pytest_tornasync'",
    "tests": 13,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 13,
+   "share": 1.0,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "nbclassic-0.3.5",
+     "recipe": "3.9 | 2022-01-13 | pytest-tornasync",
+     "tests": 13,
+     "amount": 1.0,
+     "round": 72713,
+     "committed": 8725641,
+     "proven": 13,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "oauth2client-4.1.2",
    "name": "oauth2client",
    "version": "4.1.2",
    "released": "2017-06-29",
+   "complaint": "ModuleNotFoundError: No module named 'mock'",
    "tests": 563,
    "baseline": 23,
-   "alive": 23,
-   "share": 0.0409,
-   "price": 1.0,
-   "history": []
+   "alive": 373,
+   "share": 0.6625,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "oauth2client-4.1.2",
+     "recipe": "3.8 | 2019-12-16 | django fasteners keyring mock",
+     "tests": 350,
+     "amount": 0.685390764,
+     "round": 72715,
+     "committed": 8725865,
+     "proven": 373,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "opentelemetry-propagator-b3-1.6.0",
    "name": "opentelemetry-propagator-b3",
    "version": "1.6.0",
    "released": "2021-10-13",
+   "complaint": "ModuleNotFoundError: No module named 'pkg_resources'",
    "tests": 28,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -396,47 +537,62 @@
    "name": "pastedeploy",
    "version": "3.0.1",
    "released": "2022-10-17",
+   "complaint": "error: unrecognized arguments: --cov",
    "tests": 27,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
-  },
-  {
-   "id": "pathvalidate-0.9.0",
-   "name": "pathvalidate",
-   "version": "0.9.0",
-   "released": "2016-11-13",
-   "tests": 44,
-   "baseline": 6,
-   "alive": 6,
-   "share": 0.1364,
-   "price": 1.0,
-   "history": []
+   "alive": 24,
+   "share": 0.8889,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "pastedeploy-3.0.1",
+     "recipe": "3.10 | 2022-10-19 | pytest-cov",
+     "tests": 24,
+     "amount": 0.933333333,
+     "round": 72714,
+     "committed": 8725720,
+     "proven": 24,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "patsy-0.5.1",
    "name": "patsy",
    "version": "0.5.1",
    "released": "2018-10-28",
+   "complaint": "ImportError: cannot import name 'Mapping' from 'collections'",
    "tests": 39,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 33,
+   "share": 0.8462,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "patsy-0.5.1",
+     "recipe": "3.8 | 2021-04-15 | coverage nose numpy",
+     "tests": 33,
+     "amount": 0.888461538,
+     "round": 72714,
+     "committed": 8725713,
+     "proven": 33,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "prettytable-3.4.0",
    "name": "prettytable",
    "version": "3.4.0",
    "released": "2022-08-25",
+   "complaint": "AttributeError: module pytest has no attribute lazy_fixture",
    "tests": 123,
    "baseline": 8,
    "alive": 8,
    "share": 0.065,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -444,11 +600,12 @@
    "name": "psygnal",
    "version": "0.7.0",
    "released": "2022-12-20",
+   "complaint": "error: unrecognized arguments: --mypy-ini-file=setup.cfg --cov=psygnal --cov-report=term-missing",
    "tests": 143,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -456,23 +613,37 @@
    "name": "pyjwt",
    "version": "1.7.0",
    "released": "2018-12-02",
+   "complaint": "error: unrecognized arguments: --cov-report --cov-config=.coveragerc --cov . ./tests",
    "tests": 175,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.0,
-   "history": []
+   "alive": 128,
+   "share": 0.7314,
+   "price": 1.1025,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "pyjwt-1.7.0",
+     "recipe": "3.8 | 2021-05-20 | cryptography ecdsa pytest-cov==2.5.1 pytest-runner==4.2",
+     "tests": 128,
+     "amount": 0.768,
+     "round": 72714,
+     "committed": 8725705,
+     "proven": 128,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "python-box-5.0.1",
    "name": "python-box",
    "version": "5.0.1",
    "released": "2020-07-13",
+   "complaint": "ModuleNotFoundError: No module named 'ruamel'",
    "tests": 124,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -480,11 +651,12 @@
    "name": "python-jenkins",
    "version": "1.2.1",
    "released": "2018-08-24",
+   "complaint": "ModuleNotFoundError: No module named 'mock'",
    "tests": 244,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -492,11 +664,12 @@
    "name": "ua-parser",
    "version": "0.10.0",
    "released": "2020-02-27",
+   "complaint": "ModuleNotFoundError: No module named 'yaml'",
    "tests": 10,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   },
   {
@@ -504,13 +677,232 @@
    "name": "unearth",
    "version": "0.3.1",
    "released": "2022-05-27",
+   "complaint": "ModuleNotFoundError: No module named 'flask'",
    "tests": 41,
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.0,
+   "price": 1.1025,
    "history": []
   }
  ],
- "verdicts": []
+ "verdicts": [
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "google-cloud-os-login-0.3.0",
+   "recipe": "3.8 | 2021-05-13 | mock",
+   "tests": 12,
+   "amount": 1.0,
+   "round": 72713,
+   "committed": 8725638,
+   "proven": 12,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "nbclassic-0.3.5",
+   "recipe": "3.9 | 2022-01-13 | pytest-tornasync",
+   "tests": 13,
+   "amount": 1.0,
+   "round": 72713,
+   "committed": 8725641,
+   "proven": 13,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "pyjwt-1.7.0",
+   "recipe": "3.8 | 2021-05-20 | cryptography ecdsa pytest-cov==2.5.1 pytest-runner==4.2",
+   "tests": 128,
+   "amount": 0.768,
+   "round": 72714,
+   "committed": 8725705,
+   "proven": 128,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "base58-2.1.1",
+   "recipe": "3.8 | 2022-10-30 | pyhamcrest pytest-benchmark",
+   "tests": 36,
+   "amount": 1.05,
+   "round": 72714,
+   "committed": 8725709,
+   "proven": 36,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "patsy-0.5.1",
+   "recipe": "3.8 | 2021-04-15 | coverage nose numpy",
+   "tests": 33,
+   "amount": 0.888461538,
+   "round": 72714,
+   "committed": 8725713,
+   "proven": 33,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "google-cloud-asset-0.10.0",
+   "recipe": "3.8 | 2022-10-25 | mock setuptools",
+   "tests": 36,
+   "amount": 0.945,
+   "round": 72714,
+   "committed": 8725717,
+   "proven": 36,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "pastedeploy-3.0.1",
+   "recipe": "3.10 | 2022-10-19 | pytest-cov",
+   "tests": 24,
+   "amount": 0.933333333,
+   "round": 72714,
+   "committed": 8725720,
+   "proven": 24,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "fasteners-0.7.0",
+   "recipe": "3.8 | 2017-11-20 | testtools",
+   "tests": 23,
+   "amount": 0.832758621,
+   "round": 72714,
+   "committed": 8725724,
+   "proven": 23,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "oauth2client-4.1.2",
+   "recipe": "3.8 | 2019-12-16 | django fasteners keyring mock",
+   "tests": 350,
+   "amount": 0.685390764,
+   "round": 72715,
+   "committed": 8725865,
+   "proven": 373,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "fugue-0.6.1",
+   "recipe": "3.9 | 2024-02-02 | pytest-cov",
+   "tests": 107,
+   "amount": 0.453721154,
+   "round": 72715,
+   "committed": 8725865,
+   "proven": 107,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "google-cloud-os-config-1.0.0",
+   "recipe": "3.8 | 2021-11-18 | mock pytest-asyncio",
+   "tests": 136,
+   "amount": 1.086521739,
+   "round": 72715,
+   "committed": 8725868,
+   "proven": 136,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "google-cloud-texttospeech-2.10.0",
+   "recipe": "3.9 | 2022-02-05 | mock pytest-asyncio setuptools",
+   "tests": 126,
+   "amount": 1.068576923,
+   "round": 72715,
+   "committed": 8725879,
+   "proven": 126,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5F2Rw5sJ817wgAoGSQJuyUvCVC71NivhLbFstFBNamDoLRT1",
+   "patient": "base58-2.1.1",
+   "recipe": "3.8 | 2022-10-30 | pyhamcrest pytest-benchmark",
+   "tests": 0,
+   "amount": 0.0,
+   "round": 72715,
+   "committed": 8725875,
+   "proven": 0,
+   "verdict": "too late"
+  }
+ ],
+ "tasks": [
+  {
+   "patient": "base58-2.1.1",
+   "removed": "base58/__init__.py::b58encode_check",
+   "notice": 5,
+   "keep": 31
+  },
+  {
+   "patient": "fasteners-0.7.0",
+   "removed": "fasteners/process_lock.py::_InterProcessLock._do_open",
+   "notice": 3,
+   "keep": 20
+  },
+  {
+   "patient": "fugue-0.6.1",
+   "removed": "fugue/_utils/interfaceless.py::DataFrameParam.to_input_data",
+   "notice": 3,
+   "keep": 104
+  },
+  {
+   "patient": "google-cloud-asset-0.10.0",
+   "removed": "google/cloud/asset_v1beta1/gapic/transports/asset_service_grpc_transport.py::AssetServiceGrpcTransport.export_assets",
+   "notice": 2,
+   "keep": 34
+  },
+  {
+   "patient": "google-cloud-os-config-1.0.0",
+   "removed": "google/cloud/osconfig_v1/services/os_config_service/transports/base.py::OsConfigServiceTransport.get_patch_deployment",
+   "notice": 1,
+   "keep": 135
+  },
+  {
+   "patient": "google-cloud-os-login-0.3.0",
+   "removed": "google/cloud/oslogin_v1/proto/oslogin_pb2_grpc.py::OsLoginServiceStub.__init__",
+   "notice": 12,
+   "keep": 0
+  },
+  {
+   "patient": "google-cloud-texttospeech-2.10.0",
+   "removed": "google/cloud/texttospeech_v1/services/text_to_speech/transports/base.py::TextToSpeechTransport._prep_wrapped_messages",
+   "notice": 6,
+   "keep": 120
+  },
+  {
+   "patient": "nbclassic-0.3.5",
+   "removed": "nbclassic/shim.py::NBAPP_TO_SVAPP_SHIM_MSG",
+   "notice": 1,
+   "keep": 12
+  },
+  {
+   "patient": "oauth2client-4.1.2",
+   "removed": "oauth2client/service_account.py::_datetime_to_secs",
+   "notice": 6,
+   "keep": 367
+  },
+  {
+   "patient": "pastedeploy-3.0.1",
+   "removed": "paste/deploy/loadwsgi.py::NicerConfigParser.defaults",
+   "notice": 22,
+   "keep": 2
+  },
+  {
+   "patient": "patsy-0.5.1",
+   "removed": "patsy/origin.py::Origin.__eq__",
+   "notice": 2,
+   "keep": 31
+  },
+  {
+   "patient": "pyjwt-1.7.0",
+   "removed": "jwt/__main__.py::build_argparser",
+   "notice": 8,
+   "keep": 120
+  }
+ ]
 }

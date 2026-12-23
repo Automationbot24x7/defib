@@ -2,6 +2,8 @@
 
 **A Bittensor subnet that brings dead software back to life.**
 
+[![check](https://github.com/Automationbot24x7/defib/actions/workflows/check.yml/badge.svg)](https://github.com/Automationbot24x7/defib/actions/workflows/check.yml)
+
 Most old software no longer runs. Nobody broke it. The parts it was built on moved, and the
 list of parts that once worked was never written down.
 
@@ -14,6 +16,7 @@ a trusted answer key, the raw material that teams who train and grade coding age
 
 - Live on the Bittensor test network: **NetUID 766**
 - Live ward: https://automationbot24x7.github.io/defib/
+- Film, two minutes: https://automationbot24x7.github.io/defib/film.mp4
 - Track: Build a Subnet, 2026 Bittensor Global Hackathon
 
 ## The problem, measured
