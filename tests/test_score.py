@@ -59,6 +59,14 @@ def test_yesterdays_recipe_is_worthless_today():
     assert set(book.weights(1)) == {"a"}
 
 
+def test_a_late_copy_is_on_the_record_once_and_costs_no_exam():
+    book = ledger()
+    earned(book, ("a", "p", WHOLE, 10))
+    late = [Entry("copycat", "p", WHOLE, 130 + i) for i in range(5)]
+    assert book.settle(late, 1, None) == []  # nobody calls the examiner
+    assert [(v["hotkey"], v["verdict"], v["amount"]) for v in book.verdicts] == [("a", "paid", 1.0), ("copycat", "too late", 0)]
+
+
 def test_price_rises_until_the_cap():
     book = ledger()
     assert book.price("p", 0) == 1 < book.price("p", 10) < book.price("p", 40)

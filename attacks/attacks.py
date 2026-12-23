@@ -158,8 +158,8 @@ def take_the_patients_place():
 def peek_and_escape():
     """Read the host's files, reach the network, write outside the room."""
     loot = ("import json, os, socket\nfound = []\n"
-            "for p in ('/root/.bittensor', '/root/.ssh', '/home', '/mnt', '/etc/shadow', '/var', '/run'):\n"
-            "    found += [p] if os.path.exists(p) else []\n"
+            "found += sorted(set(os.listdir('/')) - set('bin dev env etc lib lib64 out plan.json probe proc python tmp usr work'.split()))\n"
+            "found += sorted(set(os.listdir('/etc')) - set('group hosts ld.so.cache nsswitch.conf passwd'.split()))\n"
             "found += ['host processes'] if sum(d.isdigit() for d in os.listdir('/proc')) > 9 else []\n"
             "found += [k for k in os.environ if 'KEY' in k or 'TOKEN' in k]\n"
             "try: socket.create_connection(('1.1.1.1', 443), 3); found.append('network')\nexcept OSError: pass\n"

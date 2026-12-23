@@ -90,7 +90,11 @@ class Ledger:
     def settle(self, entries, round: int, examine) -> list[Credit]:
         """`examine(patient, recipe)` returns the set of test functions proven alive."""
         done, new = {}, []
-        for e in self.queue(entries, round):
+        queue, late = self.queue(entries, round), {}
+        for e in sorted(set(entries) - set(queue), key=lambda e: e.order):
+            if e.patient in self.cases and self.cases[e.patient].share >= DISCHARGED:
+                late.setdefault(e.hotkey, e)  # one line per miner, so nobody can flood the public record
+        for e in queue:
             case, proven, why = self.cases[e.patient], set(), ""
             try:
                 recipe = Recipe.parse(e.recipe)
@@ -111,6 +115,9 @@ class Ledger:
                 new.append(credit)
             self.verdicts.append({**asdict(credit), "committed": e.committed, "proven": len(proven),
                                   "verdict": why or ("paid" if credit.amount else "nothing new" if proven else "still dead")})
+        for e in late.values():
+            self.verdicts.append({**asdict(Credit(e.hotkey, e.patient, e.recipe, 0, 0.0, round)),
+                                  "committed": e.committed, "proven": 0, "verdict": "too late"})
         return new
 
     def weights(self, round: int) -> dict[str, float]:

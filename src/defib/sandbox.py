@@ -2,7 +2,8 @@
 
 Installing never runs third-party code: only ready-made wheels are accepted and nothing
 from them is imported. All of it runs for the first time inside bubblewrap, which has no
-network, no view of the host's files and hard limits on time, memory and disk.
+network, no view of the host's files and hard limits on time, memory and disk. The room
+looks the same on every machine: Python is in /python, the parts in /env, the tests in /work.
 """
 import base64
 import csv
@@ -74,14 +75,28 @@ def install(recipe: Recipe, name: str, version: str, env: Path) -> list[str]:
     extras = me[me.index("["):me.index("]") + 1] if "[" in me else ""
     parts.setdefault("pytest", "pytest")
     chosen = [normal(name), *(n for n, p in parts.items() if p not in (n, "pytest"))]
-    _uv("venv", "-q", "--python", PYTHONS[recipe.python], str(env), seconds=300)
+    _uv("venv", "-q", "--relocatable", "--python", PYTHONS[recipe.python], str(env), seconds=300)
     _uv("pip", "install", "-q", "--python", str(env / "bin/python"), "--only-binary", ":all:",
         "--default-index", INDEX, "--exclude-newer", recipe.date,
         *(x for n in chosen for x in ("--exclude-newer-package", f"{n}={GENESIS}")),
         *(x for n in PYTEST if n not in chosen and recipe.date < PYTEST_FROM
           for x in ("--exclude-newer-package", f"{n}={PYTEST_FROM}")),
         f"{name}{extras}=={version}", *parts.values(), seconds=240)
-    return _uv("pip", "freeze", "-q", "--python", str(env / "bin/python"), seconds=60).split()
+    installed = _uv("pip", "freeze", "-q", "--python", str(env / "bin/python"), seconds=60).split()
+    _move_in(env)
+    return installed
+
+
+def _move_in(env: Path):
+    """Point the environment at /python, and remember next to it where this machine keeps that Python."""
+    link, real = env / "bin/python", Path(os.readlink(env / "bin/python"))
+    home = env.with_name("python")
+    home.unlink(missing_ok=True)
+    home.symlink_to(real.parent.parent)
+    link.unlink()
+    link.symlink_to(f"/python/bin/{real.name}")
+    config = env / "pyvenv.cfg"
+    config.write_text(re.sub(r"(?m)^home = .*$", "home = /python/bin", config.read_text("utf8")), "utf8")
 
 
 def site_packages(env: Path) -> Path:
@@ -172,13 +187,13 @@ def run(env: Path, source: Path, roots: list[str], room: Path, plan: dict | None
     out.mkdir(parents=True)
     shutil.copytree(source, work)
     subprocess.run(["chmod", "-R", "a+rwX", str(out), str(work)], check=True)
-    python_home = Path(os.readlink(env / "bin/python")).parent.parent
     setenv = {
-        "HOME": "/tmp", "USER": "tester", "PATH": f"{env}/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "TZ": "UTC",
+        "HOME": "/tmp", "USER": "tester", "PATH": "/env/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "TZ": "UTC",
         "PYTHONPATH": "/probe", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONPYCACHEPREFIX": "/tmp/pycache", "DEFIB_TEST_SECONDS": str(TEST_SECONDS),
     }
-    binds = [(PROBE, "/probe"), (python_home, python_home), (env, env), ("/etc/ld.so.cache", "/etc/ld.so.cache"),
+    binds = [(PROBE, "/probe"), (env.with_name("python").resolve(), "/python"), (env, "/env"),
+             ("/etc/ld.so.cache", "/etc/ld.so.cache"),
              *((f, f"/etc/{f.name}") for f in sorted((PROBE / "etc").iterdir()))]
     if plan:
         (room / "plan.json").write_text(json.dumps(plan))
@@ -193,7 +208,7 @@ def run(env: Path, source: Path, roots: list[str], room: Path, plan: dict | None
         *(str(x) for a, b in binds for x in ("--ro-bind", a, b)),
         "--bind", str(out), "/out", "--bind", str(work), "/work", "--chdir", "/work", "--clearenv",
         *(x for k, v in setenv.items() for x in ("--setenv", k, v)),
-        f"{env}/bin/python", "-m", "pytest", "-q", "-p", "defib_probe", "-p", "no:cacheprovider",
+        "/env/bin/python", "-m", "pytest", "-q", "-p", "defib_probe", "-p", "no:cacheprovider",
         "-p", "no:randomly", "--continue-on-collection-errors", "--maxfail=0", *roots]
     start = time.monotonic()
     with open(room / "log.txt", "w+b") as log:
