@@ -133,10 +133,13 @@ the results. You do not have to trust us, and neither does another validator.
 ### Mine
 
 ```bash
-btcli wallet create --wallet.name me --wallet.hotkey miner
-btcli subnet register --netuid 766 --network test --wallet.name me --wallet.hotkey miner
+btcli wallet create --wallet me --wallet-hotkey miner
+btcli subnet register --netuid 766 --network test --wallet me --wallet-hotkey miner
 defib mine --wallet me --hotkey miner
 ```
+
+Joining costs about 0.0005 test TAO. Test TAO is free from the
+[faucet](https://taoswap.org/testnet-faucet). The miner opens no port and needs no public address.
 
 This starts the example miner. It is the floor, not the goal. Better search, better reading of
 error messages and better knowledge of old software all pay directly.

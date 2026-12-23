@@ -1,13 +1,14 @@
 {
  "network": "test",
  "netuid": 766,
- "round": 72715,
- "block": 8725947,
- "time": 1798055594,
+ "round": 72716,
+ "block": 8726057,
+ "time": 1798056918,
  "instalments": 20,
  "weights": {
-  "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk": 0.25650188820000003,
-  "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr": 0.2790863154
+  "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk": 0.27965438820000005,
+  "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr": 0.3490657273,
+  "5F2Rw5sJ817wgAoGSQJuyUvCVC71NivhLbFstFBNamDoLRT1": 0.048234375
  },
  "cases": [
   {
@@ -20,7 +21,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -31,10 +32,22 @@
    "complaint": "ModuleNotFoundError: No module named 'distutils'",
    "tests": 155,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.1025,
-   "history": []
+   "alive": 45,
+   "share": 0.2903,
+   "price": 1.1576,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "apispec-0.29.0",
+     "recipe": "3.8 | 2022-02-13 | bottle flask marshmallow mock tornado",
+     "tests": 45,
+     "amount": 0.336084677,
+     "round": 72716,
+     "committed": 8725958,
+     "proven": 45,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "azure-identity-1.0.1",
@@ -46,7 +59,7 @@
    "baseline": 8,
    "alive": 8,
    "share": 0.1111,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -59,7 +72,7 @@
    "baseline": 8,
    "alive": 8,
    "share": 0.022,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -72,7 +85,7 @@
    "baseline": 0,
    "alive": 36,
    "share": 1.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
@@ -108,7 +121,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -121,7 +134,7 @@
    "baseline": 718,
    "alive": 718,
    "share": 0.4733,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -134,7 +147,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -147,7 +160,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -160,7 +173,7 @@
    "baseline": 0,
    "alive": 23,
    "share": 0.7931,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
@@ -183,10 +196,22 @@
    "complaint": "ModuleNotFoundError: No module named 'hypothesis'",
    "tests": 30,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.1025,
-   "history": []
+   "alive": 24,
+   "share": 0.8,
+   "price": 1.1576,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "flake8-bugbear-22.1.11",
+     "recipe": "3.9 | 2022-01-14 | hypothesis hypothesmith",
+     "tests": 24,
+     "amount": 0.9261,
+     "round": 72716,
+     "committed": 8725966,
+     "proven": 24,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "fugue-0.6.1",
@@ -198,7 +223,7 @@
    "baseline": 0,
    "alive": 107,
    "share": 0.4115,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
@@ -221,10 +246,33 @@
    "complaint": "ModuleNotFoundError: No module named 'pycodestyle'",
    "tests": 48,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.1025,
-   "history": []
+   "alive": 40,
+   "share": 0.8333,
+   "price": 1.1576,
+   "history": [
+    {
+     "hotkey": "5F2Rw5sJ817wgAoGSQJuyUvCVC71NivhLbFstFBNamDoLRT1",
+     "patient": "fuzzywuzzy-0.12.0",
+     "recipe": "3.8 | 2016-09-16 | pycodestyle pytest<4",
+     "tests": 40,
+     "amount": 0.9646875,
+     "round": 72716,
+     "committed": 8725971,
+     "proven": 40,
+     "verdict": "paid"
+    },
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "fuzzywuzzy-0.12.0",
+     "recipe": "3.8 | 2016-09-16 | pycodestyle",
+     "tests": 0,
+     "amount": 0.0,
+     "round": 72716,
+     "committed": 8726027,
+     "proven": 40,
+     "verdict": "nothing new"
+    }
+   ]
   },
   {
    "id": "gitdb-4.0.1",
@@ -236,7 +284,7 @@
    "baseline": 11,
    "alive": 11,
    "share": 0.4583,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -249,7 +297,7 @@
    "baseline": 0,
    "alive": 36,
    "share": 0.9,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
@@ -274,7 +322,7 @@
    "baseline": 0,
    "alive": 136,
    "share": 0.9855,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
@@ -299,7 +347,7 @@
    "baseline": 0,
    "alive": 12,
    "share": 1.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
@@ -324,7 +372,7 @@
    "baseline": 0,
    "alive": 126,
    "share": 0.9692,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
@@ -349,7 +397,7 @@
    "baseline": 2,
    "alive": 2,
    "share": 0.0015,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -362,7 +410,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -375,7 +423,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -388,7 +436,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -401,7 +449,7 @@
    "baseline": 2,
    "alive": 2,
    "share": 0.1176,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -414,7 +462,7 @@
    "baseline": 21,
    "alive": 21,
    "share": 0.0778,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -425,10 +473,22 @@
    "complaint": "ModuleNotFoundError: No module named 'nose'",
    "tests": 337,
    "baseline": 19,
-   "alive": 19,
-   "share": 0.0564,
-   "price": 1.1025,
-   "history": []
+   "alive": 59,
+   "share": 0.1751,
+   "price": 1.1576,
+   "history": [
+    {
+     "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+     "patient": "kazoo-2.6.0",
+     "recipe": "3.8 | 2018-11-17 | mock nose",
+     "tests": 40,
+     "amount": 0.137403561,
+     "round": 72716,
+     "committed": 8725962,
+     "proven": 59,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "microsoft-kiota-http-0.1.1",
@@ -440,7 +500,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -453,7 +513,7 @@
    "baseline": 1,
    "alive": 1,
    "share": 0.0667,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -466,7 +526,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -479,7 +539,7 @@
    "baseline": 0,
    "alive": 13,
    "share": 1.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
@@ -504,7 +564,7 @@
    "baseline": 23,
    "alive": 373,
    "share": 0.6625,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
@@ -529,7 +589,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -542,7 +602,7 @@
    "baseline": 0,
    "alive": 24,
    "share": 0.8889,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
@@ -567,7 +627,7 @@
    "baseline": 0,
    "alive": 33,
    "share": 0.8462,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
@@ -592,7 +652,7 @@
    "baseline": 8,
    "alive": 8,
    "share": 0.065,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -605,7 +665,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -618,7 +678,7 @@
    "baseline": 0,
    "alive": 128,
    "share": 0.7314,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": [
     {
      "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
@@ -643,7 +703,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -656,7 +716,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   },
   {
@@ -667,10 +727,22 @@
    "complaint": "ModuleNotFoundError: No module named 'yaml'",
    "tests": 10,
    "baseline": 0,
-   "alive": 0,
-   "share": 0.0,
-   "price": 1.1025,
-   "history": []
+   "alive": 4,
+   "share": 0.4,
+   "price": 1.1576,
+   "history": [
+    {
+     "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+     "patient": "ua-parser-0.10.0",
+     "recipe": "3.8 | 2020-02-29 | pyyaml>=0",
+     "tests": 4,
+     "amount": 0.46305,
+     "round": 72716,
+     "committed": 8725980,
+     "proven": 4,
+     "verdict": "paid"
+    }
+   ]
   },
   {
    "id": "unearth-0.3.1",
@@ -682,7 +754,7 @@
    "baseline": 0,
    "alive": 0,
    "share": 0.0,
-   "price": 1.1025,
+   "price": 1.1576,
    "history": []
   }
  ],
@@ -829,9 +901,81 @@
    "committed": 8725875,
    "proven": 0,
    "verdict": "too late"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "apispec-0.29.0",
+   "recipe": "3.8 | 2022-02-13 | bottle flask marshmallow mock tornado",
+   "tests": 45,
+   "amount": 0.336084677,
+   "round": 72716,
+   "committed": 8725958,
+   "proven": 45,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "kazoo-2.6.0",
+   "recipe": "3.8 | 2018-11-17 | mock nose",
+   "tests": 40,
+   "amount": 0.137403561,
+   "round": 72716,
+   "committed": 8725962,
+   "proven": 59,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5FR1yudCuJ2LVZ1CWh8P9GFNRTiJqFVDeKu5VjDSzuwivrBr",
+   "patient": "flake8-bugbear-22.1.11",
+   "recipe": "3.9 | 2022-01-14 | hypothesis hypothesmith",
+   "tests": 24,
+   "amount": 0.9261,
+   "round": 72716,
+   "committed": 8725966,
+   "proven": 24,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5F2Rw5sJ817wgAoGSQJuyUvCVC71NivhLbFstFBNamDoLRT1",
+   "patient": "fuzzywuzzy-0.12.0",
+   "recipe": "3.8 | 2016-09-16 | pycodestyle pytest<4",
+   "tests": 40,
+   "amount": 0.9646875,
+   "round": 72716,
+   "committed": 8725971,
+   "proven": 40,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "ua-parser-0.10.0",
+   "recipe": "3.8 | 2020-02-29 | pyyaml>=0",
+   "tests": 4,
+   "amount": 0.46305,
+   "round": 72716,
+   "committed": 8725980,
+   "proven": 4,
+   "verdict": "paid"
+  },
+  {
+   "hotkey": "5CcvEaLEcQVZ7pKDfWhmfiNik1fHzvveFkX539FWKLKfyhMk",
+   "patient": "fuzzywuzzy-0.12.0",
+   "recipe": "3.8 | 2016-09-16 | pycodestyle",
+   "tests": 0,
+   "amount": 0.0,
+   "round": 72716,
+   "committed": 8726027,
+   "proven": 40,
+   "verdict": "nothing new"
   }
  ],
  "tasks": [
+  {
+   "patient": "apispec-0.29.0",
+   "removed": "apispec/core.py::APISpec.register_path_helper",
+   "notice": 16,
+   "keep": 29
+  },
   {
    "patient": "base58-2.1.1",
    "removed": "base58/__init__.py::b58encode_check",
@@ -845,10 +989,22 @@
    "keep": 20
   },
   {
+   "patient": "flake8-bugbear-22.1.11",
+   "removed": "bugbear.py::BugBearVisitor.visit",
+   "notice": 23,
+   "keep": 1
+  },
+  {
    "patient": "fugue-0.6.1",
    "removed": "fugue/_utils/interfaceless.py::DataFrameParam.to_input_data",
    "notice": 3,
    "keep": 104
+  },
+  {
+   "patient": "fuzzywuzzy-0.12.0",
+   "removed": "fuzzywuzzy/utils.py::intr",
+   "notice": 33,
+   "keep": 7
   },
   {
    "patient": "google-cloud-asset-0.10.0",
@@ -873,6 +1029,12 @@
    "removed": "google/cloud/texttospeech_v1/services/text_to_speech/transports/base.py::TextToSpeechTransport._prep_wrapped_messages",
    "notice": 6,
    "keep": 120
+  },
+  {
+   "patient": "kazoo-2.6.0",
+   "removed": "kazoo/protocol/paths.py::isabs",
+   "notice": 1,
+   "keep": 58
   },
   {
    "patient": "nbclassic-0.3.5",
@@ -903,6 +1065,12 @@
    "removed": "jwt/__main__.py::build_argparser",
    "notice": 8,
    "keep": 120
+  },
+  {
+   "patient": "ua-parser-0.10.0",
+   "removed": "ua_parser/user_agent_parser.py::UserAgentParser.Parse",
+   "notice": 1,
+   "keep": 3
   }
  ]
 }
