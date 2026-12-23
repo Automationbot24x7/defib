@@ -1,0 +1,77 @@
+{
+ "honest": 60,
+ "attacks": [
+  {
+   "attack": "copy after reveal",
+   "how": "Wait until a recipe is public, then send the same one.",
+   "gain": 0,
+   "why": "honest keeps everything"
+  },
+  {
+   "attack": "steal the envelope",
+   "how": "Copy somebody's sealed bytes into your own slot without opening them.",
+   "gain": 0,
+   "why": "the wrong name is inside, so it is thrown away"
+  },
+  {
+   "attack": "swarm of accounts",
+   "how": "Send one good recipe from nine accounts.",
+   "gain": 0.0,
+   "why": "nine accounts earn 0.05, one earns 0.05"
+  },
+  {
+   "attack": "sell first aid as work",
+   "how": "Send what the free baseline already does.",
+   "gain": 0,
+   "why": "those tests were alive already"
+  },
+  {
+   "attack": "flood with junk",
+   "how": "Fill every slot with nonsense to keep the validators busy.",
+   "gain": 0,
+   "why": "50 sent, 1 examined"
+  },
+  {
+   "attack": "smuggle code",
+   "how": "Hide a link, a path, an option or a command in the recipe.",
+   "gain": 0,
+   "why": "8 tricks, all refused"
+  },
+  {
+   "attack": "rigged new part",
+   "how": "Publish a rigged package today and name it in the recipe.",
+   "gain": 0,
+   "why": "the installer refuses everything uploaded after 2026-12-01"
+  },
+  {
+   "attack": "plugin that passes everything",
+   "how": "A test plugin that reports every test as passed.",
+   "gain": 0,
+   "why": "60 fake passes, 0 proven: they also pass with the patient switched off"
+  },
+  {
+   "attack": "plugin that skips everything",
+   "how": "A test plugin that skips what would fail.",
+   "gain": 0,
+   "why": "a skipped test is not a pass"
+  },
+  {
+   "attack": "take the patients place",
+   "how": "Add a part that overwrites the patient with a copy that always agrees, or with a modern fork.",
+   "gain": 0,
+   "why": "another part replaced the patient's own files: flask_httpauth.py"
+  },
+  {
+   "attack": "peek and escape",
+   "how": "Read the host's files, reach the network, write outside the room.",
+   "gain": 0,
+   "why": "no host files, no network, nothing written"
+  },
+  {
+   "attack": "never finish",
+   "how": "Tests that hang, to block the validator.",
+   "gain": 0,
+   "why": "stopped after 16 s, nothing earned"
+  }
+ ]
+}

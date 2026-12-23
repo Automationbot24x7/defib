@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defib: a Bittensor subnet that brings dead software back to life</title>
+<meta name="description" content="Miners find the lost list of parts that makes an old release run again. Its own tests are the proof.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf3ec'/%3E%3Cpath d='M2 19h8l3-13 5 21 3-8h9' fill='none' stroke='%23c8102e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#">Defib</a>
+  <nav><a href="#ward">Ward</a><a href="#round">One round</a><a href="#exercise">Exercise</a><a href="#cheats">Attacks</a><a href="https://github.com/Automationbot24x7/defib">Code</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Defib brings dead software back to life</h1>
+  <p class="lead">Most old software no longer runs, because the parts it was built on moved on. On this Bittensor subnet, miners find the lost list of parts that wakes it up. The software's own tests are the proof.</p>
+  <figure class="monitor">
+    <div class="chart">
+      <div><b id="h-name">google-cloud-os-login 0.3.0</b><span id="h-born">released 2020-05-13</span></div>
+      <div class="says" id="h-says"></div>
+      <div class="count"><b id="h-count">0</b><span id="h-of">of 12 tests alive</span></div>
+    </div>
+    <canvas id="hero"></canvas>
+    <figcaption><span>Recipe</span><code id="h-recipe"></code></figcaption>
+  </figure>
+  <dl class="numbers">
+    <div><dt>dead releases in the ward</dt><dd id="n-patients">40</dd></div>
+    <div><dt>of their own tests</dt><dd id="n-tests">9,436</dd></div>
+    <div><dt>alive after free first aid</dt><dd id="n-aid">821</dd></div>
+    <div><dt>alive now</dt><dd id="n-now">821</dd></div>
+  </dl>
+</section>
+
+<section id="ward">
+  <h2>The ward</h2>
+  <p class="lead">Each strip is one real release, drawn at random from the most downloaded packages. A flat red line means the free tricks were not enough. The price of a patient rises every round until somebody wakes it.</p>
+  <p class="status" id="status">Reading the latest round.</p>
+  <h3 id="up-title">On their feet</h3>
+  <div class="beds" id="up"></div>
+  <h3>Waiting for a recipe</h3>
+  <div class="beds" id="waiting"></div>
+</section>
+
+<section id="round">
+  <h2>One round</h2>
+  <ol class="steps">
+    <li><h3>Seal</h3><p>A miner puts a one-line recipe on chain in an envelope with a public time lock. Nobody can read it, not even the validators. The miner runs no server.</p></li>
+    <li><h3>Open</h3><p>The round closes and the chain opens every envelope by itself. Everybody reads the same recipes from the same place.</p></li>
+    <li><h3>Exam</h3><p>The patient's own tests run in a sealed room. Then every function of the patient is switched off and they run again. A test that is still happy proves nothing. Then the switches go back on, and it must pass once more.</p></li>
+    <li><h3>Pay</h3><p>Every newly proven test pays once, to the recipe that was sealed first. Copies and extra accounts earn nothing. What nobody earned is burned.</p></li>
+    <li><h3>Cut</h3><p>Public randomness picks one function and removes it. The tests that notice become the answer key of a new repair exercise.</p></li>
+  </ol>
+</section>
+
+<section id="exercise">
+  <h2>What a revival leaves behind</h2>
+  <p class="lead">Teams that train and grade coding agents need real programs that run, with a fault in them and a check that cannot be fooled. Building the running environment is the slow part. Here it is the proof of work.</p>
+  <div class="tasks" id="tasks"></div>
+</section>
+
+<section id="cheats">
+  <h2>We tried to cheat</h2>
+  <p class="lead">Twelve scripted attacks run against the real exam and the real ledger. Each one must earn nothing, while the honest recipe keeps earning.</p>
+  <div class="cheats" id="attack-list"></div>
+</section>
+
+<section id="self">
+  <h2>Hold an exam yourself</h2>
+  <p class="lead">Every verdict on this page can be repeated on any Linux machine. The release, the date, the Python build and the recipe are all fixed.</p>
+  <pre><code id="self-code">git clone https://github.com/Automationbot24x7/defib &amp;&amp; cd defib
+pip install -e .
+defib exam google-cloud-os-login-0.3.0 "3.8 | 2021-05-13 | mock"</code></pre>
+</section>
+</main>
+
+<footer><p>Defib is live on the Bittensor test network as subnet 766. Built for the 2026 Bittensor Global Hackathon. <a href="https://github.com/Automationbot24x7/defib">Source and attack scripts</a>, MIT licence.</p></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

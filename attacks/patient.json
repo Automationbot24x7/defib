@@ -1,0 +1,11 @@
+{
+ "name": "flask-httpauth",
+ "version": "4.2.0",
+ "released": "2020-11-16",
+ "url": "https://files.pythonhosted.org/packages/2d/6a/e458a74c909899d136aa76cb4d707f0f600fba6ca0d603de681e8fcac91f/Flask-HTTPAuth-4.2.0.tar.gz",
+ "sha256": "8c7e49e53ce7dc14e66fe39b9334e4b7ceb8d0b99a6ba1c3562bb528ef9da84a",
+ "roots": [
+  "./tests"
+ ],
+ "tests": 57
+}

@@ -1,0 +1,107 @@
+"""The ward: a fixed public list of dead releases, waiting to be revived.
+
+Nobody picks favourites. Releases are drawn at random from the most downloaded packages,
+and one is admitted only if it can be installed at all, its licence allows reuse, and the
+free baseline leaves more than half of its own tests dead.
+"""
+import hashlib
+import json
+import random
+import re
+import shutil
+import tarfile
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from pathlib import Path
+
+from .clues import complaint
+from .exam import Patient, archive_files, exam, fetch, test_roots
+from .solve import first_aid
+
+LICENCES = re.compile(r"MIT|BSD|Apache|ISC|Python Software Foundation|Zlib|Unlicense|Public Domain", re.I)
+MIN_TESTS, MAX_TESTS = 10, 2000
+
+
+def _get(url: str, accept: str = "*/*") -> bytes:
+    request = urllib.request.Request(url, headers={"Accept": accept, "User-Agent": "defib"})
+    with urllib.request.urlopen(request, timeout=30) as r:
+        return r.read(20_000_000)
+
+
+def draw(name: str) -> Patient | None:
+    """One old release of this package, chosen by chance, if it has a wheel, a source archive and tests."""
+    if name.startswith("pytest"):
+        return None  # the exam itself runs on pytest, so its plugins cannot be patients
+    index = json.loads(_get(f"https://pypi.org/simple/{name}/", "application/vnd.pypi.simple.v1+json"))
+    wheels, sources = set(), {}
+    for f in index["files"]:
+        day = f.get("upload-time", "")[:10]
+        if f.get("yanked") or not "2015-01-01" <= day <= "2022-12-31":
+            continue
+        if f["filename"].endswith("-none-any.whl") and "py3" in f["filename"].split("-")[-3]:
+            wheels.add(f["filename"].split("-")[1])
+        m = re.fullmatch(r".+?-(\d+(?:\.\d+)*)\.(tar\.gz|zip)", f["filename"])
+        if m and f.get("size", 0) < 2_000_000:
+            sources[m[1]] = f["url"], day
+    versions = sorted(wheels & sources.keys())
+    if not versions:
+        return None
+    version = random.Random(name).choice(versions)
+    info = json.loads(_get(f"https://pypi.org/pypi/{name}/{version}/json"))["info"]
+    words = " ".join([info.get("license") or "", *(c for c in info["classifiers"] if "License" in c)])
+    if not LICENCES.search(words[:500]):
+        return None
+    raw = _get(sources[version][0])
+    files = archive_files(raw)
+    roots, tests = test_roots(files)
+    if not MIN_TESTS <= tests <= MAX_TESTS or any(f.endswith((".pyx", ".c", ".cpp", ".rs")) for f in files):
+        return None
+    return Patient(name, version, sources[version][1], sources[version][0], hashlib.sha256(raw).hexdigest(), roots, tests)
+
+
+def triage(patient: Patient, cache: Path, room: Path) -> dict | None:
+    """Give first aid. If that is not enough, return the patient's ward entry."""
+    alive, tried, installs, says = set(), [], 0, ""
+    for recipe in first_aid(patient, fetch(patient, cache)):
+        result = exam(patient, recipe, cache, room)
+        installs += not result.error
+        says = complaint(result.log) or says
+        alive |= result.proven
+        tried.append({"recipe": str(recipe), "alive": len(result.proven), "error": result.error[-200:]})
+        if len(alive) >= patient.tests / 2:
+            return None
+    if not installs:
+        return None
+    return {**asdict(patient), "complaint": says, "first_aid": tried, "already_alive": sorted(alive)}
+
+
+def build(names: list[str], home: Path, workers: int, say=print) -> list[dict]:
+    """Triage one release of every named package. Names in, ward entries out, sorted by id."""
+    def one(name):
+        room = home / "rooms" / f"triage-{name}"
+        try:
+            patient = draw(name)
+            entry = triage(patient, home / "cache", room) if patient else None
+        except (OSError, ValueError, KeyError, tarfile.TarError, zipfile.BadZipFile) as e:
+            say(f"{name}: skipped, {e!r}"[:160])
+            return None
+        finally:
+            shutil.rmtree(room, ignore_errors=True)
+        if patient:
+            say(f"{patient.id}: " + (f"admitted, {len(entry['already_alive'])} of {patient.tests} alive" if entry else "not admitted"))
+        return entry
+
+    with ThreadPoolExecutor(workers) as pool:
+        entries = [e for e in pool.map(one, names) if e]
+    return sorted(entries, key=lambda e: (e["name"], e["version"]))
+
+
+def load(path: Path) -> dict[str, tuple[Patient, list[str]]]:
+    """{patient id: (patient, tests the baseline already revives)}"""
+    ward = {}
+    for row in json.loads(path.read_text("utf8")):
+        p = Patient(**{k: tuple(v) if k == "roots" else v for k, v in row.items() if k in Patient.__dataclass_fields__})
+        ward[p.id] = p, row["already_alive"]
+    return ward

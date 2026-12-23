@@ -1,0 +1,80 @@
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+
+:root { --paper: #fbf3ec; --sheet: #fffaf5; --rule: #e6b9ae; --ink: #17181c; --soft: #6a5f5c; --red: #c8102e; --blue: #1f3fa8;
+  --gap: clamp(1.1rem, 4vw, 4rem) }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { background: var(--paper); color: var(--ink); font: 400 1.06rem/1.55 Archivo, "Arial Narrow", sans-serif }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+code, .status, .bed small, .count, .price { font-family: "Martian Mono", Consolas, monospace }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem var(--gap) }
+.name { font-weight: 900; font-stretch: 70%; font-size: 1.7rem; text-decoration: none; color: var(--red) }
+nav { display: flex; gap: clamp(.8rem, 2vw, 1.8rem); font-weight: 500 }
+nav a { text-decoration: none; padding: .3rem 0 }
+nav a:hover { text-decoration: underline }
+
+section { padding: clamp(2.6rem, 7vw, 6rem) var(--gap) 0; max-width: 1500px; margin: auto }
+.hero { padding-top: clamp(.6rem, 2vw, 1.6rem) }
+h1, h2 { font-weight: 850; font-stretch: 66%; line-height: .95; letter-spacing: -.012em; text-wrap: balance }
+h1 { font-size: clamp(3rem, 8.4vw, 7.6rem) }
+h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem) }
+h3 { font-weight: 750; font-stretch: 80%; font-size: 1.5rem; margin: 2.4rem 0 .9rem }
+.lead { max-width: 44rem; margin-top: 1.1rem; font-size: clamp(1.08rem, 1.5vw, 1.28rem); color: #3a3331 }
+
+.monitor { margin: clamp(1.4rem, 3vw, 2.6rem) calc(var(--gap) * -1) 0; background: var(--sheet); border-block: 1.5px solid var(--ink) }
+.monitor canvas { display: block; width: 100%; height: clamp(170px, 30vh, 330px) }
+.chart, .monitor figcaption { display: flex; gap: .4rem 2.4rem; align-items: baseline; flex-wrap: wrap; padding: .8rem var(--gap) }
+.chart { border-bottom: 1px solid var(--rule) }
+.chart b { font-stretch: 80%; font-size: 1.25rem; margin-right: .8rem }
+.chart span { color: var(--soft) }
+.says { flex: 1 1 18rem; color: var(--red); font: 400 .8rem/1.5 "Martian Mono", monospace; min-height: 1.3rem; overflow-wrap: anywhere }
+.count b { font-size: 1.7rem; font-stretch: 100% }
+.monitor figcaption { border-top: 1px solid var(--rule); color: var(--soft) }
+.monitor figcaption code { color: var(--blue); font-size: clamp(.86rem, 1.5vw, 1.1rem); min-height: 1.7em; overflow-wrap: anywhere }
+
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.2rem 2rem; margin-top: 1.8rem }
+.numbers div { display: flex; flex-direction: column-reverse }
+.numbers dd { font-weight: 800; font-stretch: 70%; font-size: clamp(2.3rem, 4.4vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums }
+.numbers dt { color: var(--soft) }
+.numbers div:last-child dd { color: var(--red) }
+
+.status { font-size: .8rem; margin-top: 1.4rem; color: var(--soft) }
+.beds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: 1rem }
+.bed { background: var(--sheet); border: 1.5px solid var(--ink); display: flex; flex-direction: column; min-width: 0 }
+.bed header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .7rem .9rem .5rem }
+.bed h4 { font-weight: 750; font-stretch: 82%; font-size: 1.16rem; overflow-wrap: anywhere }
+.bed h4 span { font-weight: 400; color: var(--soft) }
+.bed .count { font-size: .82rem; white-space: nowrap }
+.bed canvas { display: block; width: 100%; height: 84px; border-block: 1px solid var(--rule) }
+.bed p { padding: .55rem .9rem .75rem; font: 400 .74rem/1.55 "Martian Mono", monospace; overflow-wrap: anywhere }
+.bed .rx { color: var(--blue) }
+.bed .ill { color: var(--red) }
+.bed small { display: block; color: var(--soft); font-size: .7rem; margin-top: .25rem }
+
+.steps { list-style: none; padding: 0; margin-top: 1.6rem; border-top: 1.5px solid var(--ink) }
+.steps li { display: grid; grid-template-columns: minmax(6rem, 14rem) 1fr; gap: 0 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule) }
+.steps h3 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.5rem); font-stretch: 68%; font-weight: 850; line-height: 1 }
+.steps p { max-width: 46rem }
+
+.tasks { display: grid; gap: 1rem; margin-top: 1.6rem }
+.task { border: 1.5px solid var(--ink); background: var(--sheet); padding: 1rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: .3rem 2rem; align-items: baseline }
+.task code { color: var(--red); font-size: .86rem; overflow-wrap: anywhere }
+.task p { color: var(--soft) }
+.task b { font-variant-numeric: tabular-nums }
+
+.cheats { margin-top: 1.6rem; border-top: 1.5px solid var(--ink) }
+.cheats div { display: grid; grid-template-columns: minmax(11rem, 1.1fr) 2fr 1.5fr; gap: .2rem 2rem; padding: .8rem 0; border-bottom: 1px solid var(--rule) }
+.cheats b { font-stretch: 85% }
+.cheats b::first-letter { text-transform: uppercase }
+.cheats span:last-child { color: var(--soft) }
+
+pre { margin-top: 1.4rem; padding: 1.1rem; background: var(--ink); color: var(--paper); overflow-x: auto; font-size: .86rem; line-height: 1.8 }
+footer { padding: clamp(3rem, 7vw, 6rem) var(--gap) 2.4rem; color: var(--soft); max-width: 1500px; margin: auto }
+
+@media (max-width: 720px) {
+  nav a:not(:last-child):not(:first-child) { display: none }
+  .steps li, .cheats div, .task { grid-template-columns: 1fr }
+}

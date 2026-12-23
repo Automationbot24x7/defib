@@ -1,0 +1,139 @@
+"""Who gets paid, and how much. No chain and no sandbox in here, so it is easy to check.
+
+Every test pays once, to the recipe that was sealed first among those that prove it alive.
+That one rule makes copies, extra accounts and split-up recipes worthless: any set of
+accounts earns exactly what its recipes add together, never more.
+
+The price of a patient rises every round until somebody revives it, so the market finds
+out what each case is worth. A revival is paid in instalments. Whatever is not earned in
+a round goes to UID 0, where the chain burns it.
+"""
+import hashlib
+from collections import defaultdict
+from dataclasses import asdict, dataclass, field
+
+from .recipe import BadRecipe, Recipe
+
+INSTALMENTS = 20    # a revival is paid over this many rounds
+RISE = 1.05         # an open patient's price grows 5% a round
+CAP = 8.0           # and stops here
+DISCHARGED = 0.95   # with this share of its tests alive a patient leaves the ward
+EXAMS_PER_ROUND = 64
+EXAMS_PROVEN = 4    # exams a round for a miner with a recent revival
+EXAMS_NEW = 1       # and for everybody else, so junk cannot flood the validators
+
+
+@dataclass(frozen=True)
+class Entry:
+    """One recipe, opened after the round closed."""
+    hotkey: str
+    patient: str
+    recipe: str
+    committed: int  # the block in which it was sealed
+
+    @property
+    def order(self):
+        return self.committed, hashlib.sha256(f"{self.hotkey}/{self.patient}/{self.recipe}".encode()).digest()
+
+
+@dataclass(frozen=True)
+class Credit:
+    hotkey: str
+    patient: str
+    recipe: str
+    tests: int
+    amount: float  # 1.0 is one whole round of miner emission
+    round: int
+
+
+@dataclass
+class Case:
+    """The ledger's page for one patient."""
+    tests: int
+    admitted: int
+    alive: dict[str, str] = field(default_factory=dict)  # test function -> who revived it
+
+    @property
+    def share(self) -> float:
+        return min(1.0, len(self.alive) / self.tests)
+
+
+class Ledger:
+    def __init__(self):
+        self.cases: dict[str, Case] = {}
+        self.credits: list[Credit] = []
+        self.verdicts: list[dict] = []  # one line per exam: the public record
+
+    def admit(self, patient: str, tests: int, already_alive, round: int):
+        """`already_alive` is what the free baseline revives. Nobody is paid for that."""
+        if patient not in self.cases:
+            self.cases[patient] = Case(tests, round, {t: "baseline" for t in already_alive})
+
+    def price(self, patient: str, round: int) -> float:
+        return min(CAP, RISE ** max(0, round - self.cases[patient].admitted))
+
+    def allowance(self, hotkey: str, round: int) -> int:
+        recent = any(c.hotkey == hotkey and round - c.round <= INSTALMENTS for c in self.credits)
+        return EXAMS_PROVEN if recent else EXAMS_NEW
+
+    def queue(self, entries, round: int) -> list[Entry]:
+        """The entries that get an exam this round, first sealed first."""
+        used, taken = defaultdict(int), []
+        for e in sorted(set(entries), key=lambda e: e.order):
+            case = self.cases.get(e.patient)
+            if not case or case.share >= DISCHARGED or used[e.hotkey] >= self.allowance(e.hotkey, round):
+                continue
+            used[e.hotkey] += 1
+            taken.append(e)
+        return taken[:EXAMS_PER_ROUND]
+
+    def settle(self, entries, round: int, examine) -> list[Credit]:
+        """`examine(patient, recipe)` returns the set of test functions proven alive."""
+        done, new = {}, []
+        for e in self.queue(entries, round):
+            case, proven, why = self.cases[e.patient], set(), ""
+            try:
+                recipe = Recipe.parse(e.recipe)
+            except BadRecipe as bad:
+                why = f"refused: {bad}"
+            else:
+                key = e.patient, recipe.key
+                if key not in done:
+                    done[key] = set(examine(e.patient, recipe))
+                proven = done[key]
+            fresh = proven - case.alive.keys()
+            room = max(0.0, 1 - case.share)
+            share = min(room, len(fresh) / case.tests)
+            case.alive.update(dict.fromkeys(sorted(fresh), e.hotkey))
+            credit = Credit(e.hotkey, e.patient, e.recipe, len(fresh), round_amount(self.price(e.patient, round) * share), round)
+            if credit.amount:
+                self.credits.append(credit)
+                new.append(credit)
+            self.verdicts.append({**asdict(credit), "committed": e.committed, "proven": len(proven),
+                                  "verdict": why or ("paid" if credit.amount else "nothing new" if proven else "still dead")})
+        return new
+
+    def weights(self, round: int) -> dict[str, float]:
+        """Share of this round's miner emission per hotkey. Together never more than 1; the rest is burned."""
+        owed = defaultdict(float)
+        for c in self.credits:
+            if 0 <= round - c.round < INSTALMENTS:
+                owed[c.hotkey] += c.amount / INSTALMENTS
+        total = max(1.0, sum(owed.values()))
+        return {hotkey: amount / total for hotkey, amount in owed.items()}
+
+    def dump(self) -> dict:
+        return {"cases": {k: asdict(c) for k, c in self.cases.items()}, "credits": [asdict(c) for c in self.credits],
+                "verdicts": self.verdicts}
+
+    @classmethod
+    def load(cls, data: dict) -> "Ledger":
+        ledger = cls()
+        ledger.cases = {k: Case(**c) for k, c in data["cases"].items()}
+        ledger.credits = [Credit(**c) for c in data["credits"]]
+        ledger.verdicts = data["verdicts"]
+        return ledger
+
+
+def round_amount(x: float) -> float:
+    return round(x, 9)
