@@ -1,0 +1,40 @@
+{
+ "patient": "gitdb-4.0.1",
+ "url": "https://files.pythonhosted.org/packages/8f/04/e47faf01c2657d3b1bdf5f9b5a00b618d11ae7765e8e90d5357c37962e07/gitdb-4.0.1.tar.gz",
+ "sha256": "d82c6b76ce8496c5209adf1c0ab969a6e1a8a31510ceb5f57a206fc7c77c0fea",
+ "recipe": "3.8 | 2020-02-25 | nose",
+ "parts": [
+  "attrs==19.3.0",
+  "gitdb==4.0.1",
+  "more-itertools==8.2.0",
+  "nose==1.3.7",
+  "packaging==20.1",
+  "pluggy==0.13.1",
+  "py==1.8.1",
+  "pyparsing==2.4.6",
+  "pytest==5.3.5",
+  "six==1.14.0",
+  "smmap==3.0.1",
+  "wcwidth==0.1.8"
+ ],
+ "seed": "35088296:0xc46ddfc6585967d86bc3d0c3be7df9b8c7ed2a3cc6c28ba8f6846d40121ae1a5",
+ "removed": "gitdb/fun.py::stream_copy",
+ "must_pass_again": [
+  "gitdb/test/db/test_git.py::TestGitDB::test_writing",
+  "gitdb/test/db/test_loose.py::TestLooseDB::test_basics",
+  "gitdb/test/db/test_mem.py::TestMemoryDB::test_writing",
+  "gitdb/test/test_pack.py::TestPack::test_pack",
+  "gitdb/test/test_pack.py::TestPack::test_pack_entity",
+  "gitdb/test/test_stream.py::TestStream::test_decompress_reader_special_case"
+ ],
+ "must_keep_passing": [
+  "gitdb/test/db/test_pack.py::TestPackDB::test_writing",
+  "gitdb/test/test_base.py::TestBaseTypes::test_streams",
+  "gitdb/test/test_pack.py::TestPack::test_pack_index",
+  "gitdb/test/test_stream.py::TestStream::test_compressed_writer",
+  "gitdb/test/test_stream.py::TestStream::test_decompress_reader",
+  "gitdb/test/test_stream.py::TestStream::test_sha_writer",
+  "gitdb/test/test_util.py::TestUtils::test_basics",
+  "gitdb/test/test_util.py::TestUtils::test_lockedfd"
+ ]
+}

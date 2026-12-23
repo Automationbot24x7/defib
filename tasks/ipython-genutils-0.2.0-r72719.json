@@ -1,0 +1,33 @@
+{
+ "patient": "ipython-genutils-0.2.0",
+ "url": "https://files.pythonhosted.org/packages/e8/69/fbeffffc05236398ebfcfb512b6d2511c622871dca1746361006da310399/ipython_genutils-0.2.0.tar.gz",
+ "sha256": "eb2e116e75ecef9d4d228fdc66af54269afa26ab4463042e33785b887c628ba8",
+ "recipe": "3.8 | 2017-03-15 | nose",
+ "parts": [
+  "appdirs==1.4.3",
+  "ipython-genutils==0.2.0",
+  "nose==1.3.7",
+  "packaging==16.8",
+  "py==1.5.2",
+  "pyparsing==2.2.0",
+  "pytest==3.2.5",
+  "setuptools==34.3.2",
+  "six==1.11.0"
+ ],
+ "seed": "35085896:0x850a55a240d9e4b4871474bae162e21e16af0d0020a3994f4c4103b6e9eb0af3",
+ "removed": "ipython_genutils/tempdir.py::TemporaryWorkingDirectory.__enter__",
+ "must_pass_again": [
+  "ipython_genutils/tests/test_tempdir.py::test_temporary_working_directory"
+ ],
+ "must_keep_passing": [
+  "ipython_genutils/tests/test_importstring.py::test_import_nested",
+  "ipython_genutils/tests/test_importstring.py::test_import_plain",
+  "ipython_genutils/tests/test_importstring.py::test_import_raises",
+  "ipython_genutils/tests/test_path.py::test_ensure_dir_exists",
+  "ipython_genutils/tests/test_tempdir.py::test_named_file_in_temporary_directory",
+  "ipython_genutils/tests/test_text.py::test_columnize",
+  "ipython_genutils/tests/test_text.py::test_columnize_long",
+  "ipython_genutils/tests/test_text.py::test_columnize_medium",
+  "ipython_genutils/tests/test_text.py::test_columnize_random"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "patient": "ua-parser-0.10.0",
+ "url": "https://files.pythonhosted.org/packages/92/68/b5c60fc7386d95de9d66a42b9a9d4898d74de895368964b198003042e297/ua-parser-0.10.0.tar.gz",
+ "sha256": "47b1782ed130d890018d983fac37c2a80799d9e0b9c532e734c67cf70f185033",
+ "recipe": "3.8 | 2020-02-29 | pyyaml>=0",
+ "parts": [
+  "attrs==19.3.0",
+  "more-itertools==8.2.0",
+  "packaging==20.1",
+  "pluggy==0.13.1",
+  "py==1.8.1",
+  "pyparsing==2.4.6",
+  "pytest==5.3.5",
+  "pyyaml==6.0.3",
+  "six==1.14.0",
+  "ua-parser==0.10.0",
+  "wcwidth==0.1.8"
+ ],
+ "seed": "35084456:0x1f61f519241eb2fbc6c3e9c4c1eb920ee95e4358e8faee2245a1b91cb3accbe4",
+ "removed": "ua_parser/user_agent_parser.py::UserAgentParser.Parse",
+ "must_pass_again": [
+  "ua_parser/user_agent_parser_test.py::ParseTest::testParseAll"
+ ],
+ "must_keep_passing": [
+  "ua_parser/user_agent_parser_test.py::GetFiltersTest::testGetFiltersJsUaPassedThrough",
+  "ua_parser/user_agent_parser_test.py::GetFiltersTest::testGetFiltersJsUserAgentFamilyAndVersions",
+  "ua_parser/user_agent_parser_test.py::GetFiltersTest::testGetFiltersNoMatchesGiveEmptyDict"
+ ]
+}

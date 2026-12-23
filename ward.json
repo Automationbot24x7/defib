@@ -1,0 +1,2874 @@
+[
+ {
+  "name": "aiomysql",
+  "version": "0.0.21",
+  "released": "2020-11-26",
+  "url": "https://files.pythonhosted.org/packages/a9/7f/d5a409cc0bb8349d6475ee4ea42ac2a5664646fe8a85e81ce3d91f63c474/aiomysql-0.0.21.tar.gz",
+  "sha256": "811569c0db118dd2685f0878f5cebf17a11e89a995fa14261d5fa0254113842c",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 213,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-11-28 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-11-28 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'docker'"
+ },
+ {
+  "name": "apispec",
+  "version": "0.29.0",
+  "released": "2018-01-05",
+  "url": "https://files.pythonhosted.org/packages/e9/ac/dd1df19b7e0fe79e0f5788fac63a210ec86b0ff46ff47d092fbbbab9ad61/apispec-0.29.0.tar.gz",
+  "sha256": "a20442d503e6fd8f09058b5ddb1890166c3ebbd6db200b454651a0afb190de09",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 155,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-01-07 |",
+    "alive": 0,
+    "error": " apispec==0.29.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `pyyaml` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2018-01-07 |",
+    "alive": 0,
+    "error": " apispec==0.29.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `pyyaml` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'distutils'"
+ },
+ {
+  "name": "azure-identity",
+  "version": "1.0.1",
+  "released": "2019-11-05",
+  "url": "https://files.pythonhosted.org/packages/0e/c1/acb4daadc1ab3c18d4c3cc61ae718be344f3af1e8748ff4105d337189150/azure-identity-1.0.1.zip",
+  "sha256": "eb27e3df4a31f1d66a50682124fc4bddef04a9bb37887ae9d883803f84174752",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 72,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 8,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-11-07 |",
+    "alive": 0,
+    "error": "se building from source is disabled for all packages (i.e., with `--no-build`)\nhint: Wheels are required for `cffi` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2019-11-07 |",
+    "alive": 0,
+    "error": "se building from source is disabled for all packages (i.e., with `--no-build`)\nhint: Wheels are required for `cffi` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [
+   "tests/test_aad_client.py::test_exceptions_do_not_expose_secrets",
+   "tests/test_aad_client.py::test_uses_msal_correctly",
+   "tests/test_auth_code.py::test_auth_code_credential",
+   "tests/test_identity.py::test_chain_attempts_all_credentials",
+   "tests/test_identity.py::test_chain_returns_first_token",
+   "tests/test_identity.py::test_credential_chain_error_message",
+   "tests/test_identity.py::test_default_credential_shared_cache_use",
+   "tests/test_interactive_credential.py::test_redirect_server"
+  ],
+  "complaint": "TypeError: mock_response.<locals>.<lambda>() takes 0 positional arguments but 1 was given"
+ },
+ {
+  "name": "azure-servicebus",
+  "version": "7.5.0",
+  "released": "2022-01-13",
+  "url": "https://files.pythonhosted.org/packages/d8/e7/ed627678216709c54c873a59241e699f1c7b452c1e3099ce5806b401d588/azure-servicebus-7.5.0.zip",
+  "sha256": "e97a069c6a73fce3042a5ef0d438cc564152cfbcc2e7db6f7a19fbd51bb3555b",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 363,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": "servicebus==7.5.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `uamqp` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.9 | 2022-01-15 |",
+    "alive": 8,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-01-15 |",
+    "alive": 8,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "tests/livetest/test_errors.py::test_link_idle_timeout",
+   "tests/livetest/test_errors.py::test_unknown_connection_error",
+   "tests/test_message.py::test_amqp_message",
+   "tests/test_message.py::test_servicebus_message_repr",
+   "tests/test_message.py::test_servicebus_message_repr_with_props",
+   "tests/test_message.py::test_servicebus_message_time_to_live",
+   "tests/test_message.py::test_servicebus_received_message_repr",
+   "tests/test_message.py::test_servicebus_received_message_repr_with_props"
+  ],
+  "complaint": "ModuleNotFoundError: No module named 'devtools_testutils'"
+ },
+ {
+  "name": "base58",
+  "version": "2.1.1",
+  "released": "2021-10-30",
+  "url": "https://files.pythonhosted.org/packages/7f/45/8ae61209bb9015f516102fa559a2914178da1d5868428bd86a1b4421141d/base58-2.1.1.tar.gz",
+  "sha256": "c5d0cb3f5b6e81e8e35da5754388ddcc6d0d14b6c6a132cb93d69ed580a7278c",
+  "roots": [
+   "./test_base45.py",
+   "./test_base58.py"
+  ],
+  "tests": 36,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-11-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-11-01 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'hamcrest'"
+ },
+ {
+  "name": "binaryornot",
+  "version": "0.4.4",
+  "released": "2017-08-03",
+  "url": "https://files.pythonhosted.org/packages/a7/fe/7ebfec74d49f97fc55cd38240c7a7d08134002b1e14be8c3897c0dd5e49b/binaryornot-0.4.4.tar.gz",
+  "sha256": "359501dfc9d40632edc9fac890e19542db1a287bbcfa58175b66658392018061",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 46,
+  "complaint": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc1 in position 0: invalid start byte",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-08-05 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-08-05 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "boto",
+  "version": "2.49.0",
+  "released": "2018-07-11",
+  "url": "https://files.pythonhosted.org/packages/c8/af/54a920ff4255664f5d238b5aebd8eedf7a07c7a5e71e27afcfe840b82f51/boto-2.49.0.tar.gz",
+  "sha256": "ea0d3b40a2d852767be77ca343b58a9e3a4b00d9db440efb8da74b4e58025e5a",
+  "roots": [
+   "./boto/manage/test_manage.py",
+   "./boto/sdb/db/test_db.py",
+   "./tests"
+  ],
+  "tests": 1517,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-07-13 |",
+    "alive": 718,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-07-13 |",
+    "alive": 716,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "tests/db/test_sequence.py::TestDBHandler::()::test_fib",
+   "tests/db/test_sequence.py::TestDBHandler::()::test_sequence_generator_no_rollover",
+   "tests/db/test_sequence.py::TestDBHandler::()::test_sequence_generator_with_rollover",
+   "tests/integration/opsworks/test_layer1.py::TestOpsWorksHelpers::test_regions",
+   "tests/unit/awslambda/test_awslambda.py::TestAWSLambda::test_upload_function_binary",
+   "tests/unit/awslambda/test_awslambda.py::TestAWSLambda::test_upload_function_file",
+   "tests/unit/awslambda/test_awslambda.py::TestAWSLambda::test_upload_function_unseekable_file_cannot_tell",
+   "tests/unit/awslambda/test_awslambda.py::TestAWSLambda::test_upload_function_unseekable_file_no_tell",
+   "tests/unit/beanstalk/test_exception.py::TestExceptions::test_exception_class_names",
+   "tests/unit/beanstalk/test_layer1.py::TestCreateApplicationVersion::test_create_application_version",
+   "tests/unit/beanstalk/test_layer1.py::TestCreateEnvironment::test_create_environment",
+   "tests/unit/beanstalk/test_layer1.py::TestCreateEnvironment::test_create_environment_with_tier",
+   "tests/unit/beanstalk/test_layer1.py::TestListAvailableSolutionStacks::test_list_available_solution_stacks",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_disable_rollback_false",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_disable_rollback_false_upper",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_disable_rollback_true",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_disable_rollback_true_upper",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_event_creation_time_with_millis",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_list_stacks_time_with_millis",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_list_stacks_time_with_millis_again",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_parse_tags",
+   "tests/unit/cloudformation/test_stack.py::TestStackParse::test_resource_time_with_millis",
+   "tests/unit/cloudfront/test_connection.py::TestCloudFrontConnection::test_create_distribution",
+   "tests/unit/cloudfront/test_connection.py::TestCloudFrontConnection::test_get_all_distributions",
+   "tests/unit/cloudfront/test_connection.py::TestCloudFrontConnection::test_get_distribution_config",
+   "tests/unit/cloudfront/test_connection.py::TestCloudFrontConnection::test_get_distribution_info",
+   "tests/unit/cloudfront/test_connection.py::TestCloudFrontConnection::test_set_distribution_config",
+   "tests/unit/cloudfront/test_distribution.py::CloudfrontDistributionTest::test_logging",
+   "tests/unit/cloudfront/test_invalidation.py::CFInvalidationTest::test_wildcard_escape",
+   "tests/unit/cloudfront/test_invalidation_list.py::CFInvalidationListTest::test_auto_pagination",
+   "tests/unit/cloudfront/test_invalidation_list.py::CFInvalidationListTest::test_manual_pagination",
+   "tests/unit/cloudfront/test_signed_urls.py::CloudfrontSignedUrlsTest::test_create_canned_policy",
+   "tests/unit/cloudfront/test_signed_urls.py::CloudfrontSignedUrlsTest::test_custom_policy_all",
+   "tests/unit/cloudfront/test_signed_urls.py::CloudfrontSignedUrlsTest::test_custom_policy_expires_and_policy_url",
+   "tests/unit/cloudfront/test_signed_urls.py::CloudfrontSignedUrlsTest::test_custom_policy_ip_address",
+   "tests/unit/cloudfront/test_signed_urls.py::CloudfrontSignedUrlsTest::test_custom_policy_ip_range",
+   "tests/unit/cloudfront/test_signed_urls.py::CloudfrontSignedUrlsTest::test_custom_policy_valid_after",
+   "tests/unit/cloudtrail/test_layer1.py::TestCreateTrail::test_create",
+   "tests/unit/cloudtrail/test_layer1.py::TestDescribeTrails::test_describe",
+   "tests/unit/cloudtrail/test_layer1.py::TestDescribeTrails::test_describe_name_list",
+   "tests/unit/directconnect/test_layer1.py::TestDescribeTrails::test_describe",
+   "tests/unit/dynamodb/test_batch.py::TestBatchObjects::test_batch_consistent_read_defaults_to_false",
+   "tests/unit/dynamodb/test_batch.py::TestBatchObjects::test_batch_list_consistent_read",
+   "tests/unit/dynamodb/test_batch.py::TestBatchObjects::test_batch_to_dict",
+   "tests/unit/dynamodb/test_types.py::TestBinary::test_bytes_input",
+   "tests/unit/dynamodb/test_types.py::TestDynamizer::test_decoding_full_doc",
+   "tests/unit/dynamodb/test_types.py::TestDynamizer::test_decoding_to_dynamodb",
+   "tests/unit/dynamodb/test_types.py::TestDynamizer::test_encoding_to_dynamodb",
+   "tests/unit/dynamodb/test_types.py::TestDynamizer::test_float_conversion_errors",
+   "tests/unit/dynamodb/test_types.py::TestDynamizer::test_lossy_float_conversions",
+   "tests/unit/dynamodb/test_types.py::TestDynamizer::test_non_boolean_conversions",
+   "tests/unit/dynamodb2/test_layer1.py::DynamoDBv2Layer1UnitTest::test_init_host_override",
+   "tests/unit/dynamodb2/test_layer1.py::DynamoDBv2Layer1UnitTest::test_init_region",
+   "tests/unit/dynamodb2/test_table.py::BatchGetResultSetTestCase::test_fetch_more",
+   "tests/unit/dynamodb2/test_table.py::BatchGetResultSetTestCase::test_fetch_more_empty",
+   "tests/unit/dynamodb2/test_table.py::BatchGetResultSetTestCase::test_iteration",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_all_index",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_global_all_index",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_global_include_index",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_global_include_index_throughput",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_global_keys_only_index",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_include_index",
+   "tests/unit/dynamodb2/test_table.py::IndexFieldTestCase::test_keys_only_index",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_attribute_access",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_build_expects",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_contains",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_delete",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_get",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_get_keys",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_get_raw_keys",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_initialization",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_items",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_iter",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_keys",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_load",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_mark_clean",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_needs_save",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_needs_save_set_changed",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_nonzero",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_partial_with_changes",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_prepare_full",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_prepare_full_empty_set",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_prepare_partial",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_prepare_partial_empty_set",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_save_with_changes",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_save_with_changes_overwrite",
+   "tests/unit/dynamodb2/test_table.py::ItemFromItemTestCase::test_values",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_attribute_access",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_build_expects",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_contains",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_delete",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_get",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_get_keys",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_get_raw_keys",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_initialization",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_items",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_iter",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_keys",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_load",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_mark_clean",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_needs_save",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_needs_save_set_changed",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_nonzero",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_partial_with_changes",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_prepare_full",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_prepare_full_empty_set",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_prepare_partial",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_prepare_partial_empty_set",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_save_with_changes",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_save_with_changes_overwrite",
+   "tests/unit/dynamodb2/test_table.py::ItemTestCase::test_values",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_fetch_more",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_first_key",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_iteration",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_iteration_noresults",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_iteration_sporadic_pages",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_limit_equals_page",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_limit_greater_than_page",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_limit_smaller_than_first_page",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_list",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_max_page_size_and_bigger_limit_fetch_more",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_max_page_size_and_smaller_limit_fetch_more",
+   "tests/unit/dynamodb2/test_table.py::ResultSetTestCase::test_max_page_size_fetch_more",
+   "tests/unit/dynamodb2/test_table.py::SchemaFieldsTestCase::test_alternate_type",
+   "tests/unit/dynamodb2/test_table.py::SchemaFieldsTestCase::test_hash_key",
+   "tests/unit/dynamodb2/test_table.py::SchemaFieldsTestCase::test_range_key",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test__build_filters",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test__introspect_indexes",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test__introspect_schema",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_batch_get",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_batch_write",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_batch_write_dont_swallow_exceptions",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_batch_write_flushing",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_batch_write_no_writes",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_batch_write_unprocessed_items",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_count",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_create_full",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_create_global_secondary_index",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_create_simple",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_delete",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_delete_global_secondary_index",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_delete_item",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_delete_item_conditionally",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_describe",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_get_item",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_get_key_fields_no_schema_populated",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_has_item",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_initialization",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_lookup_hash",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_lookup_hash_and_range",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_private_batch_get",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_private_batch_get_attributes",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_private_put_item",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_private_query",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_private_scan",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_private_update_item",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_put_item",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_query",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_query_count_paginated",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_query_count_simple",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_query_with_specific_attributes",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_scan",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_scan_with_specific_attributes",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_update",
+   "tests/unit/dynamodb2/test_table.py::TableTestCase::test_update_global_secondary_index",
+   "tests/unit/ec2/autoscale/test_group.py::TestAttachInstances::test_attach_instances",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScaleGroup::test_autoscaling_group_single_vpc_zone_identifier",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScaleGroup::test_autoscaling_group_vpc_zone_identifier_list",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScaleGroup::test_autoscaling_group_vpc_zone_identifier_multi",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScaleGroup::test_autoscaling_group_with_termination_policies",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScaleGroupHonorCooldown::test_honor_cooldown",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScalingTag::test_create_or_update_tags",
+   "tests/unit/ec2/autoscale/test_group.py::TestAutoScalingTag::test_endElement",
+   "tests/unit/ec2/autoscale/test_group.py::TestCreateAutoScalePolicy::test_scaling_policy_with_min_adjustment_step",
+   "tests/unit/ec2/autoscale/test_group.py::TestCreateAutoScalePolicy::test_scaling_policy_with_wrong_adjustment_type",
+   "tests/unit/ec2/autoscale/test_group.py::TestCreateAutoScalePolicy::test_scaling_policy_without_min_adjustment_step",
+   "tests/unit/ec2/autoscale/test_group.py::TestDeleteNotificationConfiguration::test_autoscaling_group_put_notification_configuration",
+   "tests/unit/ec2/autoscale/test_group.py::TestDescribeTerminationPolicies::test_autoscaling_group_with_termination_policies",
+   "tests/unit/ec2/autoscale/test_group.py::TestDetachInstances::test_detach_instances",
+   "tests/unit/ec2/autoscale/test_group.py::TestDetachInstances::test_detach_instances_with_decrement_desired_capacity",
+   "tests/unit/ec2/autoscale/test_group.py::TestDetachInstances::test_detach_instances_without_decrement_desired_capacity",
+   "tests/unit/ec2/autoscale/test_group.py::TestGetAccountLimits::test_autoscaling_group_put_notification_configuration",
+   "tests/unit/ec2/autoscale/test_group.py::TestGetAdjustmentTypes::test_autoscaling_adjustment_types",
+   "tests/unit/ec2/autoscale/test_group.py::TestLaunchConfiguration::test_launch_config",
+   "tests/unit/ec2/autoscale/test_group.py::TestLaunchConfigurationDescribe::test_get_all_configuration_limited",
+   "tests/unit/ec2/autoscale/test_group.py::TestLaunchConfigurationDescribe::test_get_all_launch_configurations",
+   "tests/unit/ec2/autoscale/test_group.py::TestLaunchConfigurationDescribeWithBlockDeviceTypes::test_get_all_configuration_limited",
+   "tests/unit/ec2/autoscale/test_group.py::TestLaunchConfigurationDescribeWithBlockDeviceTypes::test_get_all_launch_configurations_with_block_device_types",
+   "tests/unit/ec2/autoscale/test_group.py::TestParseAutoScaleGroupResponse::test_get_all_groups_is_parsed_correctly",
+   "tests/unit/ec2/autoscale/test_group.py::TestPutNotificationConfiguration::test_autoscaling_group_put_notification_configuration",
+   "tests/unit/ec2/autoscale/test_group.py::TestScheduledGroup::test_scheduled_group_creation",
+   "tests/unit/ec2/cloudwatch/test_connection.py::TestCloudWatchConnection::test_build_put_params_multiple_everything",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_get_all_lb_attributes",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_get_lb_attribute",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_lb_disable_cross_zone_load_balancing",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_lb_enable_cross_zone_load_balancing",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_lb_get_attributes",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_lb_get_connection_settings",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_lb_is_cross_zone_load_balancing",
+   "tests/unit/ec2/elb/test_attribute.py::TestLbAttributes::test_modify_lb_attribute",
+   "tests/unit/ec2/elb/test_listener.py::TestListenerGetItem::test_getitem_for_http_listener",
+   "tests/unit/ec2/elb/test_listener.py::TestListenerGetItem::test_getitem_for_https_listener",
+   "tests/unit/ec2/elb/test_listener.py::TestListenerResponseParsing::test_parse_complex",
+   "tests/unit/ec2/elb/test_loadbalancer.py::TestDescribeLoadBalancers::test_other_policy",
+   "tests/unit/ec2/elb/test_loadbalancer.py::TestDescribeLoadBalancers::test_request_with_marker",
+   "tests/unit/ec2/elb/test_loadbalancer.py::TestInstanceStatusResponseParsing::test_next_token",
+   "tests/unit/ec2/test_address.py::AddressTest::test_associate_calls_connection_associate_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressTest::test_disassociate_calls_connection_disassociate_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressTest::test_endElement_sets_correct_attributes_with_values",
+   "tests/unit/ec2/test_address.py::AddressTest::test_release_calls_connection_release_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressWithAllocationTest::test_associate_calls_connection_associate_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressWithAllocationTest::test_disassociate_calls_connection_disassociate_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressWithAllocationTest::test_endElement_sets_correct_attributes_with_values",
+   "tests/unit/ec2/test_address.py::AddressWithAllocationTest::test_release_calls_connection_release_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressWithNetworkInterfaceTest::test_associate_calls_connection_associate_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressWithNetworkInterfaceTest::test_disassociate_calls_connection_disassociate_address_with_correct_args",
+   "tests/unit/ec2/test_address.py::AddressWithNetworkInterfaceTest::test_endElement_sets_correct_attributes_with_values",
+   "tests/unit/ec2/test_address.py::AddressWithNetworkInterfaceTest::test_release_calls_connection_release_address_with_correct_args",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceMappingTests::test_endElement_with_name_device_sets_current_name",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceMappingTests::test_endElement_with_name_device_sets_current_name_dev_null",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceMappingTests::test_endElement_with_name_item_sets_current_name_key_to_current_value",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceMappingTests::test_startElement_with_name_ebs_sets_and_returns_current_value",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceMappingTests::test_startElement_with_name_virtualName_sets_and_returns_current_value",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_sets_correct_attributes_with_values",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_with_name_Encrypted_value_other",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_with_name_NoDevice_value_other",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_with_name_NoDevice_value_true",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_with_name_deleteOnTermination_value_other",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_with_name_deleteOnTermination_value_true",
+   "tests/unit/ec2/test_blockdevicemapping.py::BlockDeviceTypeTests::test_endElement_with_name_encrypted_value_true",
+   "tests/unit/ec2/test_blockdevicemapping.py::TestLaunchConfiguration::test_run_instances_block_device_mapping",
+   "tests/unit/ec2/test_ec2object.py::TestAddTags::test_add_tag",
+   "tests/unit/ec2/test_ec2object.py::TestAddTags::test_add_tags",
+   "tests/unit/ec2/test_ec2object.py::TestRemoveTags::test_remove_tag",
+   "tests/unit/ec2/test_ec2object.py::TestRemoveTags::test_remove_tag_empty_value",
+   "tests/unit/ec2/test_ec2object.py::TestRemoveTags::test_remove_tag_no_value",
+   "tests/unit/ec2/test_ec2object.py::TestRemoveTags::test_remove_tags",
+   "tests/unit/ec2/test_ec2object.py::TestRemoveTags::test_remove_tags_none_values",
+   "tests/unit/ec2/test_ec2object.py::TestRemoveTags::test_remove_tags_wrong_values",
+   "tests/unit/ec2/test_instance.py::TestDescribeInstances::test_multiple_private_ip_addresses",
+   "tests/unit/ec2/test_instance.py::TestRunInstanceResponseParsing::testIAMInstanceProfileParsedCorrectly",
+   "tests/unit/ec2/test_instance.py::TestRunInstances::test_run_instances_user_data",
+   "tests/unit/ec2/test_instancestatus.py::TestInstanceStatusResponseParsing::test_include_all_instances",
+   "tests/unit/ec2/test_instancestatus.py::TestInstanceStatusResponseParsing::test_next_token",
+   "tests/unit/ec2/test_instancetype.py::TestReservedInstanceOfferings::test_get_instance_types",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_attach_calls_attach_eni",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_detach_calls_detach_network_interface",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_detach_with_force_calls_detach_network_interface_with_force",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_detach_with_no_attach_data",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_update_returns_status",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_update_with_result_set_greater_than_0_updates_dict",
+   "tests/unit/ec2/test_networkinterface.py::NetworkInterfaceTests::test_update_with_validate_true_raises_value_error",
+   "tests/unit/ec2/test_networkinterface.py::TestNetworkInterfaceCollection::test_add_prefix_to_serialization",
+   "tests/unit/ec2/test_networkinterface.py::TestNetworkInterfaceCollection::test_cant_use_public_ip",
+   "tests/unit/ec2/test_networkinterface.py::TestNetworkInterfaceCollection::test_param_serialization",
+   "tests/unit/ec2/test_networkinterface.py::TestNetworkInterfaceCollection::test_public_ip",
+   "tests/unit/ec2/test_reservedinstance.py::TestReservedInstancesSet::test_get_all_reserved_instaces",
+   "tests/unit/ec2/test_securitygroup.py::SecurityGroupTest::test_add_rule",
+   "tests/unit/ec2/test_securitygroup.py::SecurityGroupTest::test_remove_rule_on_empty_group",
+   "tests/unit/ec2/test_securitygroup.py::TestDescribeSecurityGroups::test_get_instances",
+   "tests/unit/ec2/test_snapshot.py::TestDescribeSnapshots::test_describe_snapshots",
+   "tests/unit/ec2/test_spotinstance.py::TestCancelSpotInstanceRequests::test_cancel_spot_instance_requests",
+   "tests/unit/ec2/test_spotinstance.py::TestGetSpotPriceHistory::test_get_spot_price_history",
+   "tests/unit/ec2/test_volume.py::AttachmentSetTests::test_endElement_with_name_attachTime_sets_attach_time",
+   "tests/unit/ec2/test_volume.py::AttachmentSetTests::test_endElement_with_name_device_sets_device",
+   "tests/unit/ec2/test_volume.py::AttachmentSetTests::test_endElement_with_name_instanceId_sets_instance_id",
+   "tests/unit/ec2/test_volume.py::AttachmentSetTests::test_endElement_with_name_status_sets_status",
+   "tests/unit/ec2/test_volume.py::AttachmentSetTests::test_endElement_with_name_volumeId_sets_id",
+   "tests/unit/ec2/test_volume.py::AttachmentSetTests::test_endElement_with_other_name_sets_other_name_attribute",
+   "tests/unit/ec2/test_volume.py::VolumeAttributeTests::test_endElement_with_name_value_and_value_false_sets_attrs_key_name_False",
+   "tests/unit/ec2/test_volume.py::VolumeAttributeTests::test_endElement_with_name_value_and_value_true_sets_attrs_key_name_True",
+   "tests/unit/ec2/test_volume.py::VolumeAttributeTests::test_endElement_with_name_volumeId_sets_id",
+   "tests/unit/ec2/test_volume.py::VolumeAttributeTests::test_endElement_with_other_name_sets_other_name_attribute",
+   "tests/unit/ec2/test_volume.py::VolumeAttributeTests::test_startElement_with_name_autoEnableIO_sets_key_name",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_attach_calls_attach_volume",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_attachment_state_returns_state",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_create_snapshot_calls_connection_create_snapshot",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_create_snapshot_with_description",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_delete_calls_delete_volume",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_detach_calls_detach_volume",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_detach_with_force_calls_detach_volume_with_force",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_detach_with_no_attach_data",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_endElement_sets_correct_attributes_with_values",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_endElement_with_name_status_and_empty_string_value_doesnt_set_status",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_snapshots__with_owner_and_restorable_by",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_snapshots_returns_snapshots",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_startElement_calls_TaggedEC2Object_startElement_with_correct_args",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_startElement_retval_not_None_returns_correct_thing",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_startElement_with_name_attachmentSet_returns_AttachmentSet",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_startElement_with_name_tagSet_calls_ResultSet",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_update_returns_status",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_update_with_result_set_greater_than_0_updates_dict",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_update_with_validate_true_raises_value_error",
+   "tests/unit/ec2/test_volume.py::VolumeTests::test_volume_state_returns_status",
+   "tests/unit/elasticache/test_api_interface.py::TestAPIInterface::test_required_launch_params",
+   "tests/unit/emr/test_connection.py::TestAddJobFlowSteps::test_add_jobflow_steps",
+   "tests/unit/emr/test_connection.py::TestAddTag::test_add_mix_of_tags_with_without_values",
+   "tests/unit/emr/test_connection.py::TestBuildTagList::test_key_full_key_value_encoding",
+   "tests/unit/emr/test_connection.py::TestBuildTagList::test_key_without_value_encoding",
+   "tests/unit/emr/test_connection.py::TestDescribeCluster::test_describe_cluster",
+   "tests/unit/emr/test_connection.py::TestDescribeJobFlow::test_describe_jobflow",
+   "tests/unit/emr/test_connection.py::TestDescribeJobFlows::test_describe_jobflows_filtered",
+   "tests/unit/emr/test_connection.py::TestDescribeJobFlows::test_describe_jobflows_no_args",
+   "tests/unit/emr/test_connection.py::TestDescribeJobFlows::test_describe_jobflows_response",
+   "tests/unit/emr/test_connection.py::TestDescribeStep::test_describe_step",
+   "tests/unit/emr/test_connection.py::TestListBootstrapActions::test_list_bootstrap_actions",
+   "tests/unit/emr/test_connection.py::TestListClusters::test_list_clusters",
+   "tests/unit/emr/test_connection.py::TestListClusters::test_list_clusters_created_after",
+   "tests/unit/emr/test_connection.py::TestListClusters::test_list_clusters_created_before",
+   "tests/unit/emr/test_connection.py::TestListClusters::test_list_clusters_states",
+   "tests/unit/emr/test_connection.py::TestListInstanceGroups::test_list_instance_groups",
+   "tests/unit/emr/test_connection.py::TestListInstances::test_list_instances",
+   "tests/unit/emr/test_connection.py::TestListInstances::test_list_instances_with_group_id",
+   "tests/unit/emr/test_connection.py::TestListInstances::test_list_instances_with_types",
+   "tests/unit/emr/test_connection.py::TestListSteps::test_list_steps",
+   "tests/unit/emr/test_connection.py::TestListSteps::test_list_steps_with_states",
+   "tests/unit/emr/test_connection.py::TestRemoveTag::test_remove_tags",
+   "tests/unit/emr/test_connection.py::TestRunJobFlow::test_run_jobflow_service_role",
+   "tests/unit/emr/test_emr_responses.py::TestEMRResponses::test_JobFlows_completed",
+   "tests/unit/emr/test_emr_responses.py::TestEMRResponses::test_JobFlows_example",
+   "tests/unit/emr/test_instance_group_args.py::TestInstanceGroupArgs::test_bidprice_Decimal",
+   "tests/unit/emr/test_instance_group_args.py::TestInstanceGroupArgs::test_bidprice_float",
+   "tests/unit/emr/test_instance_group_args.py::TestInstanceGroupArgs::test_bidprice_missing_spot",
+   "tests/unit/emr/test_instance_group_args.py::TestInstanceGroupArgs::test_bidprice_string",
+   "tests/unit/glacier/test_concurrent.py::TestConcurrentUploader::test_calculate_required_part_size",
+   "tests/unit/glacier/test_concurrent.py::TestConcurrentUploader::test_calculate_required_part_size_too_small",
+   "tests/unit/glacier/test_concurrent.py::TestConcurrentUploader::test_correct_low_level_api_calls",
+   "tests/unit/glacier/test_concurrent.py::TestConcurrentUploader::test_downloader_work_queue_is_correctly_populated",
+   "tests/unit/glacier/test_concurrent.py::TestConcurrentUploader::test_work_queue_is_correctly_populated",
+   "tests/unit/glacier/test_concurrent.py::TestUploaderThread::test_fileobj_closed_when_thread_shuts_down",
+   "tests/unit/glacier/test_concurrent.py::TestUploaderThread::test_num_retries_is_obeyed",
+   "tests/unit/glacier/test_concurrent.py::TestUploaderThread::test_upload_errors_have_exception_messages",
+   "tests/unit/glacier/test_job.py::TestJob::test_calc_num_chunks",
+   "tests/unit/glacier/test_job.py::TestJob::test_download_to_fileobj",
+   "tests/unit/glacier/test_job.py::TestJob::test_get_job_validation_fails",
+   "tests/unit/glacier/test_layer1.py::GlacierJobOperations::test_get_archive_output",
+   "tests/unit/glacier/test_layer1.py::GlacierJobOperations::test_initiate_archive_job",
+   "tests/unit/glacier/test_layer1.py::GlacierUploadArchiveResets::test_upload_archive",
+   "tests/unit/glacier/test_layer1.py::GlacierVaultsOperations::test_describe_vaults",
+   "tests/unit/glacier/test_layer1.py::GlacierVaultsOperations::test_list_vaults",
+   "tests/unit/glacier/test_layer1.py::TestGlacierUploadPart::test_upload_part_content_range_header",
+   "tests/unit/glacier/test_layer1.py::TestGlacierUploadPart::test_upload_part_with_unicode_name",
+   "tests/unit/glacier/test_response.py::TestResponse::test_204_body_isnt_passed_to_json",
+   "tests/unit/glacier/test_utils.py::TestChunking::test_chunk_hashes_exact",
+   "tests/unit/glacier/test_utils.py::TestChunking::test_chunks_with_leftovers",
+   "tests/unit/glacier/test_utils.py::TestChunking::test_less_than_one_chunk",
+   "tests/unit/glacier/test_utils.py::TestFileHash::test_compute_hash_tempfile_py3",
+   "tests/unit/glacier/test_utils.py::TestPartSizeCalculations::test_default_part_size_can_be_specified",
+   "tests/unit/glacier/test_utils.py::TestPartSizeCalculations::test_file_size_too_large",
+   "tests/unit/glacier/test_utils.py::TestPartSizeCalculations::test_gigabyte_size",
+   "tests/unit/glacier/test_utils.py::TestPartSizeCalculations::test_small_values_still_use_default_part_size",
+   "tests/unit/glacier/test_utils.py::TestPartSizeCalculations::test_terabyte_size",
+   "tests/unit/glacier/test_utils.py::TestPartSizeCalculations::test_under_the_maximum_value",
+   "tests/unit/glacier/test_utils.py::TestTreeHash::test_empty_tree_hash",
+   "tests/unit/glacier/test_utils.py::TestTreeHash::test_tree_hash_calculations",
+   "tests/unit/glacier/test_vault.py::TestConcurrentUploads::test_concurrent_upload_file",
+   "tests/unit/glacier/test_vault.py::TestConcurrentUploads::test_concurrent_upload_forwards_kwargs",
+   "tests/unit/glacier/test_vault.py::TestVault::test_large_part_size_is_obeyed",
+   "tests/unit/glacier/test_vault.py::TestVault::test_part_size_needs_to_be_adjusted",
+   "tests/unit/glacier/test_vault.py::TestVault::test_retrieve_inventory",
+   "tests/unit/glacier/test_vault.py::TestVault::test_small_part_size_is_obeyed",
+   "tests/unit/glacier/test_vault.py::TestVault::test_upload_archive_small_file",
+   "tests/unit/iam/test_connection.py::TestCreateRole::test_create_role_data_policy",
+   "tests/unit/iam/test_connection.py::TestCreateRole::test_create_role_default",
+   "tests/unit/iam/test_connection.py::TestCreateRole::test_create_role_default_cn_north",
+   "tests/unit/iam/test_connection.py::TestCreateRole::test_create_role_string_policy",
+   "tests/unit/iam/test_connection.py::TestCreateSamlProvider::test_create_saml_provider",
+   "tests/unit/iam/test_connection.py::TestCreateVirtualMFADevice::test_create_virtual_mfa_device",
+   "tests/unit/iam/test_connection.py::TestDeleteAccountPasswordPolicy::test_delete_account_password_policy",
+   "tests/unit/iam/test_connection.py::TestDeleteSamlProvider::test_delete_saml_provider",
+   "tests/unit/iam/test_connection.py::TestGenerateCredentialReport::test_generate_credential_report",
+   "tests/unit/iam/test_connection.py::TestGetAccountPasswordPolicy::test_get_account_password_policy",
+   "tests/unit/iam/test_connection.py::TestGetCredentialReport::test_get_credential_report",
+   "tests/unit/iam/test_connection.py::TestGetSamlProvider::test_get_saml_provider",
+   "tests/unit/iam/test_connection.py::TestGetSigninURL::test_get_signin_url_cn_north",
+   "tests/unit/iam/test_connection.py::TestGetSigninURL::test_get_signin_url_default",
+   "tests/unit/iam/test_connection.py::TestGetSigninURL::test_get_signin_url_s3",
+   "tests/unit/iam/test_connection.py::TestGetSigninURLNoAliases::test_get_signin_url_no_aliases",
+   "tests/unit/iam/test_connection.py::TestListSamlProviders::test_list_saml_providers",
+   "tests/unit/iam/test_connection.py::TestUpdateAccountPasswordPolicy::test_update_account_password_policy",
+   "tests/unit/iam/test_connection.py::TestUpdateSamlProvider::test_update_saml_provider",
+   "tests/unit/iam/test_policy.py::TestAttachGroupPolicy::test_attach_group_policy",
+   "tests/unit/iam/test_policy.py::TestAttachRolePolicy::test_attach_role_policy",
+   "tests/unit/iam/test_policy.py::TestAttachUserPolicy::test_attach_user_policy",
+   "tests/unit/iam/test_policy.py::TestCreatePolicy::test_create_policy",
+   "tests/unit/iam/test_policy.py::TestCreatePolicyVersion::test_create_policy_version",
+   "tests/unit/iam/test_policy.py::TestDeletePolicy::test_delete_policy",
+   "tests/unit/iam/test_policy.py::TestDeletePolicyVersion::test_delete_policy_version",
+   "tests/unit/iam/test_policy.py::TestDetachGroupPolicy::test_detach_group_policy",
+   "tests/unit/iam/test_policy.py::TestDetachRolePolicy::test_detach_role_policy",
+   "tests/unit/iam/test_policy.py::TestDetachUserPolicy::test_detach_user_policy",
+   "tests/unit/iam/test_policy.py::TestGetPolicy::test_get_policy",
+   "tests/unit/iam/test_policy.py::TestGetPolicyVersion::test_get_policy_version",
+   "tests/unit/iam/test_policy.py::TestListEntitiesForPolicy::test_list_entities_for_policy",
+   "tests/unit/iam/test_policy.py::TestListPolicies::test_list_policies",
+   "tests/unit/iam/test_policy.py::TestListPolicyVersions::test_list_policy_versions",
+   "tests/unit/iam/test_policy.py::TestSetDefaultPolicyVersion::test_set_default_policy_version",
+   "tests/unit/kinesis/test_kinesis.py::TestKinesis::test_put_record_binary",
+   "tests/unit/kinesis/test_kinesis.py::TestKinesis::test_put_record_string",
+   "tests/unit/kinesis/test_kinesis.py::TestKinesis::test_put_records",
+   "tests/unit/kms/test_kms.py::TestKinesis::test_binary_input",
+   "tests/unit/kms/test_kms.py::TestKinesis::test_binary_ouput",
+   "tests/unit/kms/test_kms.py::TestKinesis::test_non_binary_input_for_blobs_fails",
+   "tests/unit/logs/test_layer1.py::TestDescribeLogs::test_describe",
+   "tests/unit/machinelearning/test_machinelearning.py::TestMachineLearning::test_predict",
+   "tests/unit/machinelearning/test_machinelearning.py::TestMachineLearning::test_predict_with_scheme_in_endpoint",
+   "tests/unit/mturk/test_connection.py::TestMTurkConnection::test_get_file_upload_url_success",
+   "tests/unit/mturk/test_locale_qualification_in.py::TestMTurkPostingWithQualificationsIn::test_locale_qualification_in",
+   "tests/unit/mturk/test_locale_qualification_in.py::TestMTurkPostingWithQualificationsIn::test_locale_qualification_notin_in",
+   "tests/unit/mturk/test_locale_qualification_notin.py::TestMTurkPostingWithQualificationsNotin::test_locale_qualification_in_notin",
+   "tests/unit/mturk/test_locale_qualification_notin.py::TestMTurkPostingWithQualificationsNotin::test_locale_qualification_notin",
+   "tests/unit/mturk/test_qualification_doesnotexist.py::TestMTurkPostingWithQualificationsDoesnotexist::test_qualification_doesnotexist",
+   "tests/unit/mturk/test_qualification_exists.py::TestMTurkPostingWithQualificationsExists::test_qualification_exists",
+   "tests/unit/mturk/test_qualification_qualtypewithscore_in.py::TestMTurkPostingWithQualQualtypewithscoreIn::test_qualification_qualtypewithscore_in",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_element_lists",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_empty_member_list",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_member_list",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_member_list_specification",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_missing_lists",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_missing_member_list",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_nested_elements",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_nested_lists",
+   "tests/unit/mws/test_response.py::TestMWSResponse::test_parsing_simple_lists",
+   "tests/unit/provider/test_provider.py::TestProvider::test_config_missing_profile",
+   "tests/unit/provider/test_provider.py::TestProvider::test_config_profile_values_are_used",
+   "tests/unit/provider/test_provider.py::TestProvider::test_config_value_security_token_is_used",
+   "tests/unit/provider/test_provider.py::TestProvider::test_config_values_are_used",
+   "tests/unit/provider/test_provider.py::TestProvider::test_env_profile_loads_profile",
+   "tests/unit/provider/test_provider.py::TestProvider::test_env_vars_beat_shared_creds_values",
+   "tests/unit/provider/test_provider.py::TestProvider::test_env_vars_security_token_beats_config_values",
+   "tests/unit/provider/test_provider.py::TestProvider::test_environment_variable_aws_security_token",
+   "tests/unit/provider/test_provider.py::TestProvider::test_environment_variables_are_used",
+   "tests/unit/provider/test_provider.py::TestProvider::test_keyring_is_used",
+   "tests/unit/provider/test_provider.py::TestProvider::test_metadata_config_params",
+   "tests/unit/provider/test_provider.py::TestProvider::test_metadata_server_credentials",
+   "tests/unit/provider/test_provider.py::TestProvider::test_metadata_server_returns_bad_type",
+   "tests/unit/provider/test_provider.py::TestProvider::test_metadata_server_returns_empty_string",
+   "tests/unit/provider/test_provider.py::TestProvider::test_metadata_server_returns_missing_keys",
+   "tests/unit/provider/test_provider.py::TestProvider::test_no_credentials_provided",
+   "tests/unit/provider/test_provider.py::TestProvider::test_passed_in_values_are_used",
+   "tests/unit/provider/test_provider.py::TestProvider::test_passed_in_values_beat_env_vars",
+   "tests/unit/provider/test_provider.py::TestProvider::test_provider_google",
+   "tests/unit/provider/test_provider.py::TestProvider::test_refresh_credentials",
+   "tests/unit/provider/test_provider.py::TestProvider::test_shared_config_loading",
+   "tests/unit/provider/test_provider.py::TestProvider::test_shared_creds_beat_config_values",
+   "tests/unit/provider/test_provider.py::TestProvider::test_shared_creds_profile_beats_defaults",
+   "tests/unit/pyami/test_config.py::TestCanLoadConfigFile::test_can_get_bool",
+   "tests/unit/pyami/test_config.py::TestCanLoadConfigFile::test_can_get_int",
+   "tests/unit/pyami/test_config.py::TestCanLoadConfigFile::test_can_get_strings",
+   "tests/unit/rds/test_connection.py::TestRDSCCreateDBInstance::test_create_db_instance_param_group_instance",
+   "tests/unit/rds/test_connection.py::TestRDSCCreateDBInstance::test_create_db_instance_param_group_name",
+   "tests/unit/rds/test_connection.py::TestRDSConnection::test_get_all_db_instances",
+   "tests/unit/rds/test_connection.py::TestRDSConnectionRestoreDBInstanceFromPointInTime::test_create_db_instance_vpc_sg_obj",
+   "tests/unit/rds/test_connection.py::TestRDSConnectionRestoreDBInstanceFromPointInTime::test_create_db_instance_vpc_sg_str",
+   "tests/unit/rds/test_connection.py::TestRDSConnectionRestoreDBInstanceFromPointInTime::test_restore_dbinstance_from_point_in_time",
+   "tests/unit/rds/test_connection.py::TestRDSConnectionRestoreDBInstanceFromPointInTime::test_restore_dbinstance_from_point_in_time__db_subnet_group_name",
+   "tests/unit/rds/test_connection.py::TestRDSLogFile::test_get_all_logs_filtered",
+   "tests/unit/rds/test_connection.py::TestRDSLogFile::test_get_all_logs_simple",
+   "tests/unit/rds/test_connection.py::TestRDSLogFileDownload::test_multi_args",
+   "tests/unit/rds/test_connection.py::TestRDSLogFileDownload::test_single_download",
+   "tests/unit/rds/test_connection.py::TestRDSOptionGroupOptions::test_describe_option_group_options",
+   "tests/unit/rds/test_connection.py::TestRDSOptionGroups::test_describe_option_groups",
+   "tests/unit/rds/test_snapshot.py::TestCopyDBSnapshot::test_copy_dbinstance",
+   "tests/unit/rds/test_snapshot.py::TestCreateDBSnapshot::test_create_dbinstance",
+   "tests/unit/rds/test_snapshot.py::TestDeleteDBSnapshot::test_delete_dbinstance",
+   "tests/unit/rds/test_snapshot.py::TestDescribeDBSnapshots::test_describe_dbinstances_by_instance",
+   "tests/unit/rds/test_snapshot.py::TestRestoreDBInstanceFromDBSnapshot::test_restore_dbinstance_from_dbsnapshot",
+   "tests/unit/rds2/test_connection.py::TestRDS2Connection::test_describe_db_instances",
+   "tests/unit/route53/test_zone.py::TestZone::test_find_records",
+   "tests/unit/s3/test_connection.py::TestAnon::test_generate_url",
+   "tests/unit/s3/test_connection.py::TestHeadBucket::test_head_bucket_forbidden",
+   "tests/unit/s3/test_connection.py::TestHeadBucket::test_head_bucket_notfound",
+   "tests/unit/s3/test_connection.py::TestHeadBucket::test_head_bucket_other",
+   "tests/unit/s3/test_connection.py::TestHeadBucket::test_head_bucket_success",
+   "tests/unit/s3/test_connection.py::TestPresigned::test_presign_respect_query_auth",
+   "tests/unit/s3/test_connection.py::TestSigV4HostError::test_historical_behavior",
+   "tests/unit/s3/test_connection.py::TestSigV4HostError::test_sigv4_opt_in",
+   "tests/unit/s3/test_connection.py::TestSigV4Presigned::test_sigv4_presign",
+   "tests/unit/s3/test_connection.py::TestSigV4Presigned::test_sigv4_presign_headers",
+   "tests/unit/s3/test_connection.py::TestSigV4Presigned::test_sigv4_presign_optional_params",
+   "tests/unit/s3/test_connection.py::TestSigV4Presigned::test_sigv4_presign_respect_query_auth",
+   "tests/unit/s3/test_connection.py::TestSigV4Presigned::test_sigv4_presign_respects_is_secure",
+   "tests/unit/s3/test_connection.py::TestSigV4Presigned::test_sigv4_presign_response_headers",
+   "tests/unit/s3/test_connection.py::TestSignatureAlteration::test_switched",
+   "tests/unit/s3/test_connection.py::TestSignatureAlteration::test_unchanged",
+   "tests/unit/s3/test_cors_configuration.py::TestCORSConfiguration::test_minimal",
+   "tests/unit/s3/test_cors_configuration.py::TestCORSConfiguration::test_one_rule_with_id",
+   "tests/unit/s3/test_cors_configuration.py::TestCORSConfiguration::test_two_rules",
+   "tests/unit/s3/test_key.py::TestFileError::test_file_error",
+   "tests/unit/s3/test_key.py::TestS3Key::test_change_storage_class",
+   "tests/unit/s3/test_key.py::TestS3Key::test_change_storage_class_new_bucket",
+   "tests/unit/s3/test_key.py::TestS3Key::test_delete_key_return_key",
+   "tests/unit/s3/test_key.py::TestS3Key::test_restore_completed",
+   "tests/unit/s3/test_key.py::TestS3Key::test_restore_header_with_ongoing_restore",
+   "tests/unit/s3/test_key.py::TestS3Key::test_storage_class",
+   "tests/unit/s3/test_key.py::TestS3Key::test_unicode_name",
+   "tests/unit/s3/test_key.py::TestS3Key::test_when_no_restore_header_present",
+   "tests/unit/s3/test_key.py::TestS3KeyRetries::test_400_timeout",
+   "tests/unit/s3/test_key.py::TestS3KeyRetries::test_500_retry",
+   "tests/unit/s3/test_key.py::TestS3KeyRetries::test_502_bad_gateway",
+   "tests/unit/s3/test_key.py::TestS3KeyRetries::test_504_gateway_timeout",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testReadFull",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testReadPartial",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testSeek",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testSeekCur",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testSeekEnd",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testSetEtag",
+   "tests/unit/s3/test_keyfile.py::KeyfileTest::testTell",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_expiration_and_transition",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_expiration_is_optional",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_expiration_with_no_transition",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_lifecycle_response_contains_all_rules",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_expiration_date",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_expiration_days",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_expiration_not_required",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_lifecycle_disabled",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_lifecycle_enabled",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_lifecycle_id",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_lifecycle_no_prefix",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_lifecycle_prefix",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_multiple_lifecycle_rules",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_storage_class_deprecated",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_storage_class_glacier",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_storage_class_standard_ia",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_transition_date",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_transition_date_deprecated",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_transition_days",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_parse_transition_days_deprecated",
+   "tests/unit/s3/test_lifecycle.py::TestS3LifeCycle::test_transition_is_optional",
+   "tests/unit/s3/test_tagging.py::TestS3Tagging::test_parse_tagging_response",
+   "tests/unit/s3/test_tagging.py::TestS3Tagging::test_tag_equality",
+   "tests/unit/s3/test_uri.py::UriTest::test_bucket_uri_no_trailing_slash",
+   "tests/unit/s3/test_uri.py::UriTest::test_bucket_uri_with_trailing_slash",
+   "tests/unit/s3/test_uri.py::UriTest::test_explicit_file_uri",
+   "tests/unit/s3/test_uri.py::UriTest::test_file_containing_colon",
+   "tests/unit/s3/test_uri.py::UriTest::test_gs_object_uri_contains_sharp_not_matching_version_syntax",
+   "tests/unit/s3/test_uri.py::UriTest::test_implicit_file_uri",
+   "tests/unit/s3/test_uri.py::UriTest::test_non_versioned_object_uri",
+   "tests/unit/s3/test_uri.py::UriTest::test_provider_uri",
+   "tests/unit/s3/test_uri.py::UriTest::test_roundtrip_versioned_gs_object_uri_parsed",
+   "tests/unit/s3/test_uri.py::UriTest::test_versioned_gs_object_uri",
+   "tests/unit/s3/test_uri.py::UriTest::test_versioned_gs_object_uri_with_legacy_generation_value",
+   "tests/unit/s3/test_uri.py::UriTest::test_versioned_s3_object_uri",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_builders",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_key_prefix",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_parse_xml",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_redirect_all_request_to_with_just_host",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_redirect_all_requests_with_protocol",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_routing_rules_key_prefix",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_routing_rules_to_host_on_404",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_suffix_and_error",
+   "tests/unit/s3/test_website.py::TestS3WebsiteConfiguration::test_suffix_only",
+   "tests/unit/ses/test_identity.py::TestSESIdentity::test_ses_get_identity_dkim_list",
+   "tests/unit/ses/test_identity.py::TestSESSetIdentityFeedbackForwardingEnabled::test_ses_set_identity_feedback_forwarding_enabled_true",
+   "tests/unit/ses/test_identity.py::TestSESSetIdentityFeedbackForwardingEnabled::test_ses_set_identity_notification_topic_enabled_false",
+   "tests/unit/ses/test_identity.py::TestSESSetIdentityNotificationTopic::test_ses_set_identity_notification_topic_bounce",
+   "tests/unit/ses/test_identity.py::TestSESSetIdentityNotificationTopic::test_ses_set_identity_notification_topic_complaint",
+   "tests/unit/sts/test_connection.py::TestSTSConnection::test_assume_role",
+   "tests/unit/sts/test_connection.py::TestSTSConnection::test_assume_role_with_mfa",
+   "tests/unit/sts/test_connection.py::TestSTSSAMLConnection::test_assume_role_with_saml",
+   "tests/unit/sts/test_connection.py::TestSTSWebIdentityConnection::test_assume_role_with_web_identity",
+   "tests/unit/sts/test_connection.py::TestSecurityToken::test_security_token",
+   "tests/unit/sts/test_credentials.py::STSCredentialsTest::test_to_dict",
+   "tests/unit/swf/test_layer1_decisions.py::TestDecisions::test_continue_as_new_workflow_execution",
+   "tests/unit/test_connect_to_region.py::TestAutoscaleConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCloudTrailConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCloudsearch2Connection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCloudsearchConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCloudsearchDomainConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCloudwatchConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCodeDeployConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCognitoIdentityConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestCognitoSyncConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestConfigserviceConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestConnectAwslambda::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestConnectBeanstalk::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestConnectCloudHsm::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestConnectCloudformation::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestDatapipelineConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestDirectconnectConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestDynamodb2Connection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestDynamodb2Connection::test_connect_to_unkown_region",
+   "tests/unit/test_connect_to_region.py::TestDynamodbConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestEC2Connection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestEc2ContainerserviceConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestElasticacheConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestElastictranscoderConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestElbConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestEmrConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestGlacierConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestIamConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestIamConnection::test_connect_to_universal_region",
+   "tests/unit/test_connect_to_region.py::TestKinesisConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestLogsConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestMachinelearningConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestOpsworksConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestRds2Connection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestRdsConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestRedshiftConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestRoute53Connection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestRoute53Connection::test_connect_to_universal_region",
+   "tests/unit/test_connect_to_region.py::TestRoute53DomainsConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestS3Connection::test_connect_to_custom_host",
+   "tests/unit/test_connect_to_region.py::TestS3Connection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestSdbConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestSesConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestSnsConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestSqsConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestStsConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestSupportConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestSwfConnection::test_connect_to_region",
+   "tests/unit/test_connect_to_region.py::TestVpcConnection::test_connect_to_region",
+   "tests/unit/utils/test_utils.py::TestBuildInstanceMetadataURL::test_all_custom",
+   "tests/unit/utils/test_utils.py::TestBuildInstanceMetadataURL::test_custom_path",
+   "tests/unit/utils/test_utils.py::TestBuildInstanceMetadataURL::test_custom_url",
+   "tests/unit/utils/test_utils.py::TestBuildInstanceMetadataURL::test_custom_version",
+   "tests/unit/utils/test_utils.py::TestBuildInstanceMetadataURL::test_normal",
+   "tests/unit/utils/test_utils.py::TestHostIsIPV6::test_is_ipv6_no_brackets",
+   "tests/unit/utils/test_utils.py::TestHostIsIPV6::test_is_ipv6_no_brackets_abbreviated",
+   "tests/unit/utils/test_utils.py::TestHostIsIPV6::test_is_ipv6_with_brackets",
+   "tests/unit/utils/test_utils.py::TestHostIsIPV6::test_is_ipv6_with_brackets_abbreviated",
+   "tests/unit/utils/test_utils.py::TestHostIsIPV6::test_is_ipv6_with_brackets_and_port",
+   "tests/unit/utils/test_utils.py::TestHostIsIPV6::test_is_ipv6_with_brackets_and_port_abbreviated",
+   "tests/unit/utils/test_utils.py::TestLazyLoadMetadata::test_meta_data_with_invalid_json_format_happened_once",
+   "tests/unit/utils/test_utils.py::TestLazyLoadMetadata::test_meta_data_with_invalid_json_format_happened_twice",
+   "tests/unit/utils/test_utils.py::TestLazyLoadMetadata::test_user_data",
+   "tests/unit/utils/test_utils.py::TestLazyLoadMetadata::test_user_data_timeout",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_hostnames_with_port",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_hostnames_without_port",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_ipv4_hosts",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_ipv4_hosts_with_port",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_ipv6_hosts_no_brackets",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_ipv6_hosts_with_brackets_and_port",
+   "tests/unit/utils/test_utils.py::TestParseHost::test_parses_ipv6_hosts_with_brackets_stripping_them",
+   "tests/unit/utils/test_utils.py::TestPassword::test_aaa_version_1_9_default_behavior",
+   "tests/unit/utils/test_utils.py::TestPassword::test_custom_hashclass",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_all_lower_case",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_all_upper_case",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_already_pythonized",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_camel_case",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_empty_string",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_multiple_upper_cased_letters",
+   "tests/unit/utils/test_utils.py::TestPythonizeName::test_string_with_numbers",
+   "tests/unit/utils/test_utils.py::TestRetryURL::test_retry_url_uses_proxy",
+   "tests/unit/utils/test_utils.py::TestRetryURL::test_retry_url_using_bytes_and_string_response",
+   "tests/unit/vpc/test_customergateway.py::TestCreateCustomerGateway::test_create_customer_gateway",
+   "tests/unit/vpc/test_customergateway.py::TestDeleteCustomerGateway::test_delete_customer_gateway",
+   "tests/unit/vpc/test_customergateway.py::TestDescribeCustomerGateways::test_get_all_customer_gateways",
+   "tests/unit/vpc/test_dhcpoptions.py::TestAssociateDhcpOptions::test_associate_dhcp_options",
+   "tests/unit/vpc/test_dhcpoptions.py::TestCreateDhcpOptions::test_create_dhcp_options",
+   "tests/unit/vpc/test_dhcpoptions.py::TestDeleteDhcpOptions::test_delete_dhcp_options",
+   "tests/unit/vpc/test_dhcpoptions.py::TestDescribeDhcpOptions::test_get_all_dhcp_options",
+   "tests/unit/vpc/test_internetgateway.py::TestAttachInternetGateway::test_attach_internet_gateway",
+   "tests/unit/vpc/test_internetgateway.py::TestCreateInternetGateway::test_create_internet_gateway",
+   "tests/unit/vpc/test_internetgateway.py::TestDeleteInternetGateway::test_delete_internet_gateway",
+   "tests/unit/vpc/test_internetgateway.py::TestDescribeInternetGateway::test_describe_internet_gateway",
+   "tests/unit/vpc/test_internetgateway.py::TestDetachInternetGateway::test_detach_internet_gateway",
+   "tests/unit/vpc/test_networkacl.py::DeleteCreateNetworkAcl::test_delete_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestCreateNetworkAcl::test_create_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestCreateNetworkAclEntry::test_create_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestCreateNetworkAclEntry::test_create_network_acl_icmp",
+   "tests/unit/vpc/test_networkacl.py::TestDeleteNetworkAclEntry::test_delete_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestDescribeNetworkAcls::test_get_all_network_acls",
+   "tests/unit/vpc/test_networkacl.py::TestGetNetworkAclAssociations::test_get_network_acl_associations",
+   "tests/unit/vpc/test_networkacl.py::TestReplaceNetworkAclAssociation::test_associate_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestReplaceNetworkAclAssociation::test_disassociate_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestReplaceNetworkAclEntry::test_replace_network_acl",
+   "tests/unit/vpc/test_networkacl.py::TestReplaceNetworkAclEntry::test_replace_network_acl_icmp",
+   "tests/unit/vpc/test_routetable.py::TestAssociateRouteTable::test_associate_route_table",
+   "tests/unit/vpc/test_routetable.py::TestCreateRoute::test_create_route_gateway",
+   "tests/unit/vpc/test_routetable.py::TestCreateRoute::test_create_route_instance",
+   "tests/unit/vpc/test_routetable.py::TestCreateRoute::test_create_route_interface",
+   "tests/unit/vpc/test_routetable.py::TestCreateRoute::test_create_route_vpc_peering_connection",
+   "tests/unit/vpc/test_routetable.py::TestCreateRouteTable::test_create_route_table",
+   "tests/unit/vpc/test_routetable.py::TestDeleteRoute::test_delete_route",
+   "tests/unit/vpc/test_routetable.py::TestDeleteRouteTable::test_delete_route_table",
+   "tests/unit/vpc/test_routetable.py::TestDescribeRouteTables::test_get_all_route_tables",
+   "tests/unit/vpc/test_routetable.py::TestDisassociateRouteTable::test_disassociate_route_table",
+   "tests/unit/vpc/test_routetable.py::TestReplaceRoute::test_replace_route_gateway",
+   "tests/unit/vpc/test_routetable.py::TestReplaceRoute::test_replace_route_instance",
+   "tests/unit/vpc/test_routetable.py::TestReplaceRoute::test_replace_route_interface",
+   "tests/unit/vpc/test_routetable.py::TestReplaceRoute::test_replace_route_vpc_peering_connection",
+   "tests/unit/vpc/test_routetable.py::TestReplaceRouteTableAssociation::test_replace_route_table_assocation",
+   "tests/unit/vpc/test_routetable.py::TestReplaceRouteTableAssociation::test_replace_route_table_association_with_assoc",
+   "tests/unit/vpc/test_subnet.py::TestCreateSubnet::test_create_subnet",
+   "tests/unit/vpc/test_subnet.py::TestDeleteSubnet::test_delete_subnet",
+   "tests/unit/vpc/test_subnet.py::TestDescribeSubnets::test_get_all_subnets",
+   "tests/unit/vpc/test_vpc.py::TestAttachClassicLinkVpc::test_attach_classic_link_instance_object_groups",
+   "tests/unit/vpc/test_vpc.py::TestAttachClassicLinkVpc::test_attach_classic_link_instance_string_groups",
+   "tests/unit/vpc/test_vpc.py::TestCreateVpc::test_create_vpc",
+   "tests/unit/vpc/test_vpc.py::TestDeleteVpc::test_delete_vpc",
+   "tests/unit/vpc/test_vpc.py::TestDescribeVPCs::test_get_vpcs",
+   "tests/unit/vpc/test_vpc.py::TestDetachClassicLinkVpc::test_detach_classic_link_instance",
+   "tests/unit/vpc/test_vpc.py::TestDisableClassicLinkVpc::test_enable_classic_link",
+   "tests/unit/vpc/test_vpc.py::TestEnableClassicLinkVpc::test_enable_classic_link",
+   "tests/unit/vpc/test_vpc.py::TestGetAllClassicLinkVpc::test_get_all_classic_link_vpcs",
+   "tests/unit/vpc/test_vpc.py::TestGetAllClassicLinkVpc::test_get_all_classic_link_vpcs_params",
+   "tests/unit/vpc/test_vpc.py::TestModifyVpcAttribute::test_modify_vpc_attribute_dns_hostnames",
+   "tests/unit/vpc/test_vpc.py::TestModifyVpcAttribute::test_modify_vpc_attribute_dns_support",
+   "tests/unit/vpc/test_vpc.py::TestUpdateClassicLinkVpc::test_vpc_update_classic_link_enabled",
+   "tests/unit/vpc/test_vpc_peering_connection.py::TestAcceptVpcPeeringConnection::test_accept_vpc_peering_connection",
+   "tests/unit/vpc/test_vpc_peering_connection.py::TestCreateVpcPeeringConnection::test_create_vpc_peering_connection",
+   "tests/unit/vpc/test_vpc_peering_connection.py::TestDeleteVpcPeeringConnection::test_delete_vpc_peering_connection",
+   "tests/unit/vpc/test_vpc_peering_connection.py::TestDeleteVpcPeeringConnectionShortForm::test_delete_vpc_peering_connection",
+   "tests/unit/vpc/test_vpc_peering_connection.py::TestDescribeVpcPeeringConnections::test_get_vpc_peering_connections",
+   "tests/unit/vpc/test_vpc_peering_connection.py::TestRejectVpcPeeringConnection::test_reject_vpc_peering_connection",
+   "tests/unit/vpc/test_vpnconnection.py::TestCreateVPNConnection::test_create_vpn_connection",
+   "tests/unit/vpc/test_vpnconnection.py::TestCreateVPNConnectionRoute::test_create_vpn_connection_route",
+   "tests/unit/vpc/test_vpnconnection.py::TestDeleteVPNConnection::test_delete_vpn_connection",
+   "tests/unit/vpc/test_vpnconnection.py::TestDeleteVPNConnectionRoute::test_delete_vpn_connection_route",
+   "tests/unit/vpc/test_vpnconnection.py::TestDescribeVPNConnections::test_get_vpcs",
+   "tests/unit/vpc/test_vpngateway.py::TestAttachVpnGateway::test_attach_vpn_gateway",
+   "tests/unit/vpc/test_vpngateway.py::TestCreateVpnGateway::test_delete_vpn_gateway",
+   "tests/unit/vpc/test_vpngateway.py::TestDeleteVpnGateway::test_delete_vpn_gateway",
+   "tests/unit/vpc/test_vpngateway.py::TestDescribeVpnGateways::test_get_all_vpn_gateways",
+   "tests/unit/vpc/test_vpngateway.py::TestDetachVpnGateway::test_detach_vpn_gateway",
+   "tests/unit/vpc/test_vpngateway.py::TestDisableVgwRoutePropagation::test_disable_vgw_route_propagation",
+   "tests/unit/vpc/test_vpngateway.py::TestEnableVgwRoutePropagation::test_enable_vgw_route_propagation"
+  ],
+  "complaint": "NotImplementedError: Boto depends on the python rsa library to generate signed URLs for CloudFront"
+ },
+ {
+  "name": "crosshair-tool",
+  "version": "0.0.10",
+  "released": "2021-02-15",
+  "url": "https://files.pythonhosted.org/packages/43/32/796264d68b5b08d6d79892ab1d6660fc572fe0c12c94dea9e9a3c8d9851e/crosshair-tool-0.0.10.tar.gz",
+  "sha256": "abd1465a9bd655ead24311aab026e0e9a5cd197918f9e9e8661c16753fd856bd",
+  "roots": [
+   "./crosshair/_preliminaries_test.py",
+   "./crosshair/auditwall_test.py",
+   "./crosshair/codeconfig_test.py",
+   "./crosshair/condition_parser_test.py",
+   "./crosshair/core_test.py",
+   "./crosshair/diff_behavior_test.py",
+   "./crosshair/doctests_test.py",
+   "./crosshair/dynamic_typing_test.py",
+   "./crosshair/enforce_test.py",
+   "./crosshair/fnutil_test.py",
+   "./crosshair/fuzz_core_test.py",
+   "./crosshair/libimpl/builtinslib_ch_test.py",
+   "./crosshair/libimpl/builtinslib_test.py",
+   "./crosshair/libimpl/collectionslib_test.py",
+   "./crosshair/libimpl/datetimelib_test.py",
+   "./crosshair/libimpl/mathlib_test.py",
+   "./crosshair/libimpl/relib_test.py",
+   "./crosshair/main_test.py",
+   "./crosshair/objectproxy_test.py",
+   "./crosshair/options_test.py",
+   "./crosshair/patch_equivalence_test.py",
+   "./crosshair/simplestructs_test.py",
+   "./crosshair/test_util.py",
+   "./crosshair/util_test.py"
+  ],
+  "tests": 414,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2021-02-17 |",
+    "alive": 0,
+    "error": "==0.0.10, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `forbiddenfruit` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2021-02-17 |",
+    "alive": 0,
+    "error": "==0.0.10, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `forbiddenfruit` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'pkg_resources'"
+ },
+ {
+  "name": "eventlet",
+  "version": "0.33.2",
+  "released": "2022-11-17",
+  "url": "https://files.pythonhosted.org/packages/e7/27/349bb0caac5a3a0d25b46bb344cb5fee7d818629b115ad4df8e7c5f4810d/eventlet-0.33.2.tar.gz",
+  "sha256": "82c382c2a2c712f1a8320378a9120ac9589d9f1131c36a63780f0b8504afa5bc",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 651,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-11-19 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-11-19 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'test'"
+ },
+ {
+  "name": "fasteners",
+  "version": "0.7.0",
+  "released": "2015-06-04",
+  "url": "https://files.pythonhosted.org/packages/ac/d5/b427f6f4e97a4636e2619708ed0f9245c5287b8beeee06b1aae04b45dccf/fasteners-0.7.0.tar.gz",
+  "sha256": "e589e8d1d3fdc0c8a6fdf2f9cf36effb1885f3d3804c5a6cc07f4cdbdf602ba3",
+  "roots": [
+   "./fasteners/tests"
+  ],
+  "tests": 29,
+  "complaint": "ModuleNotFoundError: No module named 'testtools'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2015-06-06 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2015-06-06 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "flake8-bugbear",
+  "version": "22.1.11",
+  "released": "2022-01-12",
+  "url": "https://files.pythonhosted.org/packages/ee/8a/aaa020ab3b384556dd113350a72cd574653bda1b1c10c6f492baec6a912f/flake8-bugbear-22.1.11.tar.gz",
+  "sha256": "4c2a4136bd4ecb8bf02d5159af302ffc067642784c9d0488b33ce4610da825ee",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 30,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-01-14 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-01-14 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'hypothesis'"
+ },
+ {
+  "name": "fugue",
+  "version": "0.6.1",
+  "released": "2021-08-16",
+  "url": "https://files.pythonhosted.org/packages/72/48/5c02435d4a8af7f025fd4f2bdb02f3fa153eceb98f76181157ce0beedeab/fugue-0.6.1.tar.gz",
+  "sha256": "87159fb43ab06ba473a8e5dc16fadabf6588a756cb87b6d5df1581c3303b062c",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 260,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-08-18 |",
+    "alive": 0,
+    "error": "e fugue==0.6.1, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `ciso8601` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.9 | 2021-08-18 |",
+    "alive": 0,
+    "error": "e fugue==0.6.1, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `ciso8601` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "error: unrecognized arguments: --cov=fugue --cov=fugue_test --cov=fugue_spark --cov=fugue_dask --cov=fugue_sql --cov-report=term-missing:skip-covered"
+ },
+ {
+  "name": "fuzzywuzzy",
+  "version": "0.12.0",
+  "released": "2016-09-14",
+  "url": "https://files.pythonhosted.org/packages/96/37/4455ea41f1faf01ab39cdf0b2052bc222b627336be64349b2ef043bae57d/fuzzywuzzy-0.12.0.tar.gz",
+  "sha256": "0a39865799ada1d514c8ac612194a2d1c8a335f67c17078d5ab0bb9ec980ac33",
+  "roots": [
+   "./test_fuzzywuzzy.py"
+  ],
+  "tests": 48,
+  "complaint": "ModuleNotFoundError: No module named 'pycodestyle'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-09-16 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-09-16 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "gitdb",
+  "version": "4.0.1",
+  "released": "2020-02-23",
+  "url": "https://files.pythonhosted.org/packages/8f/04/e47faf01c2657d3b1bdf5f9b5a00b618d11ae7765e8e90d5357c37962e07/gitdb-4.0.1.tar.gz",
+  "sha256": "d82c6b76ce8496c5209adf1c0ab969a6e1a8a31510ceb5f57a206fc7c77c0fea",
+  "roots": [
+   "./gitdb/test"
+  ],
+  "tests": 24,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 7,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-02-25 |",
+    "alive": 10,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-02-25 |",
+    "alive": 10,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "gitdb/test/db/test_git.py::TestGitDB::test_writing",
+   "gitdb/test/db/test_loose.py::TestLooseDB::test_basics",
+   "gitdb/test/db/test_mem.py::TestMemoryDB::test_writing",
+   "gitdb/test/performance/test_stream.py::TestObjDBPerformance::test_large_data_streaming",
+   "gitdb/test/test_base.py::TestBaseTypes::test_streams",
+   "gitdb/test/test_stream.py::TestStream::test_compressed_writer",
+   "gitdb/test/test_stream.py::TestStream::test_decompress_reader",
+   "gitdb/test/test_stream.py::TestStream::test_decompress_reader_special_case",
+   "gitdb/test/test_stream.py::TestStream::test_sha_writer",
+   "gitdb/test/test_util.py::TestUtils::test_basics",
+   "gitdb/test/test_util.py::TestUtils::test_lockedfd"
+  ],
+  "complaint": "FileNotFoundError: [Errno 2] No such file or directory: '/work/.git/objects/pack'"
+ },
+ {
+  "name": "google-cloud-asset",
+  "version": "0.10.0",
+  "released": "2020-05-08",
+  "url": "https://files.pythonhosted.org/packages/93/00/9a52c71ef4181c1396e71fd0bd282834dafb23a026664c96c584d1ab6d99/google-cloud-asset-0.10.0.tar.gz",
+  "sha256": "d25ab222daaa0b827b00dae8c76e4c1b13ba5c687f0acdfd66529b805d41b7f3",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 40,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-05-10 |",
+    "alive": 0,
+    "error": " 2020-05-11T00:00:00Z. The latest version satisfying the requirement is v0.14.6, published at 2026-10-22T23:43:12.096Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   },
+   {
+    "recipe": "3.8 | 2020-05-10 |",
+    "alive": 0,
+    "error": " 2020-05-11T00:00:00Z. The latest version satisfying the requirement is v0.14.6, published at 2026-10-22T23:43:12.096Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": ""
+ },
+ {
+  "name": "google-cloud-os-config",
+  "version": "1.0.0",
+  "released": "2020-11-18",
+  "url": "https://files.pythonhosted.org/packages/73/0a/bc740c5466f36389811be994404a4fdd48d9f62d6f131c8f65eb1f829fb3/google-cloud-os-config-1.0.0.tar.gz",
+  "sha256": "01fbf58e4bd3078779ecbe2855818a793eaaa62d4df5f036674c7198fc53fb1f",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 138,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-11-20 |",
+    "alive": 0,
+    "error": "onfig==1.0.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `proto-plus` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2020-11-20 |",
+    "alive": 0,
+    "error": "onfig==1.0.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `proto-plus` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'distutils'"
+ },
+ {
+  "name": "google-cloud-os-login",
+  "version": "0.3.0",
+  "released": "2020-05-13",
+  "url": "https://files.pythonhosted.org/packages/1a/86/d86c7e901c24fac47e22720cc5dd9350e61f42721a9846baeb774bea5355/google-cloud-os-login-0.3.0.tar.gz",
+  "sha256": "5c9b95692341cfb4bbd5bf740879cd60abbc32f3c2d766d3c4045fc2bacd96d8",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 12,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-05-15 |",
+    "alive": 0,
+    "error": "we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `googleapis-common-protos` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2020-05-15 |",
+    "alive": 0,
+    "error": "we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `googleapis-common-protos` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'mock'"
+ },
+ {
+  "name": "google-cloud-texttospeech",
+  "version": "2.10.0",
+  "released": "2022-02-03",
+  "url": "https://files.pythonhosted.org/packages/bf/fb/88c6f82abbd5fe2351bd8c7d5e64c3a871d9bbf26c1e692476b277e5ab82/google-cloud-texttospeech-2.10.0.tar.gz",
+  "sha256": "8f63127902f0eee750ac4aa3f4bb4caaf6864a04cb888b5da4df1d51379d61d2",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 130,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-02-05 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-02-05 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'pkg_resources'"
+ },
+ {
+  "name": "hatch",
+  "version": "1.4.0",
+  "released": "2022-08-07",
+  "url": "https://files.pythonhosted.org/packages/09/4f/753a99b5dd91e64ad1ba7dd4789409efedb00b7ea5ada4f9d63e5317f332/hatch-1.4.0.tar.gz",
+  "sha256": "a1b06523cf66c759828f21145d8619044049b9ef660accef42d47612e7b7fda2",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 1336,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 2,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-08-09 |",
+    "alive": 0,
+    "error": " 2022-08-10T00:00:00Z. The latest version satisfying the requirement is v1.11.0, published at 2025-09-26T14:40:36.069Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   },
+   {
+    "recipe": "3.10 | 2022-08-09 |",
+    "alive": 0,
+    "error": " 2022-08-10T00:00:00Z. The latest version satisfying the requirement is v1.11.0, published at 2025-09-26T14:40:36.069Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   }
+  ],
+  "already_alive": [
+   "tests/backend/builders/hooks/test_custom.py::test_no_path",
+   "tests/backend/builders/plugin/test_interface.py::TestDirectoryRecursion::test_infinite_loop_prevention"
+  ],
+  "complaint": "AssertionError: assert 'Standalone\\n...----------+\\n' == '            ...----------+\\n'"
+ },
+ {
+  "name": "importlib-metadata",
+  "version": "4.11.4",
+  "released": "2022-05-21",
+  "url": "https://files.pythonhosted.org/packages/35/a8/f2bd0d488c2bf932b4dda0fb91cbb687c0b1132b33130d1cfad4e2b4b963/importlib_metadata-4.11.4.tar.gz",
+  "sha256": "5d26852efe48c0a32b0509ffbc583fda1a2266545a78d104a6f4aff3db17d700",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 82,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-05-23 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-05-23 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'test'"
+ },
+ {
+  "name": "inflect",
+  "version": "4.1.0",
+  "released": "2020-02-04",
+  "url": "https://files.pythonhosted.org/packages/18/29/2a0292362ea78760f95584ffd41e75b3d001d501c4627ba321d180a4fc0c/inflect-4.1.0.tar.gz",
+  "sha256": "def6f3791be9181f0c01e0bf5949304007ec6e04c6674fbef7cc49c657b8a9a5",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 65,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-02-06 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-02-06 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "error: unrecognized arguments: --flake8 --black --cov"
+ },
+ {
+  "name": "ipykernel",
+  "version": "6.12.1",
+  "released": "2022-04-04",
+  "url": "https://files.pythonhosted.org/packages/62/23/374fc7d075dd0683ba0e3c95490c72856cf13e809f9957d57bab5f946097/ipykernel-6.12.1.tar.gz",
+  "sha256": "0868f5561729ade444011f8ca7d3502dc9f27f7f44e20f1d5fee7e1f2b7183a1",
+  "roots": [
+   "./ipykernel/inprocess/tests",
+   "./ipykernel/tests"
+  ],
+  "tests": 112,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-04-06 |",
+    "alive": 0,
+    "error": "e 2022-04-07T00:00:00Z. The latest version satisfying the requirement is v6.6.2, published at 2026-12-02T19:30:18.087Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   },
+   {
+    "recipe": "3.10 | 2022-04-06 |",
+    "alive": 0,
+    "error": "e 2022-04-07T00:00:00Z. The latest version satisfying the requirement is v6.6.2, published at 2026-12-02T19:30:18.087Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": ""
+ },
+ {
+  "name": "ipython-genutils",
+  "version": "0.2.0",
+  "released": "2017-03-13",
+  "url": "https://files.pythonhosted.org/packages/e8/69/fbeffffc05236398ebfcfb512b6d2511c622871dca1746361006da310399/ipython_genutils-0.2.0.tar.gz",
+  "sha256": "eb2e116e75ecef9d4d228fdc66af54269afa26ab4463042e33785b887c628ba8",
+  "roots": [
+   "./ipython_genutils/tests"
+  ],
+  "tests": 17,
+  "complaint": "ModuleNotFoundError: No module named 'nose'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 2,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-03-15 |",
+    "alive": 2,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-03-15 |",
+    "alive": 2,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "ipython_genutils/tests/test_tempdir.py::test_named_file_in_temporary_directory",
+   "ipython_genutils/tests/test_tempdir.py::test_temporary_working_directory"
+  ]
+ },
+ {
+  "name": "kafka-python",
+  "version": "1.2.1",
+  "released": "2016-06-02",
+  "url": "https://files.pythonhosted.org/packages/d3/df/1a288787d8617574a36adcaaf5a9b776ada072077102cbc30f613e759e4e/kafka-python-1.2.1.tar.gz",
+  "sha256": "5d68c7024f948f100073b41c5b300d5e1f10c170b808825e0c863eeb4e9cb9d4",
+  "roots": [
+   "./test"
+  ],
+  "tests": 270,
+  "complaint": "SyntaxError: invalid syntax",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 21,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-06-04 |",
+    "alive": 21,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-06-04 | mock",
+    "alive": 21,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "test/test_metrics.py::test_MetricName",
+   "test/test_metrics.py::test_Percentiles",
+   "test/test_metrics.py::test_Quotas",
+   "test/test_metrics.py::test_Quotas_equality",
+   "test/test_metrics.py::test_bad_sensor_hierarchy",
+   "test/test_metrics.py::test_duplicate_MetricName",
+   "test/test_metrics.py::test_hierarchical_sensors",
+   "test/test_metrics.py::test_remove_metric",
+   "test/test_metrics.py::test_remove_sensor",
+   "test/test_metrics.py::test_reporter",
+   "test/test_partitioner.py::test_default_partitioner",
+   "test/test_partitioner.py::test_murmur2_java_compatibility",
+   "test/test_protocol.py::test_create_message",
+   "test/test_protocol.py::test_decode_fetch_response_partial",
+   "test/test_protocol.py::test_decode_message",
+   "test/test_protocol.py::test_decode_message_set",
+   "test/test_protocol.py::test_decode_message_set_partial",
+   "test/test_protocol.py::test_encode_message_header",
+   "test/test_protocol.py::test_encode_message_set",
+   "test/test_protocol.py::test_encode_message_v0",
+   "test/test_protocol.py::test_encode_message_v1"
+  ]
+ },
+ {
+  "name": "kazoo",
+  "version": "2.6.0",
+  "released": "2018-11-15",
+  "url": "https://files.pythonhosted.org/packages/96/74/1dc663dbd34b99869c9f673d51ce91312e066f1773e9a2ccfec3f15231b5/kazoo-2.6.0.tar.gz",
+  "sha256": "af2a416c7c79f58403dfc010bf84c4a514ef00c9b61a3e03a508146f3c1ea553",
+  "roots": [
+   "./kazoo/tests"
+  ],
+  "tests": 337,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 13,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-11-17 |",
+    "alive": 19,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-11-17 |",
+    "alive": 19,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "kazoo/tests/test_exceptions.py::ExceptionsTestCase::test_invalid_code",
+   "kazoo/tests/test_hosts.py::HostsTestCase::test_hosts_list",
+   "kazoo/tests/test_hosts.py::HostsTestCase::test_ipv4",
+   "kazoo/tests/test_hosts.py::HostsTestCase::test_ipv6",
+   "kazoo/tests/test_paths.py::BaseNameTestCase::test_basename",
+   "kazoo/tests/test_paths.py::IsAbsTestCase::test_isabs",
+   "kazoo/tests/test_paths.py::JoinTestCase::test_join",
+   "kazoo/tests/test_paths.py::JoinTestCase::test_join_absolute",
+   "kazoo/tests/test_paths.py::JoinTestCase::test_join_empty",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_dots",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_empty",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_multiple_slashes",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_relative",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_slash",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_trailing",
+   "kazoo/tests/test_paths.py::NormPathTestCase::test_normpath_unicode",
+   "kazoo/tests/test_paths.py::NormRootTestCase::test_norm_root",
+   "kazoo/tests/test_paths.py::PrefixRootTestCase::test_prefix_root"
+  ],
+  "complaint": "ModuleNotFoundError: No module named 'nose'"
+ },
+ {
+  "name": "microsoft-kiota-http",
+  "version": "0.1.1",
+  "released": "2022-10-25",
+  "url": "https://files.pythonhosted.org/packages/73/3d/eff4570823a6d0ba6253d3d6da02cc1c7893f44e3acbce1062cb149a16a3/microsoft-kiota-http-0.1.1.tar.gz",
+  "sha256": "0e0d54d32ba00c026a97e6270b288666d885945c56469fc681e50ac50140dd28",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 33,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-27 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-27 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'urllib3'"
+ },
+ {
+  "name": "mkdocstrings",
+  "version": "0.19.1",
+  "released": "2022-12-13",
+  "url": "https://files.pythonhosted.org/packages/7e/37/e0c600f2e57c7c86d7639a9612e3985cec11eccd298daef2730730fab0a5/mkdocstrings-0.19.1.tar.gz",
+  "sha256": "d1037cacb4b522c1e8c164ed5d00d724a82e49dcee0af80db8fb67b384faeef9",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 15,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-12-15 |",
+    "alive": 1,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-12-15 |",
+    "alive": 1,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "tests/test_handlers.py::test_highlighter_without_pygments"
+  ],
+  "complaint": "TypeError: Highlight.__init__() missing 1 required positional argument: 'md'"
+ },
+ {
+  "name": "moto",
+  "version": "1.1.6",
+  "released": "2017-09-13",
+  "url": "https://files.pythonhosted.org/packages/3d/87/4bf8478403f3805f0ba748a2e660871e8f059ef0b6565c9727863be0bb4f/moto-1.1.6.tar.gz",
+  "sha256": "5053013a1b6707cdd6f95ba1337bccfd85349f09c94b8e672f1ce77e9359444e",
+  "roots": [
+   "./moto/packages/responses/test_responses.py",
+   "./tests"
+  ],
+  "tests": 1461,
+  "complaint": "ModuleNotFoundError: No module named 'boto.vendored.six.moves'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-09-15 |",
+    "alive": 0,
+    "error": "e moto==1.1.6, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `dicttoxml` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2017-09-15 | boto3>=1.4.4 botocore>=1.5.77 coverage flask freezegun mock nose six>=1.9 sure==1.2.24",
+    "alive": 0,
+    "error": "quire sure==1.2.24, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `sure` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "nbclassic",
+  "version": "0.3.5",
+  "released": "2022-01-11",
+  "url": "https://files.pythonhosted.org/packages/2c/82/047ae6a037bfacaa2e2f2bda725b156aabc45609bd69a47fe9d1ff5d0328/nbclassic-0.3.5.tar.gz",
+  "sha256": "99444dd63103af23c788d9b5172992f12caf8c3098dd5a35c787f0df31490c29",
+  "roots": [
+   "./nbclassic/tests"
+  ],
+  "tests": 13,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-01-13 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2022-01-13 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'pytest_tornasync'"
+ },
+ {
+  "name": "oauth2client",
+  "version": "4.1.2",
+  "released": "2017-06-29",
+  "url": "https://files.pythonhosted.org/packages/50/30/f89a4fc014a03e180840d432e73ffb96da422f2a8094ff3539f0f0c46661/oauth2client-4.1.2.tar.gz",
+  "sha256": "bd3062c06f8b10c6ef7a890b22c2740e5f87d61b6e1f4b1c90d069cdfc9dadb5",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 563,
+  "complaint": "ModuleNotFoundError: No module named 'mock'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 23,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-07-01 |",
+    "alive": 0,
+    "error": "2client==4.1.2, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `httplib2` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2017-07-01 |",
+    "alive": 0,
+    "error": "2client==4.1.2, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `httplib2` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [
+   "tests/contrib/test_dictionary_storage.py::DictionaryStorageTests::test_constructor_defaults",
+   "tests/contrib/test_dictionary_storage.py::DictionaryStorageTests::test_constructor_explicit",
+   "tests/contrib/test_dictionary_storage.py::DictionaryStorageTests::test_delete",
+   "tests/contrib/test_dictionary_storage.py::DictionaryStorageTests::test_get",
+   "tests/contrib/test_dictionary_storage.py::DictionaryStorageTests::test_put",
+   "tests/test_clientsecrets.py::CachedClientsecretsTests::test_cache_hit",
+   "tests/test_clientsecrets.py::CachedClientsecretsTests::test_cache_miss",
+   "tests/test_clientsecrets.py::CachedClientsecretsTests::test_validation",
+   "tests/test_clientsecrets.py::CachedClientsecretsTests::test_without_cache",
+   "tests/test_clientsecrets.py::OAuth2CredentialsTests::test_validate_error",
+   "tests/test_clientsecrets.py::Test__loadfile::test_bad_json",
+   "tests/test_clientsecrets.py::Test__loadfile::test_non_existent",
+   "tests/test_clientsecrets.py::Test__loadfile::test_success",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_invalid_client_type",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_missing_required_type_installed",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_missing_required_type_web",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_string_not_configured_type_installed",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_string_not_configured_type_web",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_success_type_installed",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_success_type_web",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_with_non_dictionary",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_with_none",
+   "tests/test_clientsecrets.py::Test__validate_clientsecrets::test_with_other_than_one_key"
+  ]
+ },
+ {
+  "name": "opentelemetry-propagator-b3",
+  "version": "1.6.0",
+  "released": "2021-10-13",
+  "url": "https://files.pythonhosted.org/packages/08/9f/faa184853714b7741748f50b092e7dc60343bef4e50bc596a3634f1da57b/opentelemetry-propagator-b3-1.6.0.tar.gz",
+  "sha256": "ceecd383678ba789742340311cd10825c30a62ee95a51c99a60d1807c9fdef09",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 28,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-10-15 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-10-15 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'pkg_resources'"
+ },
+ {
+  "name": "pastedeploy",
+  "version": "3.0.1",
+  "released": "2022-10-17",
+  "url": "https://files.pythonhosted.org/packages/af/8f/1b09eac08a9a77706f30aa530ecf833bc1b3c05c4693eee9e37f91690614/PasteDeploy-3.0.1.tar.gz",
+  "sha256": "5f4b4d5fddd39b8947ea727161e366bf55b90efc60a4d1dd7976b9031d0b4e5f",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 27,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-19 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-19 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "error: unrecognized arguments: --cov"
+ },
+ {
+  "name": "patsy",
+  "version": "0.5.1",
+  "released": "2018-10-28",
+  "url": "https://files.pythonhosted.org/packages/49/c7/b971d8685c52512dbaa45bf8d076695432245a9f59509fb20a6c8e4ff69a/patsy-0.5.1.tar.gz",
+  "sha256": "f115cec4201e1465cd58b9866b0b0e7b941caafec129869057405bfe5b5e3991",
+  "roots": [
+   "./patsy/test_build.py",
+   "./patsy/test_highlevel.py",
+   "./patsy/test_regressions.py",
+   "./patsy/test_splines_bs_data.py",
+   "./patsy/test_splines_crs_data.py",
+   "./patsy/test_state.py"
+  ],
+  "tests": 39,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-10-30 |",
+    "alive": 0,
+    "error": "--no-build`)\nhint: You require CPython 3.8 (`cp38`), but we only found wheels for `numpy` (v1.10.3) with the following Python ABI tags: `cp26m`, `cp26mu`, `cp27m`, `cp27mu`, `cp33m`, `cp34m`, `cp35m`\n"
+   },
+   {
+    "recipe": "3.8 | 2018-10-30 | coverage nose numpy",
+    "alive": 0,
+    "error": "quire coverage, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `coverage` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ImportError: cannot import name 'Mapping' from 'collections'"
+ },
+ {
+  "name": "prettytable",
+  "version": "3.4.0",
+  "released": "2022-08-25",
+  "url": "https://files.pythonhosted.org/packages/63/42/b8b24cfe616a8217515011fc54ed37b45077cd4467230b3a0132166696a1/prettytable-3.4.0.tar.gz",
+  "sha256": "d16747b5108c252bf065ea1cd239aab3c87bd8bb10a9f7973c9f192bbcfed26e",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 123,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 8,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-08-27 |",
+    "alive": 8,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-08-27 |",
+    "alive": 8,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "tests/test_colortable.py::TestColorTable::test_theme_setter",
+   "tests/test_colortable.py::TestColorTable::test_themeless",
+   "tests/test_colortable.py::TestFormatCode::test_basic",
+   "tests/test_colortable.py::TestFormatCode::test_empty",
+   "tests/test_colortable.py::TestFormatCode::test_escapes",
+   "tests/test_colortable.py::TestFormatCode::test_multiple",
+   "tests/test_colortable.py::TestFormatCode::test_prefix",
+   "tests/test_colortable.py::TestFormatCode::test_stripped"
+  ],
+  "complaint": "AttributeError: module pytest has no attribute lazy_fixture"
+ },
+ {
+  "name": "psygnal",
+  "version": "0.7.0",
+  "released": "2022-12-20",
+  "url": "https://files.pythonhosted.org/packages/2e/7a/e42526ad1d7ba62a7c29d314a5c8681983bd6438203a08f1472e03cc7e09/psygnal-0.7.0.tar.gz",
+  "sha256": "0963f77508126d35dcf7ce3933d0fde5b8e01230360bcf0ce1306eb40eb32e28",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 143,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-12-22 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-12-22 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "error: unrecognized arguments: --mypy-ini-file=setup.cfg --cov=psygnal --cov-report=term-missing"
+ },
+ {
+  "name": "pyjwt",
+  "version": "1.7.0",
+  "released": "2018-12-02",
+  "url": "https://files.pythonhosted.org/packages/6c/91/195c34ea8ff93f1b43c5d944598b853b2e8056703aab7bc95767d233ed92/PyJWT-1.7.0.tar.gz",
+  "sha256": "ddec8409c57e9d371c6006e388f91daf3b0b43bdf9fcbf99451fb7cf5ce0a86d",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 175,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-12-04 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-12-04 | cryptography ecdsa pycrypto pytest-cov==2.5.1 pytest-runner==4.2",
+    "alive": 0,
+    "error": "quire pycrypto, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `pycrypto` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "error: unrecognized arguments: --cov-report --cov-config=.coveragerc --cov . ./tests"
+ },
+ {
+  "name": "python-box",
+  "version": "5.0.1",
+  "released": "2020-07-13",
+  "url": "https://files.pythonhosted.org/packages/d0/26/5346aa546b8eb50679fda40897f85dc04a3e5158463d06a7a23502aa5305/python-box-5.0.1.tar.gz",
+  "sha256": "2df0d0e0769b6d6e7daed8d5e0b10a38e0b5486ee75914c30f2a927f7a374111",
+  "roots": [
+   "./test"
+  ],
+  "tests": 124,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-07-15 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-07-15 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'ruamel'"
+ },
+ {
+  "name": "python-jenkins",
+  "version": "1.2.1",
+  "released": "2018-08-24",
+  "url": "https://files.pythonhosted.org/packages/4d/2e/58ab460a6bc77b25823e9acc82c38bbde7c26ada7f627500d8cb7f68861e/python-jenkins-1.2.1.tar.gz",
+  "sha256": "62114d830cc95dee9d9a75f5c4e0fd2ea7b0ca17b0f09357a01a22432c09d325",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 244,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-08-26 |",
+    "alive": 0,
+    "error": "s==1.2.1, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `multi-key-dict` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2018-08-26 | cmd2!=0.8.3,<0.9.0 coverage>=3.6 mock<1.1 python-subunit requests-kerberos requests-mock>=1.4.0 sphinx>=1.6.0 stestr>=2.0.0 testscenarios testtools unittest2",
+    "alive": 0,
+    "error": "u require mock<1.1, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `mock` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'mock'"
+ },
+ {
+  "name": "ua-parser",
+  "version": "0.10.0",
+  "released": "2020-02-27",
+  "url": "https://files.pythonhosted.org/packages/92/68/b5c60fc7386d95de9d66a42b9a9d4898d74de895368964b198003042e297/ua-parser-0.10.0.tar.gz",
+  "sha256": "47b1782ed130d890018d983fac37c2a80799d9e0b9c532e734c67cf70f185033",
+  "roots": [
+   "./ua_parser/user_agent_parser_test.py"
+  ],
+  "tests": 10,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-02-29 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-02-29 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'yaml'"
+ },
+ {
+  "name": "unearth",
+  "version": "0.3.1",
+  "released": "2022-05-27",
+  "url": "https://files.pythonhosted.org/packages/0d/2e/ed4ec7bcc9bc26ba1ab0e518de820577db1bc04071b8b28c6478aa83f10b/unearth-0.3.1.tar.gz",
+  "sha256": "87fe9955b3fafa3954393f0204345b92dc63b1e1b021f7a6fade7d3fe40f604f",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 41,
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-05-29 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-05-29 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": [],
+  "complaint": "ModuleNotFoundError: No module named 'flask'"
+ },
+ {
+  "name": "sphinx-click",
+  "version": "2.0.1",
+  "released": "2019-01-24",
+  "url": "https://files.pythonhosted.org/packages/e1/e1/f0f3aa6a8d83944b004c9f217e1f00b4f6bbc4fdc43d05d1539329af1d24/sphinx-click-2.0.1.tar.gz",
+  "sha256": "926da1a7c677ae1b35cf255269ff84fec65d0f92e4863acfa77b92cf8ae32275",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 12,
+  "complaint": "ModuleNotFoundError: No module named 'click'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-01-26 |",
+    "alive": 0,
+    "error": " building from source is disabled for all packages (i.e., with `--no-build`)\nhint: Wheels are required for `jinja2` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2019-01-26 | click>=5.0,<8.0 coverage>4.3,<5.0",
+    "alive": 0,
+    "error": "erage>4.3,<5.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `coverage` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "ansible-compat",
+  "version": "2.2.2",
+  "released": "2022-10-31",
+  "url": "https://files.pythonhosted.org/packages/51/53/613dd7ccafd7e65914737d49ea590ea59b0d4491aa4b4d8bbfbc33d6bf7c/ansible-compat-2.2.2.tar.gz",
+  "sha256": "4d48364ccad2ee5f97eee48157dd9cf82d4cb7f1060b4856dd1a586097db97f6",
+  "roots": [
+   "./test"
+  ],
+  "tests": 57,
+  "complaint": "error: unrecognized arguments: --no-success-flaky-report",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-11-02 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-11-02 | ansible>=2.9,<2.10 ansible-base>=2.10,<2.11 ansible-core>=2.11,<2.12",
+    "alive": 0,
+    "error": "ible>=2.9,<2.10, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `ansible` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "aiosmtpd",
+  "version": "1.4.3",
+  "released": "2022-12-21",
+  "url": "https://files.pythonhosted.org/packages/db/82/e6ba8b3cff0b33ed2f2b3e4c1a1303cd474c2a436fd1dbe50483eff4b7f0/aiosmtpd-1.4.3.tar.gz",
+  "sha256": "c4928b527455304ebf4cbb141bfede06ec4d4c4695967ce7d2c4721c73cbf81c",
+  "roots": [
+   "./aiosmtpd/qa/test_0packaging.py",
+   "./aiosmtpd/qa/test_1testsuite.py",
+   "./aiosmtpd/tests"
+  ],
+  "tests": 369,
+  "complaint": "ModuleNotFoundError: No module named 'pkg_resources'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-12-23 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-12-23 | bandit colorama coverage[toml] coverage-conditional-plugin diff-cover packaging py pytest-cov pytest-mock pytest-print pytest-profiling pytest-sugar",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "pymemcache",
+  "version": "3.4.3",
+  "released": "2021-05-12",
+  "url": "https://files.pythonhosted.org/packages/b3/d9/ba30d5a5280045d6d28885d1deb4faac310fd7421bd91004f2d90e1c17b1/pymemcache-3.4.3.tar.gz",
+  "sha256": "1d628659f8d88c88832448f3917a2b68468ec8f1515108726c26efc968c413af",
+  "roots": [
+   "./pymemcache/test"
+  ],
+  "tests": 201,
+  "complaint": "error: unrecognized arguments: --cov=pymemcache --cov-config=setup.cfg --cov-report=xml --cov-report=term-missing",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-05-14 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-05-14 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "category-encoders",
+  "version": "2.1.0",
+  "released": "2019-10-01",
+  "url": "https://files.pythonhosted.org/packages/54/e0/c4744cf3f472bd983dc117d11c7842c0f2effb97a543dbc1ef82a58d9fcf/category_encoders-2.1.0.tar.gz",
+  "sha256": "9d76a2d810e02ad9527bed9c70b01fcb0f2238778b5422128275b5ba7561ca64",
+  "roots": [
+   "./category_encoders/tests"
+  ],
+  "tests": 193,
+  "complaint": "ModuleNotFoundError: No module named 'unittest2'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-10-03 |",
+    "alive": 0,
+    "error": "y-encoders==2.1.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `numpy` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2019-10-03 |",
+    "alive": 0,
+    "error": "y-encoders==2.1.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `numpy` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "dvc-task",
+  "version": "0.1.3",
+  "released": "2022-09-28",
+  "url": "https://files.pythonhosted.org/packages/f5/90/cc03445113ce60e78b244d857125fb3bb5eba3a8ba3901050f68f4776e9e/dvc-task-0.1.3.tar.gz",
+  "sha256": "1670cf7dedfe4ff80a19b0b1768bfa8ef708374f50278575c6be99047a1dda43",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 22,
+  "complaint": "ModuleNotFoundError: No module named 'pytest_mock'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-09-30 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-09-30 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "testfixtures",
+  "version": "4.13.1",
+  "released": "2016-11-02",
+  "url": "https://files.pythonhosted.org/packages/5a/be/1826d6481ebf15e28fedfe4fd48eb924ad9232a1ae2b9df037a886688eee/testfixtures-4.13.1.tar.gz",
+  "sha256": "b5b1e87eb91104a544e8f44a42f3c07e1aa56aa112e120b9f6cd4f939916d645",
+  "roots": [
+   "./testfixtures/tests"
+  ],
+  "tests": 629,
+  "complaint": "AssertionError: sequence not as expected:",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-11-04 |",
+    "alive": 119,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-11-04 |",
+    "alive": 119,
+    "error": ""
+   }
+  ],
+  "already_alive": [
+   "testfixtures/tests/test_date.py::TestDate::test_add_date_supplied",
+   "testfixtures/tests/test_date.py::TestDate::test_add_kw",
+   "testfixtures/tests/test_date.py::TestDate::test_call",
+   "testfixtures/tests/test_date.py::TestDate::test_gotcha_import",
+   "testfixtures/tests/test_date.py::TestDate::test_gotcha_import_and_obtain",
+   "testfixtures/tests/test_date.py::TestDate::test_import_and_obtain_with_lists",
+   "testfixtures/tests/test_date.py::TestDate::test_isinstance_default",
+   "testfixtures/tests/test_date.py::TestDate::test_isinstance_strict_true",
+   "testfixtures/tests/test_date.py::TestDate::test_set",
+   "testfixtures/tests/test_date.py::TestDate::test_set_date_supplied",
+   "testfixtures/tests/test_date.py::TestDate::test_set_kw",
+   "testfixtures/tests/test_date.py::TestDate::test_today_requested_longer_than_supplied",
+   "testfixtures/tests/test_date.py::TestDate::test_today_sequence",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_add_and_set",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_add_datetime_supplied",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_add_kw",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_add_tzinfo_args",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_add_tzinfo_kw",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_call",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_date_return_type",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_date_return_type_picky",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_import_and_obtain_with_lists",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_isinstance_default",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_isinstance_strict",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_ms_delta",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_now_requested_longer_than_supplied",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_now_sequence",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_set",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_set_datetime_supplied",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_set_kw",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_set_tz_setup",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_set_tzinfo_args",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_set_tzinfo_kw",
+   "testfixtures/tests/test_datetime.py::TestDateTime::test_subsecond_deltas",
+   "testfixtures/tests/test_diff.py::TestDiff::test_example",
+   "testfixtures/tests/test_diff.py::TestDiff::test_no_newlines",
+   "testfixtures/tests/test_generator.py::TestG::test_example",
+   "testfixtures/tests/test_generator.py::TestG::test_from_sequence",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_callable_instead_of_attribute",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_decorator_returns_logcapture",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_different_attributes",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_logging",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_missing_attribute",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_msg_is_none",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_no_propogate",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_normal_check",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_recursive_check",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_remove_existing_handlers",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_single_attribute",
+   "testfixtures/tests/test_log_capture.py::TestLog_Capture::test_uninstall_properly",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_compare_strips",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_double_disable",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_double_enable",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_original_restore",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_separate_capture",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_stdout_and_stderr",
+   "testfixtures/tests/test_outputcapture.py::TestOutputCapture::test_unicode",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_in_sequence_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_in_sequence_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_decimal_in_range_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_decimal_in_range_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_decimal_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_decimal_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_float_in_range_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_float_in_range_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_float_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_float_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_negative_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_negative_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_no_range_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_no_range_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_equal_yes_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_not_equal_yes_lhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_not_equal_yes_rhs",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_repr",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_str",
+   "testfixtures/tests/test_rangecomparison.py::Tests::test_str_negative",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_decimal_yes_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_decimal_yes_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_in_sequence_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_in_sequence_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_integer_zero_precision",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_decimal_to_float_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_decimal_to_float_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_float_to_decimal_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_float_to_decimal_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_integer_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_integer_other_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_negative_precision",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_equal_yes_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_not_equal_no_lhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_not_equal_no_rhs",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_repr",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_str",
+   "testfixtures/tests/test_roundcomparison.py::Tests::test_str_negative",
+   "testfixtures/tests/test_shouldwarn.py::ShouldWarnTests::test_multiple_warnings",
+   "testfixtures/tests/test_stringcomparison.py::Tests::test_comp_in_sequence",
+   "testfixtures/tests/test_stringcomparison.py::Tests::test_equal_yes",
+   "testfixtures/tests/test_stringcomparison.py::Tests::test_not_equal_no",
+   "testfixtures/tests/test_stringcomparison.py::Tests::test_repr",
+   "testfixtures/tests/test_stringcomparison.py::Tests::test_str",
+   "testfixtures/tests/test_time.py::TestTime::test_add_datetime_supplied",
+   "testfixtures/tests/test_time.py::TestTime::test_add_kw",
+   "testfixtures/tests/test_time.py::TestTime::test_add_tzinfo_args",
+   "testfixtures/tests/test_time.py::TestTime::test_add_tzinfo_kw",
+   "testfixtures/tests/test_time.py::TestTime::test_call",
+   "testfixtures/tests/test_time.py::TestTime::test_kw_tzinfo",
+   "testfixtures/tests/test_time.py::TestTime::test_max_number_tzinfo",
+   "testfixtures/tests/test_time.py::TestTime::test_ms_deltas",
+   "testfixtures/tests/test_time.py::TestTime::test_now_requested_longer_than_supplied",
+   "testfixtures/tests/test_time.py::TestTime::test_set",
+   "testfixtures/tests/test_time.py::TestTime::test_set_args_tzinfo",
+   "testfixtures/tests/test_time.py::TestTime::test_set_datetime_supplied",
+   "testfixtures/tests/test_time.py::TestTime::test_set_kw",
+   "testfixtures/tests/test_time.py::TestTime::test_set_kw_tzinfo",
+   "testfixtures/tests/test_time.py::TestTime::test_subsecond_deltas",
+   "testfixtures/tests/test_time.py::TestTime::test_time_sequence"
+  ]
+ },
+ {
+  "name": "alchemlyb",
+  "version": "0.1.0",
+  "released": "2017-05-27",
+  "url": "https://files.pythonhosted.org/packages/2c/b4/c7f46dc579644fbf7081fe7daa78998712caac58f2a526c72aa701e3ad33/alchemlyb-0.1.0.tar.gz",
+  "sha256": "71396b7b461413e5d1ed5f7d09ae9b5854be12672f91f3be0210fc776cbb5fac",
+  "roots": [
+   "./src/alchemlyb/tests"
+  ],
+  "tests": 10,
+  "complaint": "ImportError: cannot import name 'DEFAULT_SUBSAMPLING_PROTOCOL' from 'pymbar.mbar'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2017-05-29 |",
+    "alive": 0,
+    "error": "--no-build`)\nhint: You require CPython 3.8 (`cp38`), but we only found wheels for `numpy` (v1.10.3) with the following Python ABI tags: `cp26m`, `cp26mu`, `cp27m`, `cp27mu`, `cp33m`, `cp34m`, `cp35m`\n"
+   },
+   {
+    "recipe": "3.8 | 2017-05-29 | alchemtest",
+    "alive": 0,
+    "error": "--no-build`)\nhint: You require CPython 3.8 (`cp38`), but we only found wheels for `numpy` (v1.10.3) with the following Python ABI tags: `cp26m`, `cp26mu`, `cp27m`, `cp27mu`, `cp33m`, `cp34m`, `cp35m`\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "structlog",
+  "version": "15.1.0",
+  "released": "2015-02-24",
+  "url": "https://files.pythonhosted.org/packages/e7/b3/75d97c50a6894652b36d8e5f4e8d52dc07cd0e0aee22e53e350dae8fc4be/structlog-15.1.0.tar.gz",
+  "sha256": "1017abfe5e8cd292da859368a5d372e8a3c3b4d353cf6fd27cc13cda32f152cb",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 158,
+  "complaint": "AttributeError: module 'importlib._bootstrap' has no attribute 'SourceFileLoader'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2015-02-26 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2015-02-26 | freezegun greenlet ordereddict pretend pytest-cov twisted",
+    "alive": 0,
+    "error": "enlet, we can conclude that your\n         requirements are unsatisfiable.\n\nhint: Wheels are required for `greenlet` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "openfga-sdk",
+  "version": "0.0.1",
+  "released": "2022-10-19",
+  "url": "https://files.pythonhosted.org/packages/b0/1f/ccb249e0c2f610887b5de33d92bdd86a261e697fee3f603478122b4bb25b/openfga-sdk-0.0.1.tar.gz",
+  "sha256": "56e7e9c72ae1f01c1b27fc94e0f0273a2058a90cef4dd94885e3f67570feb3a8",
+  "roots": [
+   "./test"
+  ],
+  "tests": 50,
+  "complaint": "ModuleNotFoundError: No module named 'mock'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-21 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-21 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "django-waffle",
+  "version": "0.17.0",
+  "released": "2019-07-01",
+  "url": "https://files.pythonhosted.org/packages/93/84/f05af76fb783dab5f8442a967d3e9cea2cac94d73880b4a866caf8306765/django-waffle-0.17.0.tar.gz",
+  "sha256": "3e0ae529315de89c51b362c4d5a59bb0e3a026a3787c03501726f5bb7148e72e",
+  "roots": [
+   "./waffle/tests"
+  ],
+  "tests": 133,
+  "complaint": "ModuleNotFoundError: No module named 'django'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-07-03 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-07-03 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "crosshair-tool",
+  "version": "0.0.31",
+  "released": "2022-09-29",
+  "url": "https://files.pythonhosted.org/packages/50/0c/080aee85efeec893517911b7a66947cd3a3e6f7c5f8300446efdd3f8e6ad/crosshair-tool-0.0.31.tar.gz",
+  "sha256": "5284b4e79920e55592520a0cd022186eb671b1a1d1fcd61f1aa112df9b27f344",
+  "roots": [
+   "./crosshair/_preliminaries_test.py",
+   "./crosshair/auditwall_test.py",
+   "./crosshair/codeconfig_test.py",
+   "./crosshair/condition_parser_test.py",
+   "./crosshair/copyext_test.py",
+   "./crosshair/core_test.py",
+   "./crosshair/diff_behavior_test.py",
+   "./crosshair/doctests_test.py",
+   "./crosshair/dynamic_typing_test.py",
+   "./crosshair/enforce_test.py",
+   "./crosshair/examples/check_examples_test.py",
+   "./crosshair/fnutil_test.py",
+   "./crosshair/fuzz_core_test.py",
+   "./crosshair/libimpl/bisectlib_test.py",
+   "./crosshair/libimpl/builtinslib_ch_test.py",
+   "./crosshair/libimpl/builtinslib_test.py",
+   "./crosshair/libimpl/codecslib_test.py",
+   "./crosshair/libimpl/collectionslib_ch_test.py",
+   "./crosshair/libimpl/collectionslib_test.py",
+   "./crosshair/libimpl/datetimelib_ch_test.py",
+   "./crosshair/libimpl/datetimelib_test.py",
+   "./crosshair/libimpl/encodings_ch_test.py",
+   "./crosshair/libimpl/functoolslib_test.py",
+   "./crosshair/libimpl/heapqlib_test.py",
+   "./crosshair/libimpl/importliblib_test.py",
+   "./crosshair/libimpl/iolib_ch_test.py",
+   "./crosshair/libimpl/itertoolslib_test.py",
+   "./crosshair/libimpl/jsonlib_ch_test.py",
+   "./crosshair/libimpl/jsonlib_test.py",
+   "./crosshair/libimpl/mathlib_test.py",
+   "./crosshair/libimpl/randomlib_test.py",
+   "./crosshair/libimpl/relib_ch_test.py",
+   "./crosshair/libimpl/relib_test.py",
+   "./crosshair/libimpl/timelib_test.py",
+   "./crosshair/libimpl/unicodedatalib_test.py",
+   "./crosshair/libimpl/urlliblib_test.py",
+   "./crosshair/lsp_server_test.py",
+   "./crosshair/main_test.py",
+   "./crosshair/objectproxy_test.py",
+   "./crosshair/opcode_intercept_test.py",
+   "./crosshair/options_test.py",
+   "./crosshair/patch_equivalence_test.py",
+   "./crosshair/path_cover_test.py",
+   "./crosshair/pure_importer_test.py",
+   "./crosshair/register_contract_test.py",
+   "./crosshair/simplestructs_test.py",
+   "./crosshair/statespace_test.py",
+   "./crosshair/stubs_parser_test.py",
+   "./crosshair/test_util.py",
+   "./crosshair/tracers_test.py",
+   "./crosshair/unicode_categories_test.py",
+   "./crosshair/util_test.py",
+   "./crosshair/watcher_test.py",
+   "./crosshair/z3util_test.py"
+  ],
+  "tests": 646,
+  "complaint": "ModuleNotFoundError: No module named 'pkg_resources'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-10-01 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "google-cloud-container",
+  "version": "2.1.0",
+  "released": "2020-09-16",
+  "url": "https://files.pythonhosted.org/packages/c3/bb/e331e0217490b59409719a4b0a72ed962107dc812c360e5b010069908a81/google-cloud-container-2.1.0.tar.gz",
+  "sha256": "fd800230f51484d2ad59b7a6daea85c5497cf412c6b5623d53cafd4418c12c1f",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 584,
+  "complaint": "ModuleNotFoundError: No module named 'mock'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-09-18 |",
+    "alive": 0,
+    "error": " 2020-09-19T00:00:00Z. The latest version satisfying the requirement is v0.14.6, published at 2026-10-22T23:43:12.096Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   },
+   {
+    "recipe": "3.8 | 2020-09-18 |",
+    "alive": 0,
+    "error": " 2020-09-19T00:00:00Z. The latest version satisfying the requirement is v0.14.6, published at 2026-10-22T23:43:12.096Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "redis",
+  "version": "3.3.9",
+  "released": "2019-10-10",
+  "url": "https://files.pythonhosted.org/packages/3f/07/30e8806da36c3f241fbb605302c38296df1abd2061d19cc03c048c5fa808/redis-3.3.9.tar.gz",
+  "sha256": "e4ee2c1e1c4b2bbde47bbfc02c7fbd5d3819bb858c2338746fc72f08cc4f93fa",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 433,
+  "complaint": "ConnectionRefusedError: [Errno 111] Connection refused",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-10-12 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2019-10-12 | mock",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "google-cloud-discoveryengine",
+  "version": "0.2.0",
+  "released": "2022-11-10",
+  "url": "https://files.pythonhosted.org/packages/b9/c2/ba79a93423ec36d468a50d52b04ed8f37d4b4a0215880202d175de13b209/google-cloud-discoveryengine-0.2.0.tar.gz",
+  "sha256": "2cccb21fb3dcd99ddd3cf3e88de9695dadcc61f78765ad34f0c808fd8b3842ae",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 364,
+  "complaint": "ModuleNotFoundError: No module named 'pkg_resources'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-11-12 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-11-12 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "sqlacodegen",
+  "version": "2.2.0",
+  "released": "2020-06-06",
+  "url": "https://files.pythonhosted.org/packages/e4/c6/cc5b7e6e948375d9d0b3ea0792228ddd3260a316948875ef277368da0a81/sqlacodegen-2.2.0.tar.gz",
+  "sha256": "83e7ae401398cc1ae8324722a3294d7faadb694347cb7e2c0fb8c15a3f1eb515",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 48,
+  "complaint": "error: unrecognized arguments: --cov",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-06-08 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2020-06-08 | sqlalchemy==1.3.*",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "weasyprint",
+  "version": "44",
+  "released": "2018-12-29",
+  "url": "https://files.pythonhosted.org/packages/89/05/4eb7b5135bf94465a61b6ddfa6e84526cdc1b15385a3bed7aa86b5bda621/WeasyPrint-44.tar.gz",
+  "sha256": "799bf4e7df80ec307051d21c59ef91e3198b4013cdecc6b47e9cb0c014ffab38",
+  "roots": [
+   "./weasyprint/tests"
+  ],
+  "tests": 549,
+  "complaint": "error: unrecognized arguments: --flake8 --isort",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2018-12-31 |",
+    "alive": 0,
+    "error": "print==44, we can conclude that your\n         requirements are unsatisfiable.\n\nhint: Wheels are required for `cffi` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.8 | 2018-12-31 | pytest-cov pytest-flake8 pytest-isort pytest-runner",
+    "alive": 0,
+    "error": "t, we can conclude that\n         your requirements are unsatisfiable.\n\nhint: Wheels are required for `pytest-isort` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "toposort",
+  "version": "1.5",
+  "released": "2016-10-25",
+  "url": "https://files.pythonhosted.org/packages/e5/d8/9bc1598ddf74410beba243ffeaee8d0b3ca7e9ac5cefe77367da497433e1/toposort-1.5.tar.gz",
+  "sha256": "dba5ae845296e3bf37b042c640870ffebcdeb8cd4df45adaa01d8c5476c557dd",
+  "roots": [
+   "./test"
+  ],
+  "tests": 10,
+  "complaint": "error: %(message)s\\n') % args)",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-10-27 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2016-10-27 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "jaxtyping",
+  "version": "0.2.3",
+  "released": "2022-09-20",
+  "url": "https://files.pythonhosted.org/packages/f5/39/3d6b903715843d1567952e0705b259a570b2a8c4ff146f1acfac88f9b354/jaxtyping-0.2.3.tar.gz",
+  "sha256": "62358c17b9375c03032d450d4de430b50514436c169b6cedd3f65857ca626456",
+  "roots": [
+   "./test"
+  ],
+  "tests": 32,
+  "complaint": "ImportError: attempted relative import with no known parent package",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 1,
+    "error": ""
+   },
+   {
+    "recipe": "3.10 | 2022-09-22 |",
+    "alive": 0,
+    "error": "re jaxtyping==0.2.3, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `jax` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   },
+   {
+    "recipe": "3.10 | 2022-09-22 |",
+    "alive": 0,
+    "error": "re jaxtyping==0.2.3, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `jax` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": [
+   "test/test_decorator.py::test_decorator"
+  ]
+ },
+ {
+  "name": "msgraph-core",
+  "version": "0.2.2",
+  "released": "2021-07-27",
+  "url": "https://files.pythonhosted.org/packages/35/94/e2a15b577044b6b0e4b610a26fcd4439863d8d21bda419e0fd24580316cd/msgraph-core-0.2.2.tar.gz",
+  "sha256": "147324246788abe8ed7e05534cd9e4e0ec98b33b30e011693b8d014cebf97f63",
+  "roots": [
+   "./tests"
+  ],
+  "tests": 59,
+  "complaint": "ModuleNotFoundError: No module named 'requests'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-07-29 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.9 | 2021-07-29 |",
+    "alive": 0,
+    "error": ""
+   }
+  ],
+  "already_alive": []
+ },
+ {
+  "name": "papermill",
+  "version": "2.3.2",
+  "released": "2021-02-03",
+  "url": "https://files.pythonhosted.org/packages/48/02/db7b093e5d401437a3326bc08166e7750889ee1401bca3c1e6e90bfb8cdf/papermill-2.3.2.tar.gz",
+  "sha256": "a6dc195f2a52f5bed8d4292ccea39af0f3338324beafd56290f9616c95033623",
+  "roots": [
+   "./papermill/tests"
+  ],
+  "tests": 244,
+  "complaint": "ModuleNotFoundError: No module named 'imp'",
+  "first_aid": [
+   {
+    "recipe": "3.14 | 2026-12-01 |",
+    "alive": 0,
+    "error": ""
+   },
+   {
+    "recipe": "3.8 | 2021-02-05 |",
+    "alive": 0,
+    "error": "e 2021-02-06T00:00:00Z. The latest version satisfying the requirement is v5.11.1, published at 2026-08-17T08:10:50.18Z. Consider using `exclude-newer-package` to override the cutoff for this package.\n"
+   },
+   {
+    "recipe": "3.8 | 2021-02-05 | attrs>=17.4.0 boto3 botocore coverage google-compute-engine ipython>=5.0 ipywidgets mock moto notebook pytest-cov>=2.6.1 pytest-env>=0.6.2 pytest-mock>=1.10 recommonmark requests>=2.21.0",
+    "alive": 0,
+    "error": "      can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `google-compute-engine` because building from source is disabled for all packages (i.e., with `--no-build`)\n"
+   }
+  ],
+  "already_alive": []
+ }
+]

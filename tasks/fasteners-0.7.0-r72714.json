@@ -1,0 +1,51 @@
+{
+ "patient": "fasteners-0.7.0",
+ "url": "https://files.pythonhosted.org/packages/ac/d5/b427f6f4e97a4636e2619708ed0f9245c5287b8beeee06b1aae04b45dccf/fasteners-0.7.0.tar.gz",
+ "sha256": "e589e8d1d3fdc0c8a6fdf2f9cf36effb1885f3d3804c5a6cc07f4cdbdf602ba3",
+ "recipe": "3.8 | 2017-11-20 | testtools",
+ "parts": [
+  "argparse==1.4.0",
+  "extras==1.0.0",
+  "fasteners==0.7.0",
+  "fixtures==3.0.0",
+  "linecache2==1.0.0",
+  "pbr==3.1.1",
+  "py==1.5.2",
+  "pytest==3.2.5",
+  "python-mimeparse==1.6.0",
+  "setuptools==37.0.0",
+  "six==1.11.0",
+  "testtools==2.3.0",
+  "traceback2==1.4.0",
+  "unittest2==1.1.0"
+ ],
+ "seed": "35083496:0xb949ab8314ce08d54593f67e7b8416989e757757d4af5d146d025dfa33caa956",
+ "removed": "fasteners/process_lock.py::_InterProcessLock._do_open",
+ "must_pass_again": [
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_lock_acquire_release_file_lock",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_lock_file_exists",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_nested_synchronized_external_works"
+ ],
+ "must_keep_passing": [
+  "fasteners/tests/test_decorators.py::DecoratorsTest::test_many_locked",
+  "fasteners/tests/test_decorators.py::DecoratorsTest::test_read_write_locked",
+  "fasteners/tests/test_helpers.py::HelpersTest::test_try_lock",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_double_reader",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_double_reader_abort",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_double_reader_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_double_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_multi_reader_multi_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_multi_reader_single_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_multi_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_reader_chaotic",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_reader_to_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_single_reader_writer",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_writer_chaotic",
+  "fasteners/tests/test_lock.py::ReadWriteLockTest::test_writer_to_reader",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_bad_acquire",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_bad_release",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_interprocess_lock",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_lock_externally",
+  "fasteners/tests/test_process_lock.py::ProcessLockTest::test_lock_externally_lock_dir_not_exist"
+ ]
+}

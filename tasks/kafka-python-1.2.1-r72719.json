@@ -1,0 +1,49 @@
+{
+ "patient": "kafka-python-1.2.1",
+ "url": "https://files.pythonhosted.org/packages/d3/df/1a288787d8617574a36adcaaf5a9b776ada072077102cbc30f613e759e4e/kafka-python-1.2.1.tar.gz",
+ "sha256": "5d68c7024f948f100073b41c5b300d5e1f10c170b808825e0c863eeb4e9cb9d4",
+ "recipe": "3.8 | 2016-06-04 | mock pytest-mock",
+ "parts": [
+  "kafka-python==1.2.1",
+  "mock==2.0.0",
+  "pbr==1.10.0",
+  "py==1.5.2",
+  "pytest==3.2.5",
+  "pytest-mock==1.1",
+  "setuptools==22.0.5",
+  "six==1.11.0"
+ ],
+ "seed": "35085896:0x850a55a240d9e4b4871474bae162e21e16af0d0020a3994f4c4103b6e9eb0af3",
+ "removed": "kafka/protocol/struct.py::Struct.__init__",
+ "must_pass_again": [
+  "test/test_protocol.py::test_decode_fetch_response_partial",
+  "test/test_protocol.py::test_encode_message_header"
+ ],
+ "must_keep_passing": [
+  "test/test_metrics.py::test_MetricName",
+  "test/test_metrics.py::test_Percentiles",
+  "test/test_metrics.py::test_Quotas",
+  "test/test_metrics.py::test_Quotas_equality",
+  "test/test_metrics.py::test_bad_sensor_hierarchy",
+  "test/test_metrics.py::test_duplicate_MetricName",
+  "test/test_metrics.py::test_event_windowing",
+  "test/test_metrics.py::test_hierarchical_sensors",
+  "test/test_metrics.py::test_old_data_has_no_effect",
+  "test/test_metrics.py::test_rate_windowing",
+  "test/test_metrics.py::test_remove_inactive_metrics",
+  "test/test_metrics.py::test_remove_metric",
+  "test/test_metrics.py::test_remove_sensor",
+  "test/test_metrics.py::test_reporter",
+  "test/test_metrics.py::test_simple_stats",
+  "test/test_metrics.py::test_time_windowing",
+  "test/test_partitioner.py::test_default_partitioner",
+  "test/test_partitioner.py::test_murmur2_java_compatibility",
+  "test/test_protocol.py::test_create_message",
+  "test/test_protocol.py::test_decode_message",
+  "test/test_protocol.py::test_decode_message_set",
+  "test/test_protocol.py::test_decode_message_set_partial",
+  "test/test_protocol.py::test_encode_message_set",
+  "test/test_protocol.py::test_encode_message_v0",
+  "test/test_protocol.py::test_encode_message_v1"
+ ]
+}
