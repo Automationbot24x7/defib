@@ -1,9 +1,10 @@
-"""defib: exam a recipe, look for one, mine or validate."""
+"""defib: hold an exam, look for a recipe, mine, validate, or check a validator's work."""
 import argparse
 import asyncio
 import json
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import ward
@@ -12,6 +13,7 @@ from .recipe import BadRecipe, Recipe
 from .solve import first_aid, solve
 
 HERE = Path(__file__).resolve().parents[2]
+LIVE = "https://raw.githubusercontent.com/Automationbot24x7/defib/live/state.json"  # what our validator publishes
 
 
 def _patient(args):
@@ -97,6 +99,26 @@ def cmd_validate(args):
     asyncio.run(Validator(args.home, args.ward, args.workers).run(args.network, args.netuid, _wallet(args), say, args.rounds))
 
 
+def cmd_audit(args):
+    from .miner import public_state
+    everyone = ward.load(args.ward)
+    paid = [v for id, case in public_state(args.state).items() if args.patient in id
+            for v in case["history"] if v["verdict"] == "paid"]
+
+    def again(v):
+        room = args.home / "rooms" / f"audit-{v['patient']}-{v['round']}"
+        result = exam(everyone[v["patient"]][0], Recipe.parse(v["recipe"]), args.home / "cache", room)
+        shutil.rmtree(room, ignore_errors=True)
+        off = abs(len(result.proven) - v["proven"])  # one test may flip when it depends on speed
+        word = "agrees" if not off else "close" if off <= max(1, v["proven"] / 20) else "DIFFERS"
+        print(f"{word:8} round {v['round']}  {v['patient']}: they proved {v['proven']} tests, we prove {len(result.proven)}", flush=True)
+        return word
+    with ThreadPoolExecutor(args.workers) as pool:
+        words = list(pool.map(again, paid))
+    print(", ".join(f"{words.count(w)} {w}" for w in ("agrees", "close", "DIFFERS")))
+    sys.exit(not words or "DIFFERS" in words)
+
+
 def main():
     p = argparse.ArgumentParser(prog="defib", description=__doc__)
     p.add_argument("--home", type=Path, default=Path.home() / ".defib", help="where rooms, downloads and the ledger live")
@@ -111,20 +133,23 @@ def main():
 
     patient, recipe = (["patient"], {}), (["recipe"], {})
     minutes = (["--minutes"], {"type": float, "default": 5})
+    state = (["--state"], {"default": LIVE, "help": "a validator's state.json, file or https address"})
+    workers = (["--workers"], {"type": int, "default": 3})
     chain = [(["--network"], {"default": "test"}), (["--netuid"], {"type": int, "default": 766}),
              (["--wallet"], {"default": "default"}), (["--hotkey"], {"default": "default"})]
     command("ward", cmd_ward, "list the patients")
     command("triage", cmd_triage, "draw new patients from a list of package names", (["names"], {"type": Path}),
             (["--skip"], {"type": int, "default": 0}), (["--count"], {"type": int, "default": 20}),
-            (["--workers"], {"type": int, "default": 4}), (["--out"], {"type": Path, "default": Path("ward-new.json")}))
+            workers, (["--out"], {"type": Path, "default": Path("ward-new.json")}))
     command("exam", cmd_exam, "hold the full exam for one recipe", patient, recipe,
             (["--seed"], {"default": "demo"}), (["--save"], {"type": Path}))
     command("first-aid", cmd_firstaid, "show the free baseline recipes", patient)
     command("solve", cmd_solve, "look for a recipe", patient, minutes)
     command("commit", cmd_commit, "seal a recipe and send it", patient, recipe, (["--channel"], {"type": int, "default": 0}), *chain)
-    command("mine", cmd_mine, "run the reference miner", minutes, (["--state"], {"default": "", "help": "a validator's state.json, file or https address"}), *chain)
-    command("validate", cmd_validate, "run a validator", (["--workers"], {"type": int, "default": 3}),
-            (["--rounds"], {"type": int}), *chain)
+    command("mine", cmd_mine, "run the reference miner", minutes, state, *chain)
+    command("audit", cmd_audit, "repeat the paid exams of a validator and compare", (["patient"], {"nargs": "?", "default": ""}),
+            state, workers)
+    command("validate", cmd_validate, "run a validator", workers, (["--rounds"], {"type": int}), *chain)
     args = p.parse_args()
     args.run(args)
 

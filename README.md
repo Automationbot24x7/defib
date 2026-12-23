@@ -120,15 +120,19 @@ pip install -e ".[dev]"
 defib ward                                                            # the patients
 defib exam google-cloud-os-login-0.3.0 "3.8 | 2021-05-13 | mock"      # hold an exam
 defib solve pastedeploy-3.0.1                                         # look for a recipe
-pytest && python attacks/attacks.py                                   # check us
+pytest && python attacks/attacks.py                                   # try to cheat
+defib audit                                                           # repeat every exam we paid for
 ```
+
+`defib audit` reads what our validator published, holds the same exams on your machine and compares
+the results. You do not have to trust us, and neither does another validator.
 
 ### Mine
 
 ```bash
 btcli wallet create --wallet.name me --wallet.hotkey miner
 btcli subnet register --netuid 766 --network test --wallet.name me --wallet.hotkey miner
-defib mine --wallet me --hotkey miner --state https://raw.githubusercontent.com/Automationbot24x7/defib/live/state.json
+defib mine --wallet me --hotkey miner
 ```
 
 This starts the example miner. It is the floor, not the goal. Better search, better reading of
@@ -141,8 +145,8 @@ defib validate --wallet me --hotkey validator
 ```
 
 One small machine is enough. An exam takes 10 to 100 seconds of ordinary CPU time. Every exam can
-be repeated by anybody with `defib exam`, because the release, the date, the Python build and the
-recipe are all fixed.
+be repeated by anybody, because the release, the date, the Python build, the recipe and the inside
+of the sealed room are all fixed.
 
 ## Who buys this
 

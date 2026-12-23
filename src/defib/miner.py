@@ -60,7 +60,13 @@ async def mine(network: str, netuid: int, wallet, home: Path, ward_file: Path, s
         if not fresh:
             say(f"{patient.id}: nothing new")
             continue
-        async with bt.Subtensor(network) as client:
-            round = await Chain(client, netuid, network).commit(wallet, channel, patient.id, best.recipe)
+        try:
+            async with bt.Subtensor(network) as client:
+                round = await Chain(client, netuid, network).commit(wallet, channel, patient.id, best.recipe)
+        except (OSError, RuntimeError, bt.BittensorError) as e:
+            say(f"{patient.id}: not sent, will come back to it: {e!r}"[:300])
+            tried.discard(patient.id)
+            await asyncio.sleep(60)
+            continue
         channel = (channel + 1) % CHANNELS
         say(f"{patient.id}: {len(fresh)} tests alive, sealed for round {round}")
