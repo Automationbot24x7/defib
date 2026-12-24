@@ -43,6 +43,10 @@ h3 { font-weight: 750; font-stretch: 80%; font-size: 1.5rem; margin: 2.4rem 0 .9
 
 .status { font-size: .8rem; margin-top: 1.4rem; color: var(--soft) }
 .beds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: 1rem }
+.beds:not(.all) > :nth-child(n + 13) { display: none }
+.more { margin-top: 1rem; padding: .6rem 1.2rem; font: 700 1rem/1.2 Archivo, sans-serif; color: var(--ink); background: none; border: 1.5px solid var(--ink); cursor: pointer }
+.more:hover { color: var(--paper); background: var(--ink) }
+#draw { margin-top: .4rem }
 .bed { background: var(--sheet); border: 1.5px solid var(--ink); display: flex; flex-direction: column; min-width: 0 }
 .bed header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .7rem .9rem .5rem }
 .bed h4 { font-weight: 750; font-stretch: 82%; font-size: 1.16rem; overflow-wrap: anywhere }

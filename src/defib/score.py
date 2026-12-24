@@ -18,6 +18,7 @@ INSTALMENTS = 20    # a revival is paid over this many rounds
 RISE = 1.05         # an open patient's price grows 5% a round
 CAP = 8.0           # and stops here
 DISCHARGED = 0.95   # with this share of its tests alive a patient leaves the ward
+STAY = 200          # and after this many rounds in which nobody brought back another of its tests
 EXAMS_PER_ROUND = 64
 EXAMS_PROVEN = 4    # exams a round for a miner with a recent revival
 EXAMS_NEW = 1       # and for everybody else
@@ -71,6 +72,12 @@ class Ledger:
         if patient not in self.cases:
             self.cases[patient] = Case(tests, round, {t: "baseline" for t in already_alive})
 
+    def open(self, patient: str, round: int) -> bool:
+        """Is there a bed with this patient in it, and money for its tests?"""
+        case = self.cases[patient]
+        news = max([case.admitted, *(c.round for c in self.credits if c.patient == patient)])
+        return case.share < DISCHARGED and round - news <= STAY
+
     def price(self, patient: str, round: int) -> float:
         return min(CAP, RISE ** max(0, round - self.cases[patient].admitted))
 
@@ -83,8 +90,8 @@ class Ledger:
         out = {v["hotkey"] for v in self.verdicts if v["verdict"] == "too slow" and round - v["round"] <= TIME_OUT}
         used, proven, new = defaultdict(int), [], []
         for e in sorted(set(entries), key=lambda e: e.order):
-            case, allowed = self.cases.get(e.patient), self.allowance(e.hotkey, round)
-            if not case or case.share >= DISCHARGED or e.hotkey in out or used[e.hotkey] >= allowed:
+            allowed = self.allowance(e.hotkey, round)
+            if e.patient not in self.cases or not self.open(e.patient, round) or e.hotkey in out or used[e.hotkey] >= allowed:
                 continue
             used[e.hotkey] += 1
             (new if allowed == EXAMS_NEW else proven).append(e)
@@ -95,7 +102,7 @@ class Ledger:
         done, new = {}, []
         queue, late = self.queue(entries, round), {}
         for e in sorted(set(entries) - set(queue), key=lambda e: e.order):
-            if e.patient in self.cases and self.cases[e.patient].share >= DISCHARGED:
+            if e.patient in self.cases and not self.open(e.patient, round):
                 late.setdefault(e.hotkey, e)  # one line per miner, so nobody can flood the public record
         for e in queue:
             case, proven, why = self.cases[e.patient], set(), ""
@@ -132,12 +139,11 @@ class Ledger:
         total = max(1.0, sum(owed.values()))
         return {hotkey: amount / total for hotkey, amount in owed.items()}
 
-    def revived(self) -> dict[str, dict[str, list[str]]]:
-        """{patient: {who revived them: tests}}. Miners read here what is left to do."""
-        out = {id: defaultdict(list) for id in self.cases}
-        for id, case in self.cases.items():
-            for test, who in sorted(case.alive.items()):
-                out[id][who].append(test)
+    def revived(self, patient: str) -> dict[str, list[str]]:
+        """{who revived them: tests}. Miners read here what is left to do."""
+        out = defaultdict(list)
+        for test, who in sorted(self.cases[patient].alive.items()):
+            out[who].append(test)
         return out
 
     def dump(self) -> dict:

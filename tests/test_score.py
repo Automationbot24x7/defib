@@ -1,6 +1,6 @@
 import pytest
 
-from defib.score import CAP, EXAMS_PROVEN, INSTALMENTS, NEWCOMERS, TIME_OUT, Entry, Ledger
+from defib.score import CAP, EXAMS_PROVEN, INSTALMENTS, NEWCOMERS, STAY, TIME_OUT, Entry, Ledger
 
 FULL = {f"t{i}" for i in range(10)}
 RECIPES = {  # what each recipe proves
@@ -134,3 +134,12 @@ def test_dump_and_load():
     book = ledger()
     earned(book, ("a", "p", HALF, 10))
     assert Ledger.load(book.dump()).weights(3) == book.weights(3)
+
+
+def test_a_patient_nobody_can_help_gives_up_the_bed():
+    book = ledger()
+    assert book.open("p", STAY) and not book.open("p", STAY + 1)
+    book.settle([Entry("a", "p", HALF, 1)], 10, examine)
+    assert book.open("p", 10 + STAY) and not book.open("p", 11 + STAY)  # good news buys time
+    assert book.settle([Entry("b", "p", WHOLE, 2)], 11 + STAY, examine) == []
+    assert book.verdicts[-1]["verdict"] == "too late"

@@ -130,25 +130,25 @@ def pulse(patient: Patient, recipe: Recipe, cache: Path, room: Path, seconds: in
     return result
 
 
-def _with_switches(patient, cache, room, only, off=(), everything=False) -> sandbox.Run:
+def _with_switches(patient, cache, room, only, off=(), everything=False, seconds=None) -> sandbox.Run:
     plan = {"files": sandbox.patient_files(room / "env", patient.name), "only": only,
             "off": list(off), "everything": everything}
-    return sandbox.run(room / "env", fetch(patient, cache), list(patient.roots), room, plan)
+    return sandbox.run(room / "env", fetch(patient, cache), list(patient.roots), room, plan, seconds=seconds)
 
 
-def exam(patient: Patient, recipe: Recipe, cache: Path, room: Path) -> Exam:
-    result = pulse(patient, recipe, cache, room)
+def exam(patient: Patient, recipe: Recipe, cache: Path, room: Path, seconds: int | None = None) -> Exam:
+    result = pulse(patient, recipe, cache, room, seconds)
     if result.passed and result.finished:
-        flat = _with_switches(patient, cache, room, result.patience, everything=True)
+        flat = _with_switches(patient, cache, room, result.patience, everything=True, seconds=seconds)
         result.seconds, result.finished = result.seconds + flat.seconds, flat.finished
         noticed = {t for t in result.passed & flat.failed() if flat.calls.get(t)}
         if noticed and flat.finished:  # nothing should hang now, so a busy machine gets more patience
-            again = _with_switches(patient, cache, room, {t: 4 * result.patience[t] for t in noticed})
+            again = _with_switches(patient, cache, room, {t: 4 * result.patience[t] for t in noticed}, seconds=seconds)
             result.seconds, result.finished = result.seconds + again.seconds, again.finished
             result.proven = noticed & again.passed() if again.finished else set()
             result.reached = {t: again.calls.get(t, set()) for t in result.proven}
     if not result.finished:
-        result.error = f"the tests did not finish in {sandbox.RUN_SECONDS} seconds"
+        result.error = f"the tests did not finish in {seconds or sandbox.RUN_SECONDS} seconds"
     return result
 
 

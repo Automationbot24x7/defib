@@ -68,6 +68,9 @@ version, size and fingerprint. That file is what the software's authors never wr
 4. **Pay.** Each newly proven test is credited once, to the recipe that was sealed first.
 5. **Seeded cut.** Public randomness picks one function and removes it. The tests that notice
    become the answer key of a new repair exercise.
+6. **Draw.** The same randomness draws four packages from a list of the 4,000 most downloaded, and
+   one old release of each. A release that first aid cannot wake gets a bed in the ward and a price.
+   Nobody picks the patients, and nobody can plant one: only releases from 2015 to 2022 are drawn.
 
 ## Who gets paid
 
@@ -85,6 +88,9 @@ price  = 1.05 ^ rounds waiting  (up to 8)
   until they are worth the effort. Nobody has to guess the difficulty.
 - **A revival is paid in 20 instalments,** so there is a reason to stay.
 - **What nobody earned is burned.** It goes to UID 0, whose miner emission the chain destroys.
+- **A bed is not for ever.** A patient leaves when 95% of its tests are alive, or when nobody has
+  brought back another one for 200 rounds. There are 64 beds, and new patients are drawn as long as
+  one is free. So the work never runs out, and it never piles up on the validators either.
 - **Junk cannot flood the validators.** A new miner gets one exam a round, a miner with a recent
   revival gets four, and all new miners together never get more than 16. Whoever sends a recipe
   whose tests never finish gets no exam for 20 rounds.
@@ -131,8 +137,10 @@ defib exam google-cloud-os-login-0.3.0 "3.8 | 2021-05-13 | mock"      # hold an 
 defib solve pastedeploy-3.0.1                                         # look for a recipe
 pytest && python attacks/attacks.py                                   # try to cheat
 defib audit                                                           # repeat every exam we paid for
+defib triage --seed "<seed>"                                          # repeat the draw of a round
 ```
 
+The seed of the latest draw is in [state.json](https://raw.githubusercontent.com/Automationbot24x7/defib/live/state.json).
 `defib audit` reads what our validator published, holds the same exams on your machine and compares
 the results. You do not have to trust us, and neither does another validator. Our own last audit, on
 December 24 from an empty cache on a busy machine: 21 of 23 revivals came out identical, the other
@@ -161,7 +169,8 @@ software all pay directly.
 defib validate --wallet me --hotkey validator
 ```
 
-One small machine is enough. Most exams take less than a minute, the slowest so far ten minutes,
+It starts with the ward our validator publishes and keeps its own from then on. One small machine is
+enough. Most exams take less than a minute, the slowest so far ten minutes,
 and the downloads kept for later stay around 1 GB. A slow line or a full disk on the validator's
 side does not count against a miner: that exam is held again. Every exam can be repeated by
 anybody, because the release, the date, the Python build, the recipe and the inside of the sealed
@@ -203,6 +212,7 @@ answer key. Nobody could have seen the fault before: public randomness picks it 
 - Only Python packages with a licence that allows reuse are drawn.
 - We run the only validator today. Two machines can disagree on a test that depends on speed;
   the recovery run removes most of those.
+- A validator that was away for more than two rounds misses what happened in them, recipes and draws.
 - The sealed room shares the host's kernel. A validator should run on a machine of its own.
 
 ## Hackathon disclosure

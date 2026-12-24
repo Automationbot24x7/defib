@@ -34,6 +34,12 @@ def test_only_new_tests_are_sent():
     assert job(finds, {"round": 9, "revived": {A.id: {"somebody": ["t2", "t3"]}}}) is None
 
 
+def test_only_open_cases_are_waiting():
+    everyone = {A.id: WARD[0], B.id: WARD[1]}
+    state = {"cases": [{"id": A.id, "open": False, "share": .4, "price": 8}, {"id": B.id, "open": True, "share": .4, "price": 1}]}
+    assert miner.waiting(everyone, state) == [WARD[1]]
+
+
 def test_a_lost_seal_is_sent_again_but_not_for_ever():
     def after(*sent):
         return job({A.id: find("t2", sent=sent), B.id: find()})
@@ -63,6 +69,6 @@ def test_trouble_with_the_internet_does_not_end_the_miner(tmp_path, monkeypatch)
     monkeypatch.setattr(miner.asyncio, "sleep", sleep)
     wallet = SimpleNamespace(hotkey=SimpleNamespace(ss58_address="5Miner"))
     with pytest.raises(Enough):
-        asyncio.run(miner.mine("test", 1, wallet, tmp_path, None, "", 5, lambda s: None))
+        asyncio.run(miner.mine("test", 1, wallet, tmp_path, "", "", 5, lambda s: None))
     assert tries == ["a", "a", "b"]                                      # one more try, then the next, then a rest
     assert set(miner.public.read(str(tmp_path / "finds.json"))) == {A.id, B.id}  # and nothing is forgotten

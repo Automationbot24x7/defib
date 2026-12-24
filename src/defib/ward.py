@@ -1,17 +1,16 @@
-"""The ward: a fixed public list of dead releases, waiting to be revived.
+"""The ward: dead releases, waiting to be revived.
 
-Nobody picks favourites. Releases are drawn at random from the most downloaded packages,
-and one is admitted only if it can be installed at all, its licence allows reuse, and the
-free baseline leaves more than half of its own tests dead.
+Nobody picks favourites. After every round public randomness draws a few packages from the
+list of the most downloaded ones, and one old release of each. A release gets a bed only if
+it can be installed at all, its licence allows reuse, and the free baseline leaves more than
+half of its own tests dead. Every validator can repeat every draw.
 """
 import hashlib
 import json
 import random
 import re
 import shutil
-import tarfile
 import urllib.request
-import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
@@ -22,6 +21,10 @@ from .solve import first_aid
 
 LICENCES = re.compile(r"MIT|BSD|Apache|ISC|Python Software Foundation|Zlib|Unlicense|Public Domain", re.I)
 MIN_TESTS, MAX_TESTS = 10, 2000
+OLDEST, NEWEST = "2015-01-01", "2022-12-31"  # all of them older than the subnet, so nobody can plant a patient
+DRAWS = 4       # packages a round while there is a free bed. About one in twelve is dead and can be treated
+BEDS = 64
+SECONDS = 120   # a release whose tests take longer than this gets no bed: it would hold up every validator
 
 
 def _get(url: str, accept: str = "*/*") -> bytes:
@@ -30,7 +33,12 @@ def _get(url: str, accept: str = "*/*") -> bytes:
         return r.read(20_000_000)
 
 
-def draw(name: str) -> Patient | None:
+def lot(names: list[str], seed: str) -> list[str]:
+    """The packages that this seed draws from the list."""
+    return random.Random(seed).sample(names, DRAWS)
+
+
+def draw(name: str, seed: str = "") -> Patient | None:
     """One old release of this package, chosen by chance, if it has a wheel, a source archive and tests."""
     if name.startswith("pytest"):
         return None  # the exam itself runs on pytest, so its plugins cannot be patients
@@ -38,7 +46,7 @@ def draw(name: str) -> Patient | None:
     wheels, sources = set(), {}
     for f in index["files"]:
         day = f.get("upload-time", "")[:10]
-        if f.get("yanked") or not "2015-01-01" <= day <= "2022-12-31":
+        if f.get("yanked") or not OLDEST <= day <= NEWEST:
             continue
         if f["filename"].endswith("-none-any.whl") and "py3" in f["filename"].split("-")[-3]:
             wheels.add(f["filename"].split("-")[1])
@@ -48,7 +56,7 @@ def draw(name: str) -> Patient | None:
     versions = sorted(wheels & sources.keys())
     if not versions:
         return None
-    version = random.Random(name).choice(versions)
+    version = random.Random(seed + name).choice(versions)
     info = json.loads(_get(f"https://pypi.org/pypi/{name}/{version}/json"))["info"]
     words = " ".join([info.get("license") or "", *(c for c in info["classifiers"] if "License" in c)])
     if not LICENCES.search(words[:500]):
@@ -65,26 +73,26 @@ def triage(patient: Patient, cache: Path, room: Path) -> dict | None:
     """Give first aid. If that is not enough, return the patient's ward entry."""
     alive, tried, installs, says = set(), [], 0, ""
     for recipe in first_aid(patient, fetch(patient, cache)):
-        result = exam(patient, recipe, cache, room)
+        result = exam(patient, recipe, cache, room, SECONDS)
         installs += not result.error
         says = complaint(result.log) or says
         alive |= result.proven
         tried.append({"recipe": str(recipe), "alive": len(result.proven), "error": result.error[-200:]})
-        if len(alive) >= patient.tests / 2:
+        if len(alive) >= patient.tests / 2 or not result.finished:
             return None
     if not installs:
         return None
     return {**asdict(patient), "complaint": says, "first_aid": tried, "already_alive": sorted(alive)}
 
 
-def build(names: list[str], home: Path, workers: int, say=print) -> list[dict]:
+def build(names: list[str], home: Path, workers: int, seed: str = "", say=print) -> list[dict]:
     """Triage one release of every named package. Names in, ward entries out, sorted by id."""
     def one(name):
         room = home / "rooms" / f"triage-{name}"
         try:
-            patient = draw(name)
+            patient = draw(name, seed)
             entry = triage(patient, home / "cache", room) if patient else None
-        except (OSError, ValueError, KeyError, tarfile.TarError, zipfile.BadZipFile) as e:
+        except Exception as e:  # whatever is wrong with a release from the internet, the validator goes on
             say(f"{name}: skipped, {e!r}"[:160])
             return None
         finally:
@@ -98,10 +106,14 @@ def build(names: list[str], home: Path, workers: int, say=print) -> list[dict]:
     return sorted(entries, key=lambda e: (e["name"], e["version"]))
 
 
-def load(path: Path) -> dict[str, tuple[Patient, list[str]]]:
+def id(row: dict) -> str:
+    return f"{row['name']}-{row['version']}"
+
+
+def load(rows: list[dict]) -> dict[str, tuple[Patient, list[str]]]:
     """{patient id: (patient, tests the baseline already revives)}"""
     ward = {}
-    for row in json.loads(path.read_text("utf8")):
+    for row in rows:
         p = Patient(**{k: tuple(v) if k == "roots" else v for k, v in row.items() if k in Patient.__dataclass_fields__})
         ward[p.id] = p, row["already_alive"]
     return ward

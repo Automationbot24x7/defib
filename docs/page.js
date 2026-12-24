@@ -20,18 +20,19 @@ async function json(url) {
 
 // ---- the ward ---------------------------------------------------------------------
 const beds = [];
+const cure = c => c.history.filter(v => v.verdict === "paid").sort((a, b) => b.tests - a.tests)[0];  // the recipe that did most
 
 function bed(c, now) {
   const box = tag("article", undefined, "bed"), head = tag("header"), title = tag("h4", c.name + " ");
   title.append(tag("span", c.version));
   head.append(title, tag("span", `${c.alive} of ${c.tests}`, "count"));
-  const canvas = tag("canvas"), won = c.history.filter(v => v.verdict === "paid").at(-1), note = tag("p");
+  const canvas = tag("canvas"), won = cure(c), note = tag("p");
   if (won) {
     note.className = "rx";
     note.append(won.recipe, tag("small", `${won.tests} tests by miner ${won.hotkey.slice(0, 6)}, round ${won.round}`));
   } else {
     note.className = "ill";
-    note.append(c.complaint || "No pulse.", tag("small", `Worth ${c.price.toFixed(2)} rounds of miner pay`));
+    note.append(c.complaint || "No pulse.", tag("small", `Worth ${c.price.toFixed(2)} rounds of miner pay` + (c.admitted ? `, admitted in round ${c.admitted}` : "")));
   }
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", `${c.alive} of ${c.tests} tests alive`);
@@ -44,21 +45,35 @@ const watcher = new IntersectionObserver(list => {
   for (const e of list) beds.find(b => b.canvas === e.target).seen = e.isIntersecting;
 }, { rootMargin: "100px" });
 
+function fill(id, cases) {
+  const list = $(id), more = $(id + "-more");
+  list.replaceChildren(...cases.map(bed));
+  more.textContent = `Show all ${cases.length}`;
+  more.hidden = cases.length <= 12;
+  more.onclick = () => { list.classList.add("all"); more.hidden = true; };
+}
+
 function show(state) {
-  const up = state.cases.filter(c => c.history.some(v => v.verdict === "paid")).sort((a, b) => b.alive / b.tests - a.alive / a.tests);
+  const up = state.cases.filter(cure).sort((a, b) => b.alive / b.tests - a.alive / a.tests);
   const waiting = state.cases.filter(c => !up.includes(c)).sort((a, b) => b.price - a.price || a.alive / a.tests - b.alive / b.tests);
-  $("up").replaceChildren(...up.map(bed));
+  fill("up", up);
   $("up-title").hidden = !up.length;
-  $("waiting").replaceChildren(...waiting.map(bed));
+  fill("waiting", waiting);
   beds.forEach(b => watcher.observe(b.canvas));
   const sum = key => state.cases.reduce((n, c) => n + c[key], 0);
-  $("n-patients").textContent = number(state.cases.length);
-  $("n-tests").textContent = number(sum("tests"));
-  $("n-aid").textContent = number(sum("baseline"));
-  $("n-now").textContent = number(sum("alive"));
+  const all = state.totals || { patients: state.cases.length, tests: sum("tests"), first_aid: sum("baseline"), alive: sum("alive") };
+  $("n-patients").textContent = number(all.patients);
+  $("n-tests").textContent = number(all.tests);
+  $("n-aid").textContent = number(all.first_aid);
+  $("n-now").textContent = number(all.alive);
+  const draw = state.draw || {};
+  $("draw").hidden = !draw.round;
+  if (draw.round) $("draw").textContent = `The randomness that closed round ${draw.round} drew `
+    + (draw.drawn.length ? `${draw.drawn.join(", ")}. ` : "nobody: all beds are taken. ")
+    + (draw.admitted.length ? `Dead on arrival and admitted: ${draw.admitted.join(", ")}.` : "No new patient among them.");
   const age = Math.max(0, Math.round((Date.now() / 1000 - state.time) / 60));
   $("status").textContent = `Subnet ${state.netuid}, round ${state.round}, block ${number(state.block)}, `
-    + (age < 90 ? `${age} minutes ago.` : `${Math.round(age / 60)} hours ago.`);
+    + (age < 90 ? `${age} ${age === 1 ? "minute" : "minutes"} ago.` : `${Math.round(age / 60)} hours ago.`);
   $("tasks").replaceChildren(...(state.tasks || []).slice(-6).reverse().map(t => {
     const box = tag("article", undefined, "task");
     box.append(tag("code", t.removed), tag("span", t.patient));
@@ -69,7 +84,7 @@ function show(state) {
     return box;
   }));
   const shows = up.filter(c => c.alive / c.tests > .6 && c.baseline === 0);
-  if (shows.length) reel = shows.map(c => ({ ...c, recipe: c.history.filter(v => v.verdict === "paid").at(-1).recipe }));
+  if (shows.length) reel = shows.map(c => ({ ...c, recipe: cure(c).recipe }));
 }
 
 // ---- the monitor at the top: a real case, from flat line to heartbeat ---------------

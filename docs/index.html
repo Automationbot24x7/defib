@@ -28,7 +28,7 @@
     <figcaption><span>Recipe</span><code id="h-recipe"></code></figcaption>
   </figure>
   <dl class="numbers">
-    <div><dt>dead releases in the ward</dt><dd id="n-patients">40</dd></div>
+    <div><dt>dead releases admitted</dt><dd id="n-patients">40</dd></div>
     <div><dt>of their own tests</dt><dd id="n-tests">9,436</dd></div>
     <div><dt>alive after free first aid</dt><dd id="n-aid">821</dd></div>
     <div><dt>alive now</dt><dd id="n-now">821</dd></div>
@@ -42,12 +42,15 @@
 
 <section id="ward">
   <h2>The ward</h2>
-  <p class="lead">Each strip is one real release, drawn at random from the most downloaded packages. A flat red line means the free tricks were not enough. The price of a patient rises every round until somebody wakes it.</p>
+  <p class="lead">Each strip is one real release. Nobody picks the patients: after every round, public randomness draws four of the 4,000 most downloaded packages and one old release of each. If the free tricks cannot wake it, it gets a bed. Its price rises every round until somebody can.</p>
   <p class="status" id="status">Reading the latest round.</p>
+  <p class="status" id="draw" hidden></p>
   <h3 id="up-title">On their feet</h3>
   <div class="beds" id="up"></div>
+  <button class="more" id="up-more" hidden></button>
   <h3>Waiting for a recipe</h3>
   <div class="beds" id="waiting"></div>
+  <button class="more" id="waiting-more" hidden></button>
 </section>
 
 <section id="round">

@@ -13,24 +13,33 @@ from .recipe import BadRecipe, Recipe
 from .solve import first_aid, solve
 
 HERE = Path(__file__).resolve().parents[2]
-LIVE = "https://raw.githubusercontent.com/Automationbot24x7/defib/live/state.json"  # what our validator publishes
+LIVE = "https://raw.githubusercontent.com/Automationbot24x7/defib/live/"  # what our validator publishes
+
+
+def _rows(args) -> list[dict]:
+    """The ward as it is published. If that cannot be read, the patients of the first day."""
+    return public.read(args.ward) or public.read(str(HERE / "data/ward.json"))
+
+
+def _names(args) -> list[str]:
+    return args.names.read_text("utf8").split()
 
 
 def _patient(args):
-    everyone = ward.load(args.ward)
+    everyone = ward.load(_rows(args))
     if args.patient not in everyone:
         sys.exit(f"{args.patient} is not in the ward. See: defib ward")
     return everyone[args.patient]
 
 
 def cmd_ward(args):
-    for id, (p, alive) in ward.load(args.ward).items():
+    for id, (p, alive) in ward.load(_rows(args)).items():
         print(f"{id:40} released {p.released}  {p.tests:5} tests  {len(alive):4} alive after first aid")
 
 
 def cmd_triage(args):
-    names = args.names.read_text("utf8").split()[args.skip:args.skip + args.count]
-    entries = ward.build(names, args.home, args.workers, lambda s: print(s, flush=True))
+    names = ward.lot(_names(args), args.seed) if args.seed else _names(args)[args.skip:args.skip + args.count]
+    entries = ward.build(names, args.home, args.workers, args.seed, lambda s: print(s, flush=True))
     args.out.write_text(json.dumps(entries, indent=1) + "\n", "utf8")
     print(f"{len(entries)} of {len(names)} admitted, written to {args.out}")
 
@@ -96,11 +105,11 @@ def cmd_mine(args):
 def cmd_validate(args):
     from .validator import Validator
     say = lambda s: print(s, flush=True)
-    asyncio.run(Validator(args.home, args.ward, args.workers).run(args.network, args.netuid, _wallet(args), say, args.rounds))
+    asyncio.run(Validator(args.home, _rows(args), _names(args), args.workers).run(args.network, args.netuid, _wallet(args), say, args.rounds))
 
 
 def cmd_audit(args):
-    everyone = ward.load(args.ward)
+    everyone = ward.load(_rows(args))
     exams = [v for id, case in public.cases(public.read(args.state)).items() if args.patient in id
              for v in case["history"] if v["verdict"] in ("paid", "nothing new", "still dead", "too slow")]  # the others were not held
     paid = {(v["patient"], v["recipe"]) for v in exams if v["verdict"] == "paid"}
@@ -124,7 +133,7 @@ def cmd_audit(args):
 def main():
     p = argparse.ArgumentParser(prog="defib", description=__doc__)
     p.add_argument("--home", type=Path, default=Path.home() / ".defib", help="where rooms, downloads and the ledger live")
-    p.add_argument("--ward", type=Path, default=HERE / "data/ward.json")
+    p.add_argument("--ward", default=LIVE + "ward.json", help="a validator's ward.json, file or https address")
     sub = p.add_subparsers(required=True)
 
     def command(name, run, help, *args):
@@ -135,12 +144,14 @@ def main():
 
     patient, recipe = (["patient"], {}), (["recipe"], {})
     minutes = (["--minutes"], {"type": float, "default": 5})
-    state = (["--state"], {"default": LIVE, "help": "a validator's state.json, file or https address"})
+    state = (["--state"], {"default": LIVE + "state.json", "help": "a validator's state.json, file or https address"})
     workers = (["--workers"], {"type": int, "default": 3})
     chain = [(["--network"], {"default": "test"}), (["--netuid"], {"type": int, "default": 766}),
              (["--wallet"], {"default": "default"}), (["--hotkey"], {"default": "default"})]
     command("ward", cmd_ward, "list the patients")
-    command("triage", cmd_triage, "draw new patients from a list of package names", (["names"], {"type": Path}),
+    names = (["--names"], {"type": Path, "default": HERE / "data/names.txt", "help": "the list that patients are drawn from"})
+    command("triage", cmd_triage, "repeat the draw of a round, or examine a part of the list", names,
+            (["--seed"], {"default": "", "help": "the seed of a round, from state.json"}),
             (["--skip"], {"type": int, "default": 0}), (["--count"], {"type": int, "default": 20}),
             workers, (["--out"], {"type": Path, "default": Path("ward-new.json")}))
     command("exam", cmd_exam, "hold the full exam for one recipe", patient, recipe,
@@ -151,7 +162,7 @@ def main():
     command("mine", cmd_mine, "run the reference miner", minutes, state, *chain)
     command("audit", cmd_audit, "repeat the paid exams of a validator and compare", (["patient"], {"nargs": "?", "default": ""}),
             state, workers)
-    command("validate", cmd_validate, "run a validator", workers, (["--rounds"], {"type": int}), *chain)
+    command("validate", cmd_validate, "run a validator", names, workers, (["--rounds"], {"type": int}), *chain)
     args = p.parse_args()
     args.run(args)
 

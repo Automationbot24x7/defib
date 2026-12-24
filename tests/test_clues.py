@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from defib.clues import complaint, ideas, unavailable, unknown
@@ -35,8 +36,8 @@ def test_reading_the_installer():
     assert unavailable("Wheels are required for `cx-oracle` because", ["cx-oracle", "oracle"]) == ["cx-oracle"]
 
 
-def test_the_ward_is_fixed():
-    ward = load(HERE / "data/ward.json")
+def test_the_first_day_of_the_ward():
+    ward = load(json.loads((HERE / "data/ward.json").read_text("utf8")))
     assert len(ward) >= 40
     for id, (patient, alive) in ward.items():
         assert id == patient.id and len(patient.sha256) == 64 and patient.roots
