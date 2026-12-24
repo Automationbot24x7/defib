@@ -22,7 +22,7 @@ from .solve import first_aid
 LICENCES = re.compile(r"MIT|BSD|Apache|ISC|Python Software Foundation|Zlib|Unlicense|Public Domain", re.I)
 MIN_TESTS, MAX_TESTS = 10, 2000
 OLDEST, NEWEST = "2015-01-01", "2022-12-31"  # all of them older than the subnet, so nobody can plant a patient
-DRAWS = 4       # packages a round while there is a free bed. About one in twelve is dead and can be treated
+DRAWS = 2       # packages a round while there is a free bed. About one in five is dead and gets it
 BEDS = 64
 SECONDS = 120   # a release whose tests take longer than this gets no bed: it would hold up every validator
 

@@ -68,7 +68,7 @@ version, size and fingerprint. That file is what the software's authors never wr
 4. **Pay.** Each newly proven test is credited once, to the recipe that was sealed first.
 5. **Seeded cut.** Public randomness picks one function and removes it. The tests that notice
    become the answer key of a new repair exercise.
-6. **Draw.** The same randomness draws four packages from a list of the 4,000 most downloaded, and
+6. **Draw.** The same randomness draws two packages from a list of the 4,000 most downloaded, and
    one old release of each. A release that first aid cannot wake gets a bed in the ward and a price.
    Nobody picks the patients, and nobody can plant one: only releases from 2015 to 2022 are drawn.
 
@@ -172,7 +172,9 @@ defib validate --wallet me --hotkey validator
 It starts with the ward our validator publishes and keeps its own from then on. One small machine is
 enough. Most exams take less than a minute, the slowest so far ten minutes,
 and the downloads kept for later stay around 1 GB. A slow line or a full disk on the validator's
-side does not count against a miner: that exam is held again. Every exam can be repeated by
+side does not count against a miner: that exam is held again. New patients are cheap too: in a test on
+December 24 one PC examined 120 drawn packages in nine minutes and found 23 dead ones. Our round draws
+only two because it runs on a shared PC; a busier subnet would draw more. Every exam can be repeated by
 anybody, because the release, the date, the Python build, the recipe and the inside of the sealed
 room are all fixed.
 
