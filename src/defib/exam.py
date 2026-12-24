@@ -5,7 +5,8 @@
 3. Recovery.  The switches go back on and the tests that failed must pass again.
 
 A test counts only if it passes, reaches the patient, fails without it and passes once
-more. A test that is happy without the patient proves nothing and pays nothing.
+more. A test that is happy without the patient proves nothing and pays nothing. All three
+runs must finish: what a slow machine gets done before the bell must not decide who is paid.
 
 For a revival that earned something there is one more step:
 
@@ -55,6 +56,12 @@ class Exam:
     seconds: float = 0
     log: str = ""
     patience: dict[str, float] = field(default_factory=dict)
+    finished: bool = True
+
+    @property
+    def why(self) -> str:
+        """What stopped it, in one line."""
+        return self.error.strip().splitlines()[-1].strip()[:160] if self.error.strip() else ""
 
 
 def fetch(patient: Patient, cache: Path) -> Path:
@@ -103,12 +110,12 @@ def test_roots(files) -> tuple[tuple[str, ...], int]:
     return tuple(sorted(roots)), count
 
 
-def pulse(patient: Patient, recipe: Recipe, cache: Path, room: Path) -> Exam:
-    """First half of the exam. Miners use it alone while they search."""
+def pulse(patient: Patient, recipe: Recipe, cache: Path, room: Path, seconds: int | None = None) -> Exam:
+    """First third of the exam. Miners use it alone while they search, with less time if they like."""
     result = Exam(patient.id, str(recipe))
     source = fetch(patient, cache)
     try:
-        result.parts = sandbox.install(recipe, patient.name, patient.version, room / "env")
+        result.parts = sandbox.install(recipe, patient.name, patient.version, room / "env", cache)
     except sandbox.InstallFailed as e:
         result.error = str(e)
         return result
@@ -116,8 +123,8 @@ def pulse(patient: Patient, recipe: Recipe, cache: Path, room: Path) -> Exam:
     if changed:
         result.error = f"another part replaced the patient's own files: {', '.join(changed[:3])}"
         return result
-    seen = sandbox.run(room / "env", source, list(patient.roots), room)
-    result.passed, result.seconds, result.log = seen.passed(), seen.seconds, seen.log
+    seen = sandbox.run(room / "env", source, list(patient.roots), room, seconds=seconds)
+    result.passed, result.seconds, result.log, result.finished = seen.passed(), seen.seconds, seen.log, seen.finished
     # Switched-off code can loop for ever, but a test is only cut short well past its normal time.
     result.patience = {t: 2 + 3 * seen.slowest[t] for t in result.passed}
     return result
@@ -131,16 +138,17 @@ def _with_switches(patient, cache, room, only, off=(), everything=False) -> sand
 
 def exam(patient: Patient, recipe: Recipe, cache: Path, room: Path) -> Exam:
     result = pulse(patient, recipe, cache, room)
-    if not result.passed:
-        return result
-    flat = _with_switches(patient, cache, room, result.patience, everything=True)
-    result.seconds += flat.seconds
-    noticed = {t for t in result.passed & flat.failed() if flat.calls.get(t)}
-    if noticed:
-        again = _with_switches(patient, cache, room, {t: result.patience[t] for t in noticed})
-        result.seconds += again.seconds
-        result.proven = noticed & again.passed()
-        result.reached = {t: again.calls.get(t, set()) for t in result.proven}
+    if result.passed and result.finished:
+        flat = _with_switches(patient, cache, room, result.patience, everything=True)
+        result.seconds, result.finished = result.seconds + flat.seconds, flat.finished
+        noticed = {t for t in result.passed & flat.failed() if flat.calls.get(t)}
+        if noticed and flat.finished:  # nothing should hang now, so a busy machine gets more patience
+            again = _with_switches(patient, cache, room, {t: 4 * result.patience[t] for t in noticed})
+            result.seconds, result.finished = result.seconds + again.seconds, again.finished
+            result.proven = noticed & again.passed() if again.finished else set()
+            result.reached = {t: again.calls.get(t, set()) for t in result.proven}
+    if not result.finished:
+        result.error = f"the tests did not finish in {sandbox.RUN_SECONDS} seconds"
     return result
 
 

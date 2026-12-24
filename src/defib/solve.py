@@ -64,10 +64,10 @@ def solve(patient: Patient, cache: Path, room: Path, seconds: float = 600, say=l
         _, depth, _, recipe = heapq.heappop(todo)
         if nonsense & recipe.names().keys():
             continue
-        result = pulse(patient, recipe, cache, room)
+        result = pulse(patient, recipe, cache, room, seconds=max(60, int(seconds / 3)))
         nonsense |= unknown(result.error)
         alive = len(result.passed)
-        say(f"{alive:5} alive  {recipe}" + (f"  ({result.error.strip().splitlines()[-1][:90]})" if result.error else ""))
+        say(f"{alive:5} alive  {recipe}" + (f"  ({result.why[:90]})" if result.error else ""))
         if best is None or alive > len(best.passed):
             best = result
         if alive >= 0.98 * patient.tests:

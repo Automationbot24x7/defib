@@ -5,7 +5,6 @@ anybody who wants to check us, gets the same result from the same round.
 """
 import asyncio
 import json
-import os
 import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -16,18 +15,11 @@ import bittensor as bt
 from . import ward
 from .chain import MARGIN, Chain
 from .exam import exam, seeded_cut
+from .public import write
 from .recipe import BadRecipe, Recipe
 from .score import INSTALMENTS, Ledger
 
-
 MEMORY = 2  # rounds. Public nodes forget older state, and the exam needs it
-
-
-def write(path: Path, data):
-    """Readers never see half a file."""
-    new = path.with_suffix(".new")
-    new.write_text(json.dumps(data, indent=1), "utf8")
-    os.replace(new, path)
 
 
 class Validator:
@@ -72,7 +64,15 @@ class Validator:
 
         with ThreadPoolExecutor(self.workers) as pool:
             done = {key: (result, task) for key, result, task in pool.map(sit, work.items())}
-        credits = self.ledger.settle(entries, round, lambda id, recipe: done[id, recipe.key][0].proven)
+
+        def proven(id, recipe):
+            result, _ = done[id, recipe.key]
+            return result.proven if result.finished else None
+
+        credits = self.ledger.settle(entries, round, proven)
+        for v in self.ledger.verdicts:
+            if v["round"] == round and v["verdict"] in ("still dead", "too slow"):
+                v["why"] = done[v["patient"], Recipe.parse(v["recipe"]).key][0].why
         for c in credits:
             task = done[c.patient, Recipe.parse(c.recipe).key][1]
             if task:
@@ -96,6 +96,7 @@ class Validator:
             "instalments": INSTALMENTS, "weights": weights, "cases": cases, "verdicts": self.ledger.verdicts[-50:],
             "tasks": [{"patient": t["patient"], "removed": t["removed"], "notice": len(t["must_pass_again"]),
                        "keep": len(t["must_keep_passing"])} for t in tasks]})
+        write(self.home / "alive.json", {"round": round, "revived": self.ledger.revived()})
 
     async def one_round(self, network: str, netuid: int, wallet, round: int, say):
         async with bt.Subtensor(network) as client:
@@ -135,7 +136,7 @@ class Validator:
                 await self.one_round(network, netuid, wallet, due, say)
                 rounds = rounds and rounds - 1
             except (OSError, asyncio.TimeoutError, bt.BittensorError) as e:
-                say(f"chain trouble, trying again: {e!r}"[:300])
+                say(f"trouble on our side, trying again: {e!r}"[:300])
                 await asyncio.sleep(15)
 
 

@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import ward
+from . import public, ward
 from .exam import exam, seeded_cut
 from .recipe import BadRecipe, Recipe
 from .solve import first_aid, solve
@@ -44,7 +44,7 @@ def cmd_exam(args):
     room = args.home / "rooms" / "exam"
     result = exam(patient, recipe, args.home / "cache", room)
     if result.error:
-        sys.exit(f"cannot be installed:\n{result.error.strip()}")
+        sys.exit(f"nothing proven:\n{result.error.strip()}")
     print(f"pulse     {len(result.passed):5} of {patient.tests} tests pass on the untouched release")
     print(f"flatline  {len(result.proven):5} of them fail once the patient is switched off: these are proven")
     print(f"new       {len(result.proven - set(already)):5} were dead before")
@@ -100,10 +100,11 @@ def cmd_validate(args):
 
 
 def cmd_audit(args):
-    from .miner import public_state
     everyone = ward.load(args.ward)
-    paid = [v for id, case in public_state(args.state).items() if args.patient in id
-            for v in case["history"] if v["verdict"] == "paid"]
+    exams = [v for id, case in public.cases(public.read(args.state)).items() if args.patient in id
+             for v in case["history"] if v["verdict"] in ("paid", "nothing new", "still dead", "too slow")]  # the others were not held
+    paid = {(v["patient"], v["recipe"]) for v in exams if v["verdict"] == "paid"}
+    latest = {k: v for v in exams if (k := (v["patient"], v["recipe"])) in paid}  # a recipe may have been examined again
 
     def again(v):
         room = args.home / "rooms" / f"audit-{v['patient']}-{v['round']}"
@@ -111,10 +112,11 @@ def cmd_audit(args):
         shutil.rmtree(room, ignore_errors=True)
         off = abs(len(result.proven) - v["proven"])  # one test may flip when it depends on speed
         word = "agrees" if not off else "close" if off <= max(1, v["proven"] / 20) else "DIFFERS"
-        print(f"{word:8} round {v['round']}  {v['patient']}: they proved {v['proven']} tests, we prove {len(result.proven)}", flush=True)
+        print(f"{word:8} round {v['round']}  {v['patient']}: they proved {v['proven']} tests, we prove {len(result.proven)}"
+              + (f"  ({result.why})" if result.error else ""), flush=True)
         return word
     with ThreadPoolExecutor(args.workers) as pool:
-        words = list(pool.map(again, paid))
+        words = list(pool.map(again, latest.values()))
     print(", ".join(f"{words.count(w)} {w}" for w in ("agrees", "close", "DIFFERS")))
     sys.exit(not words or "DIFFERS" in words)
 

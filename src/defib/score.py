@@ -20,7 +20,9 @@ CAP = 8.0           # and stops here
 DISCHARGED = 0.95   # with this share of its tests alive a patient leaves the ward
 EXAMS_PER_ROUND = 64
 EXAMS_PROVEN = 4    # exams a round for a miner with a recent revival
-EXAMS_NEW = 1       # and for everybody else, so junk cannot flood the validators
+EXAMS_NEW = 1       # and for everybody else
+NEWCOMERS = 16      # and that is all the others get together, so no crowd of accounts can keep a validator busy
+TIME_OUT = 20       # rounds without an exam after a recipe that never finished
 
 
 @dataclass(frozen=True)
@@ -78,17 +80,18 @@ class Ledger:
 
     def queue(self, entries, round: int) -> list[Entry]:
         """The entries that get an exam this round, first sealed first."""
-        used, taken = defaultdict(int), []
+        out = {v["hotkey"] for v in self.verdicts if v["verdict"] == "too slow" and round - v["round"] <= TIME_OUT}
+        used, proven, new = defaultdict(int), [], []
         for e in sorted(set(entries), key=lambda e: e.order):
-            case = self.cases.get(e.patient)
-            if not case or case.share >= DISCHARGED or used[e.hotkey] >= self.allowance(e.hotkey, round):
+            case, allowed = self.cases.get(e.patient), self.allowance(e.hotkey, round)
+            if not case or case.share >= DISCHARGED or e.hotkey in out or used[e.hotkey] >= allowed:
                 continue
             used[e.hotkey] += 1
-            taken.append(e)
-        return taken[:EXAMS_PER_ROUND]
+            (new if allowed == EXAMS_NEW else proven).append(e)
+        return sorted(proven[:EXAMS_PER_ROUND - NEWCOMERS] + new[:NEWCOMERS], key=lambda e: e.order)
 
     def settle(self, entries, round: int, examine) -> list[Credit]:
-        """`examine(patient, recipe)` returns the set of test functions proven alive."""
+        """`examine(patient, recipe)` returns the set of test functions proven alive, or None if it never finished."""
         done, new = {}, []
         queue, late = self.queue(entries, round), {}
         for e in sorted(set(entries) - set(queue), key=lambda e: e.order):
@@ -103,8 +106,8 @@ class Ledger:
             else:
                 key = e.patient, recipe.key
                 if key not in done:
-                    done[key] = set(examine(e.patient, recipe))
-                proven = done[key]
+                    done[key] = examine(e.patient, recipe)
+                proven, why = set(done[key] or ()), "too slow" if done[key] is None else ""
             fresh = proven - case.alive.keys()
             room = max(0.0, 1 - case.share)
             share = min(room, len(fresh) / case.tests)
@@ -128,6 +131,14 @@ class Ledger:
                 owed[c.hotkey] += c.amount / INSTALMENTS
         total = max(1.0, sum(owed.values()))
         return {hotkey: amount / total for hotkey, amount in owed.items()}
+
+    def revived(self) -> dict[str, dict[str, list[str]]]:
+        """{patient: {who revived them: tests}}. Miners read here what is left to do."""
+        out = {id: defaultdict(list) for id in self.cases}
+        for id, case in self.cases.items():
+            for test, who in sorted(case.alive.items()):
+                out[id][who].append(test)
+        return out
 
     def dump(self) -> dict:
         return {"cases": {k: asdict(c) for k, c in self.cases.items()}, "credits": [asdict(c) for c in self.credits],

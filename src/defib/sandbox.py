@@ -4,6 +4,9 @@ Installing never runs third-party code: only ready-made wheels are accepted and 
 from them is imported. All of it runs for the first time inside bubblewrap, which has no
 network, no view of the host's files and hard limits on time, memory and disk. The room
 looks the same on every machine: Python is in /python, the parts in /env, the tests in /work.
+
+A recipe first becomes an exact list of files with their sizes and fingerprints. Only then is
+anything downloaded, so no recipe can fill a validator's disk.
 """
 import base64
 import csv
@@ -15,6 +18,7 @@ import shutil
 import stat
 import subprocess
 import time
+import tomllib
 import urllib.request
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -25,66 +29,95 @@ from .recipe import PYTHONS, Recipe, normal
 
 PROBE = Path(__file__).parent / "probe"
 UV = os.environ.get("DEFIB_UV") or shutil.which("uv") or "uv"
-RUN_SECONDS = 180
+RUN_SECONDS = 600   # for the whole test suite, once
 TEST_SECONDS = 20
 MAX_RESULT_BYTES = 50_000_000
+MAX_DOWNLOAD = 300_000_000  # bytes of parts one recipe may ask for
+MAX_KEPT = 1_000_000_000    # bytes of parts kept on disk for the next exams
 
 
 class InstallFailed(Exception):
-    """The parts could not be installed. The message is the installer's own."""
+    """This recipe's parts cannot be installed. The message is the installer's own."""
 
 
 INDEX = "https://pypi.org/simple"
 # The exam needs pytest 3 or newer, so with an older date pytest and its own parts still come from this day.
 PYTEST_FROM, PYTEST = "2018-01-01", ("pytest", "py", "pluggy", "attrs", "six", "colorama")
-OUTAGE = re.compile(r"error sending request|Failed to fetch|dns error|Connection re|timed out|50[0234] ", re.I)
+OURS = re.compile(r"error sending request|Failed to fetch|dns error|Connection re|timed out|50[0234] |No space left", re.I)
 
 
-def _uv(*args, seconds, tries=3):
-    """Run the installer. Trouble with the internet is ours, not the miner's, so it is never
-    reported as a bad recipe: if the package index is out of reach this raises OSError."""
+def _uv(cache: Path, *args, seconds: int, tries: int = 3) -> str:
+    """Run the installer. A slow line, an index that is down or a full disk is our trouble and not
+    the miner's. It raises OSError, and the exam is held again later."""
+    env = {**os.environ, "UV_NO_CONFIG": "1", "UV_NO_PROGRESS": "1", "UV_PYTHON_PREFERENCE": "only-managed",
+           "UV_CACHE_DIR": str(cache / "parts")}
     for left in reversed(range(tries)):
         try:
-            return _uv_once(*args, seconds=seconds)
-        except InstallFailed as e:
-            if not OUTAGE.search(str(e)):
-                raise
-            if not left:
-                urllib.request.urlopen(f"{INDEX}/pip/", timeout=30).close()  # OSError if we are offline
-                raise
+            r = subprocess.run([UV, *args], capture_output=True, text=True, env=env, timeout=seconds)
+        except subprocess.TimeoutExpired:
+            trouble = f"the installer took longer than {seconds} s"  # the next try goes on where this one stopped
+        else:
+            if not r.returncode:
+                return r.stdout
+            trouble = r.stderr[-4000:]
+            if not OURS.search(trouble):
+                raise InstallFailed(trouble)
+        if left:
             time.sleep(5)
+    raise OSError(trouble)
 
 
-def _uv_once(*args, seconds):
-    env = {**os.environ, "UV_NO_CONFIG": "1", "UV_NO_PROGRESS": "1", "UV_PYTHON_PREFERENCE": "only-managed",
-           "UV_LINK_MODE": "copy"}  # not links: nothing done in one room may reach the shared cache
-    try:
-        r = subprocess.run([UV, *args], capture_output=True, text=True, env=env, timeout=seconds)
-    except subprocess.TimeoutExpired:
-        raise InstallFailed("the installer took too long") from None
-    if r.returncode:
-        raise InstallFailed(r.stderr[-4000:])
-    return r.stdout
+def tidy(cache: Path):
+    """Throw the kept parts away once they outgrow their limit, so a validator can run for years on a
+    small disk. Safe at any time: a room holds its own links to its files, and uv waits for its neighbours."""
+    if int(_uv(cache, "cache", "size", "--output-format", "machine", seconds=120)) > MAX_KEPT:
+        _uv(cache, "cache", "clean", "-q", seconds=600)
 
 
-def install(recipe: Recipe, name: str, version: str, env: Path) -> list[str]:
+def install(recipe: Recipe, name: str, version: str, env: Path, cache: Path) -> list[str]:
     """Build a fresh environment for the patient. Returns the exact parts that went in."""
     shutil.rmtree(env, ignore_errors=True)
+    env.parent.mkdir(parents=True, exist_ok=True)
+    tidy(cache)
+    try:
+        _uv(cache, "venv", "-q", "--relocatable", "--python", PYTHONS[recipe.python], str(env), seconds=300)
+    except InstallFailed as e:
+        raise OSError(f"no Python {recipe.python} on this machine: {e}") from None  # not the recipe's fault
+    lock = _list_parts(recipe, name, version, env, cache)
+    listed = tomllib.loads(lock.read_text("utf8"))["packages"]
+    size = sum(max((w.get("size", 0) for w in p.get("wheels", [])), default=0) for p in listed)
+    if size > MAX_DOWNLOAD:
+        raise InstallFailed(f"too big: {size / 1e6:.0f} MB of parts, and a recipe may ask for {MAX_DOWNLOAD / 1e6:.0f} MB")
+    # The files are links into the kept parts. The room sees them read-only, like the system's own.
+    into = ("-q", "--python", str(env / "bin/python"), "--only-binary", ":all:")
+    _uv(cache, "pip", "sync", *into, str(lock), seconds=300)
+    for part in clashing(env, name):
+        _uv(cache, "pip", "install", *into, "--reinstall-package", part, "-r", str(lock), seconds=300)
+    _move_in(env)
+    return [f"{p['name']}=={p['version']}" for p in listed]
+
+
+def _list_parts(recipe: Recipe, name: str, version: str, env: Path, cache: Path) -> Path:
+    """Work out every file the recipe leads to, as a standard lock file (PEP 751)."""
     parts = recipe.names()
     me = parts.pop(normal(name), name)
     extras = me[me.index("["):me.index("]") + 1] if "[" in me else ""
     parts.setdefault("pytest", "pytest")
     chosen = [normal(name), *(n for n, p in parts.items() if p not in (n, "pytest"))]
-    _uv("venv", "-q", "--relocatable", "--python", PYTHONS[recipe.python], str(env), seconds=300)
-    _uv("pip", "install", "-q", "--python", str(env / "bin/python"), "--only-binary", ":all:",
-        "--default-index", INDEX, "--exclude-newer", recipe.date,
-        *(x for n in chosen for x in ("--exclude-newer-package", f"{n}={GENESIS}")),
-        *(x for n in PYTEST if n not in chosen and recipe.date < PYTEST_FROM
-          for x in ("--exclude-newer-package", f"{n}={PYTEST_FROM}")),
-        f"{name}{extras}=={version}", *parts.values(), seconds=240)
-    installed = _uv("pip", "freeze", "-q", "--python", str(env / "bin/python"), seconds=60).split()
-    _move_in(env)
-    return installed
+    wanted, lock = env.with_name("wanted.txt"), env.with_name("pylock.toml")
+    wanted.write_text("\n".join([f"{name}{extras}=={version}", *parts.values()]), "utf8")
+    lock.unlink(missing_ok=True)  # or the installer would lean towards the versions of the last recipe
+    try:
+        _uv(cache, "pip", "compile", "-q", "--python", str(env / "bin/python"), "--only-binary", ":all:",
+            "--default-index", INDEX, "--exclude-newer", recipe.date,
+            *(x for n in chosen for x in ("--exclude-newer-package", f"{n}={GENESIS}")),
+            *(x for n in PYTEST if n not in chosen and recipe.date < PYTEST_FROM
+              for x in ("--exclude-newer-package", f"{n}={PYTEST_FROM}")),
+            "--no-header", "--format", "pylock.toml", "-o", str(lock), str(wanted), seconds=80)
+    except OSError as e:
+        urllib.request.urlopen(f"{INDEX}/pip/", timeout=30).close()  # OSError again if we are offline
+        raise InstallFailed(str(e)) from None  # the index is fine, so the recipe is a puzzle without end
+    return lock
 
 
 def _move_in(env: Path):
@@ -103,18 +136,32 @@ def site_packages(env: Path) -> Path:
     return next((env / "lib").glob("python3*/site-packages"))
 
 
-def _record(env: Path, name: str) -> dict[str, str]:
-    """The patient's own packing list: {file: fingerprint}."""
+def _packing_lists(env: Path) -> dict[str, dict[str, str]]:
+    """What every part says it brought: {part: {file: fingerprint}}."""
+    lists = {}
     for record in site_packages(env).glob("*.dist-info/RECORD"):
-        if normal(record.parent.name.removesuffix(".dist-info").rsplit("-", 1)[0]) == normal(name):
-            with open(record, encoding="utf8", newline="") as f:
-                return {row[0]: row[1] for row in csv.reader(f) if len(row) == 3}
-    return {}
+        with open(record, encoding="utf8", newline="") as f:
+            part = normal(record.parent.name.removesuffix(".dist-info").rsplit("-", 1)[0])
+            lists[part] = {row[0]: row[1] for row in csv.reader(f) if len(row) == 3}
+    return lists
+
+
+def clashing(env: Path, name: str) -> list[str]:
+    """Parts that ship the same file with different contents. The installer works on many parts at once,
+    so chance would decide whose file stays. Put back in this order it is always the same, and the
+    patient, being last, always keeps its own."""
+    owners = defaultdict(dict)
+    for part, files in _packing_lists(env).items():
+        for file, mark in files.items():
+            if mark:
+                owners[file][part] = mark
+    parts = {p for marks in owners.values() if len(set(marks.values())) > 1 for p in marks}
+    return sorted(parts, key=lambda p: (p == normal(name), p))
 
 
 def patient_files(env: Path, name: str) -> list[str]:
     """The Python files the patient itself installs, without its tests."""
-    return [f for f in _record(env, name) if f.endswith(".py") and not _is_test(f)]
+    return [f for f in _packing_lists(env).get(normal(name), {}) if f.endswith(".py") and not _is_test(f)]
 
 
 def changed_files(env: Path, name: str) -> list[str]:
@@ -122,7 +169,7 @@ def changed_files(env: Path, name: str) -> list[str]:
 
     Without this check a recipe could add a modern fork that takes the patient's place."""
     changed = []
-    for file, mark in _record(env, name).items():
+    for file, mark in _packing_lists(env).get(normal(name), {}).items():
         kind, _, expected = mark.partition("=")
         if kind != "sha256" or not file.endswith(".py"):
             continue
@@ -149,6 +196,7 @@ class Run:
     slowest: dict[str, float] = field(default_factory=dict)
     seconds: float = 0
     log: str = ""
+    finished: bool = True  # False: the time was up first. How far it got depends on the machine, so it proves nothing
 
     def passed(self) -> set[str]:
         """Test functions with at least one pass and not a single failure."""
@@ -185,6 +233,8 @@ def run(env: Path, source: Path, roots: list[str], room: Path, plan: dict | None
     for d in (out, work):
         shutil.rmtree(d, ignore_errors=True)
     out.mkdir(parents=True)
+    if shutil.disk_usage(out).free < 2 * MAX_RESULT_BYTES:
+        raise OSError("the disk is full")  # a cut-off result must not count against the recipe
     shutil.copytree(source, work)
     subprocess.run(["chmod", "-R", "a+rwX", str(out), str(work)], check=True)
     setenv = {
@@ -212,15 +262,18 @@ def run(env: Path, source: Path, roots: list[str], room: Path, plan: dict | None
         "-p", "no:randomly", "--continue-on-collection-errors", "--maxfail=0", *roots]
     start = time.monotonic()
     with open(room / "log.txt", "w+b") as log:
-        subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        ended = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
         size = log.seek(0, os.SEEK_END)
         log.seek(max(0, size - 20_000))
         text = log.read().decode("utf8", "replace")
-    outcomes, calls, slowest = defaultdict(set), defaultdict(set), defaultdict(float)
+    outcomes, calls, slowest, finished = defaultdict(set), defaultdict(set), defaultdict(float), ended not in (124, 137)
     for node, when, outcome, took in _lines(out / "tests.jsonl"):
+        if when == "end":
+            finished = True
+            continue
         if when == "call" or outcome != "passed":
             outcomes[function(node)].add(outcome)
         slowest[function(node)] = max(slowest[function(node)], took)
     for test, name in _lines(out / "calls.jsonl"):
         calls[function(test)].add(name)
-    return Run(dict(outcomes), dict(calls), dict(slowest), round(time.monotonic() - start, 1), text)
+    return Run(dict(outcomes), dict(calls), dict(slowest), round(time.monotonic() - start, 1), text, finished)

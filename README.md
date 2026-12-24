@@ -43,7 +43,11 @@ and that an example miner of about 200 lines does not reach the end of it.
 
 Python 3.8, every part as it was on that day, plus one missing part named `mock`. This line took
 google-cloud-os-login 0.3.0 from 0 to 12 of its 12 tests. A recipe holds no code, no links, no
-file paths and no installer options. The validator refuses anything else.
+file paths and no installer options, and it may ask for at most 300 MB of parts. The validator
+refuses anything else.
+
+Before anything is downloaded, the line becomes a standard lock file: every part with its exact
+version, size and fingerprint. That file is what the software's authors never wrote down.
 
 ## One round
 
@@ -59,7 +63,8 @@ file paths and no installer options. The validator refuses anything else.
    - *Recovery:* the switches go back on and the tests must pass once more.
 
    A test counts only if it passes, fails without the patient, and passes again. A test that is
-   happy without the patient proves nothing.
+   happy without the patient proves nothing. A run that does not finish proves nothing either:
+   how far it got would depend on the machine, and two validators have to agree.
 4. **Pay.** Each newly proven test is credited once, to the recipe that was sealed first.
 5. **Seeded cut.** Public randomness picks one function and removes it. The tests that notice
    become the answer key of a new repair exercise.
@@ -81,9 +86,10 @@ price  = 1.05 ^ rounds waiting  (up to 8)
 - **A revival is paid in 20 instalments,** so there is a reason to stay.
 - **What nobody earned is burned.** It goes to UID 0, whose miner emission the chain destroys.
 - **Junk cannot flood the validators.** A new miner gets one exam a round, a miner with a recent
-  revival gets four.
+  revival gets four, and all new miners together never get more than 16. Whoever sends a recipe
+  whose tests never finish gets no exam for 20 rounds.
 
-All of it is in [score.py](src/defib/score.py), about 140 lines with no chain and no sandbox in it.
+All of it is in [score.py](src/defib/score.py), about 160 lines with no chain and no sandbox in it.
 
 ## Attacks
 
@@ -97,14 +103,14 @@ stops earning.
 | Copy a sealed envelope into your own slot | The first miner's key is inside |
 | Send one good recipe from nine accounts | Nine accounts earn exactly what one earns |
 | Send what first aid already does | Those tests were alive before |
-| Flood the round with junk | 50 sent, 1 examined |
+| Flood the round with junk | One account sends 50, 1 is examined; 200 accounts together get 16 |
 | Hide a link, path, option or command in a recipe | The format has no room for it |
 | Publish a rigged package and name it | Every part must be older than the subnet |
 | Bring a test plugin that marks everything as passed | It also passes with the patient switched off |
 | Bring a test plugin that skips what would fail | A skipped test is not a pass |
 | Add a part that overwrites the patient | The patient's files must match its authors' fingerprints |
 | Read the validator's files, reach the internet | The room has neither |
-| Never finish | The room closes on time |
+| Never finish | The room closes on time, and the sender sits out 20 rounds |
 
 For the last five we assume the attacker already got past the birth-date rule and their files are
 installed. A validator that copies weights is handled by the chain: commit-reveal is on.
@@ -141,8 +147,11 @@ defib mine --wallet me --hotkey miner
 Joining costs about 0.0005 test TAO. Test TAO is free from the
 [faucet](https://taoswap.org/testnet-faucet). The miner opens no port and needs no public address.
 
-This starts the example miner. It is the floor, not the goal. Better search, better reading of
-error messages and better knowledge of old software all pay directly.
+This starts the example miner. It searches each patient once, remembers what it found, and seals
+only what nobody has revived yet: the validator publishes that list in
+[alive.json](https://raw.githubusercontent.com/Automationbot24x7/defib/live/alive.json). It is the
+floor, not the goal. Better search, better reading of error messages and better knowledge of old
+software all pay directly.
 
 ### Validate
 
@@ -150,9 +159,11 @@ error messages and better knowledge of old software all pay directly.
 defib validate --wallet me --hotkey validator
 ```
 
-One small machine is enough. An exam takes 10 to 100 seconds of ordinary CPU time. Every exam can
-be repeated by anybody, because the release, the date, the Python build, the recipe and the inside
-of the sealed room are all fixed.
+One small machine is enough. Most exams take less than a minute, the slowest so far eight minutes,
+and the downloads kept for later stay around 1 GB. A slow line or a full disk on the validator's
+side does not count against a miner: that exam is held again. Every exam can be repeated by
+anybody, because the release, the date, the Python build, the recipe and the inside of the sealed
+room are all fixed.
 
 ## Who buys this
 
@@ -179,6 +190,7 @@ answer key. Nobody could have seen the fault before: public randomness picks it 
 | [score.py](src/defib/score.py) | The ledger: prices, credits, instalments, weights |
 | [chain.py](src/defib/chain.py) | Rounds, sealed envelopes, public randomness, weights |
 | [validator.py](src/defib/validator.py) | One round after another |
+| [public.py](src/defib/public.py) | The files a validator publishes for everybody |
 | [miner.py](src/defib/miner.py), [solve.py](src/defib/solve.py), [clues.py](src/defib/clues.py) | The example miner |
 | [ward.py](src/defib/ward.py) | How patients are drawn and admitted |
 | [attacks.py](attacks/attacks.py) | Twelve attempts to cheat |

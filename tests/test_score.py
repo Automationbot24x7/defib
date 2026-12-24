@@ -1,6 +1,6 @@
 import pytest
 
-from defib.score import CAP, EXAMS_PROVEN, INSTALMENTS, Entry, Ledger
+from defib.score import CAP, EXAMS_PROVEN, INSTALMENTS, NEWCOMERS, TIME_OUT, Entry, Ledger
 
 FULL = {f"t{i}" for i in range(10)}
 RECIPES = {  # what each recipe proves
@@ -97,6 +97,23 @@ def test_a_proven_miner_may_send_more():
     book = ledger(patients=["p", "q"])
     earned(book, ("a", "p", WHOLE, 10))
     assert book.allowance("a", 1) == EXAMS_PROVEN
+
+
+def test_a_crowd_of_new_accounts_cannot_push_a_proven_miner_out():
+    book = ledger(patients=["p", "q"])
+    earned(book, ("a", "p", HALF, 10))
+    crowd = [Entry(f"new{i}", "q", JUNK, i) for i in range(100)]
+    taken = book.queue([*crowd, Entry("a", "q", WHOLE, 999)], 1)
+    assert len(taken) == NEWCOMERS + 1 and taken[-1].hotkey == "a"
+    assert taken[:-1] == crowd[:NEWCOMERS]
+
+
+def test_an_endless_recipe_costs_twenty_rounds():
+    book, line = ledger(patients=["p", "q"]), Entry("a", "q", WHOLE, 1)
+    assert book.settle([Entry("a", "p", JUNK, 1)], 5, lambda p, r: None) == []
+    assert book.verdicts[-1]["verdict"] == "too slow"
+    assert not book.queue([line], 6) and not book.queue([line], 5 + TIME_OUT)
+    assert book.queue([line], 6 + TIME_OUT) == [line]
 
 
 def test_same_recipe_is_examined_once():

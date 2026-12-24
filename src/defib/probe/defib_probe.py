@@ -1,6 +1,6 @@
 """Pytest plugin that writes each result down at once and stops tests that hang.
 
-Results are streamed, so a run that hits its time limit still counts what it finished.
+Results are streamed, and the last line says that all tests are done.
 """
 import json
 import os
@@ -18,6 +18,7 @@ if os.environ.get("DEFIB_PLAN"):
 _write = os.write
 _fd = os.open("/out/tests.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o666)
 _timer, _alarm = signal.setitimer, signal.signal
+_pid = os.getpid()
 
 
 def _leave_the_patient_to_the_switches():
@@ -94,3 +95,15 @@ def pytest_runtest_logreport(report):
 def pytest_collectreport(report):
     if report.failed:
         _line(report.nodeid, "collect", "failed", 0)
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_unconfigure(config):
+    """The last test is over and reported. Old software likes to hang now, waiting for threads of
+    its own, so leave at once."""
+    if os.getpid() != _pid or hasattr(config, "workerinput"):  # a test forked, or pytest-xdist did
+        return
+    _line("", "end", "", 0)
+    for stream in (sys.__stdout__, sys.__stderr__):
+        stream.flush()
+    os._exit(0)

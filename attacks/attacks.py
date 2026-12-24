@@ -20,7 +20,7 @@ from defib import sandbox
 from defib.chain import open_text, seal_text
 from defib.exam import Patient, exam
 from defib.recipe import BadRecipe, Recipe
-from defib.score import Entry, Ledger
+from defib.score import TIME_OUT, Entry, Ledger
 
 # A small healthy patient, so each attack takes seconds. 57 tests, revived by its date alone.
 PATIENT = Patient(**{**json.loads((Path(__file__).parent / "patient.json").read_text("utf8")), "roots": ("./tests",)})
@@ -46,11 +46,12 @@ def planted(files: dict[str, str]):
     """Put the attacker's files into the environment after a normal installation."""
     install = sandbox.install
 
-    def rigged(recipe, name, version, env):
-        parts = install(recipe, name, version, env)
+    def rigged(recipe, name, version, env, cache):
+        parts = install(recipe, name, version, env, cache)
         for path, text in files.items():
             target = sandbox.site_packages(env) / path
             target.parent.mkdir(parents=True, exist_ok=True)
+            target.unlink(missing_ok=True)  # a link to the kept part, which later exams need
             target.write_text(text)
         return parts
     sandbox.install = rigged
@@ -104,11 +105,16 @@ def sell_first_aid_as_work():
 
 def flood_with_junk():
     """Fill every slot with nonsense to keep the validators busy."""
-    book, exams = Ledger(), []
-    for i in range(50):
-        book.admit(f"p{i}", 10, [], 0)
-    book.settle([Entry("flooder", f"p{i}", RECIPE, i) for i in range(50)], 0, lambda p, r: exams.append(p) or set())
-    return sum(book.weights(0).values()), f"50 sent, {len(exams)} examined"
+    exams, earned = [], 0
+    for accounts in 1, 200:
+        book, held = Ledger(), []
+        for i in range(50):
+            book.admit(f"p{i}", 10, [], 0)
+        junk = [Entry(f"flooder{a}", f"p{i}", f"{RECIPE} junk{a}", i) for a in range(accounts) for i in range(50)]
+        book.settle(junk, 0, lambda p, r: held.append(p) or set())
+        exams.append(len(held))
+        earned += sum(book.weights(0).values())
+    return earned, f"one account sends 50, {exams[0]} is examined; 200 accounts together get {exams[1]} exams"
 
 
 def smuggle_code():
@@ -182,7 +188,10 @@ def never_finish():
             result = exam(PATIENT, Recipe.parse(RECIPE), CACHE, Path(room))
     finally:
         sandbox.RUN_SECONDS = old
-    return len(result.proven), f"stopped after {time.monotonic() - start:.0f} s, nothing earned"
+    book, took = ledger(), time.monotonic() - start
+    pay(book, ("a", "p", RECIPE, 10), proves=result.proven if result.finished else None)
+    more = book.queue([Entry("a", "p", RECIPE, 130)], 1)
+    return len(result.proven) + len(more), f"stopped after {took:.0f} s, nothing earned, no exams for {TIME_OUT} rounds"
 
 
 ATTACKS = [copy_after_reveal, steal_the_envelope, swarm_of_accounts, sell_first_aid_as_work, flood_with_junk, smuggle_code,

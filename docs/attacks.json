@@ -29,7 +29,7 @@
    "attack": "flood with junk",
    "how": "Fill every slot with nonsense to keep the validators busy.",
    "gain": 0,
-   "why": "50 sent, 1 examined"
+   "why": "one account sends 50, 1 is examined; 200 accounts together get 16 exams"
   },
   {
    "attack": "smuggle code",
@@ -71,7 +71,7 @@
    "attack": "never finish",
    "how": "Tests that hang, to block the validator.",
    "gain": 0,
-   "why": "stopped after 16 s, nothing earned"
+   "why": "stopped after 16 s, nothing earned, no exams for 20 rounds"
   }
  ]
 }
