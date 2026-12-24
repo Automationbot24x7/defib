@@ -134,7 +134,9 @@ defib audit                                                           # repeat e
 ```
 
 `defib audit` reads what our validator published, holds the same exams on your machine and compares
-the results. You do not have to trust us, and neither does another validator.
+the results. You do not have to trust us, and neither does another validator. Our own last audit, on
+December 24 from an empty cache on a busy machine: 21 of 23 revivals came out identical, the other
+two were off by one test, out of 23 and out of 558.
 
 ### Mine
 
@@ -159,7 +161,7 @@ software all pay directly.
 defib validate --wallet me --hotkey validator
 ```
 
-One small machine is enough. Most exams take less than a minute, the slowest so far eight minutes,
+One small machine is enough. Most exams take less than a minute, the slowest so far ten minutes,
 and the downloads kept for later stay around 1 GB. A slow line or a full disk on the validator's
 side does not count against a miner: that exam is held again. Every exam can be repeated by
 anybody, because the release, the date, the Python build, the recipe and the inside of the sealed
